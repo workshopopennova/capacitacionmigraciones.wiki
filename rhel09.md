@@ -36,7 +36,18 @@
 
 <p align=justify>En caso de que SELinux no pueda tomar una decisión en función de los permisos almacenados en la caché, envía la solicitud al servidor de seguridad, que analiza el contexto de seguridad de la aplicación o del proceso y del archivo. El contexto de seguridad se aplica desde la base de datos de políticas de SELinux. Luego, se otorga o se niega el permiso.</p>
 
-<p align=justify>En caso de que se niegue, aparecerá el mensaje "avc: denied" en /var/log.messages.</p>
+<h2><strong>Aplicación de tipo y etiquetado de SELinux</strong></h2>
+<p align=justify>La aplicación de tipo y el etiquetado son los conceptos más importantes de SELinux.</p>
+
+
+<p align=justify>Este producto trabaja como sistema de etiquetado, lo cual significa que hay una etiqueta de SELinux asociada a cada archivo, proceso y puerto del sistema. Las etiquetas son un método lógico para agrupar elementos, y el kernel las gestiona durante el proceso de arranque.</p>
+
+
+<p align=justify>El formato de las etiquetas es user:role:type:level (el nivel es opcional). El usuario, la función y el nivel se utilizan en implementaciones más avanzadas de SELinux, como la MLS. El tipo de la etiqueta es el aspecto más importante de la política específica.</p>
+
+
+<p align=justify>SELinux utiliza la aplicación del tipo de etiqueta para aplicar cierta política definida en el sistema; es decir, las políticas de SELinux definen si un proceso que se ejecuta con cierto tipo de etiqueta puede acceder a un archivo que tiene determinado tipo de etiqueta.</p>
+
 
 
 
