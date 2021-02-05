@@ -33,6 +33,6 @@ Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 
 <br><a href="rhel17">- Repaso General</a>
 
 
-<p><br><a href="rhel">volver</a></p>
+<p><br><a href="Home">volver</a></p>
 
 
