@@ -8,6 +8,7 @@
 
 <p>
 <strong>Secciones:</strong>
+<br>- Definición de SELinux
 <br>- Gestión de SELinux
 </p>
 <p>
