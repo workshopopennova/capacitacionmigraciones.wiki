@@ -48,6 +48,21 @@
 
 <p align=justify>SELinux utiliza la aplicación del tipo de etiqueta para aplicar cierta política definida en el sistema; es decir, las políticas de SELinux definen si un proceso que se ejecuta con cierto tipo de etiqueta puede acceder a un archivo que tiene determinado tipo de etiqueta.</p>
 
+<h3><br><strong>## Gestión de SELinux</strong></h3>
+<p align=justify>SELinux por default esta habilitado en los sistemas Red Hat Enterprise Linux, para verificar el estado actual de SELInux usamos el comando
+
+<br>`# getenforce`</br>
+
+Obteniendo como salida
+
+<br>`# Enforcing`</br>
+
+
+
+
+la aplicación del tipo de etiqueta para aplicar cierta política definida en el sistema; es decir, las políticas de SELinux definen si un proceso que se ejecuta con cierto tipo de etiqueta puede acceder a un archivo que tiene determinado tipo de etiqueta.</p>
+
+
 
 
 
