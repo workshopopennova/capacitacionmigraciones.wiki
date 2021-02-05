@@ -12,11 +12,11 @@
 
 
 
-| Nombre | Correo | Estación | IP | Client name | Client IP |
+| Nombre | Correo | Usuario | Estación 01 | Estación 02 | Estación 03 |
 | --- | --- | --- | --- | --- | --- |
-| Alain Requejo |     | idm.domain01.net  | 192.168.0.171| client | 192.168.0.181 |
-|  Oscar Samudio   |     | idm.domain02.net  | 192.168.0.172| client | 192.168.0.182 |
-|  Bladimir Fernánndez   |     | idm.domain03.net  | 192.168.0.173| client | 192.168.0.183 |
-|   Jorge Jarpa  |     | idm.domain04.net  | 192.168.0.174| client | 192.168.0.184 |
-|   Malcolm Sandiford  |     | idm.domain05.net  | 192.168.0.175| client | 192.168.0.185 |
-|     |     | idm.domain06.net  | 192.168.0.176|
+| Alain Requejo | arequejo@migraciones.gob.pe | arequejo  | server01 192.168.0.171 | client | 192.168.0.181 |
+| Rolando Sonco | rsonco@migraciones.gob.pe | rsonco  | 192.168.0.172| client | 192.168.0.182 |
+| Maximo Rimac | mrimac@migraciones.gob.pe | mrimac  | 192.168.0.173| client | 192.168.0.183 |
+| Carlos Rodriguez | crodriguezp@migraciones.gob.pe | crodriguez  | 192.168.0.174| client | 192.168.0.184 |
+| Jorge Villanueva | jvillanueval@migraciones.gob.pe | jvillanueva  | 192.168.0.175| client | 192.168.0.185 |
+| Jusset La Valle | jlavalle@migraciones.gob.pe | jlavalle  | 192.168.0.176|
