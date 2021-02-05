@@ -23,7 +23,13 @@
 <strong>Requisitos:</strong>
 <br><strong>- Sistema RHEL 8</strong>
 
-<h3><br><strong>## Creación de un usuario vía GUI</strong></h3>
+<h3><br><strong>## Definición de SELinux</strong></h3>
+
+<p>Security-Enhanced Linux (SELinux) es una arquitectura de seguridad para los sistemas Linux® que otorga a los administradores mayor control sobre las personas que pueden acceder al sistema. Originalmente, la Agencia de Seguridad Nacional (NSA) de Estados Unidos desarrolló este producto como una serie de parches para el kernel de Linux utilizando los módulos de seguridad de Linux (LSM).</p>
+
+<p>SELinux se puso a disposición de la comunidad open source en el año 2000, y se integró al kernel upstream de Linux en 2003.</p>
+
+
 
 El proceso de creación de un usuario inicia con el logueo a la pagina de gestión `https://idm.domain01.net`
 <p align="center"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/idm401.png?raw=true"></p>
