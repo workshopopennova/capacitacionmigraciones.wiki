@@ -50,11 +50,9 @@
 
 <h3><br><strong>## Gestión de SELinux</strong></h3>
 <p align=justify>SELinux por default esta habilitado en los sistemas Red Hat Enterprise Linux, para verificar el estado actual de SELInux usamos el comando
-
 <br>`# getenforce`</br>
 
 Obteniendo como salida
-
 <br>`Enforcing`</br>
 
 
