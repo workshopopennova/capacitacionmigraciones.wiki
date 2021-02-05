@@ -14,7 +14,7 @@
 
 | Nombre | Correo | Estación | IP | Client name | Client IP |
 | --- | --- | --- | --- | --- | --- |
-|    Miguel Cadena |     | idm.domain01.net  | 192.168.0.171| client | 192.168.0.181 |
+| Alain Requejo |     | idm.domain01.net  | 192.168.0.171| client | 192.168.0.181 |
 |  Oscar Samudio   |     | idm.domain02.net  | 192.168.0.172| client | 192.168.0.182 |
 |  Bladimir Fernánndez   |     | idm.domain03.net  | 192.168.0.173| client | 192.168.0.183 |
 |   Jorge Jarpa  |     | idm.domain04.net  | 192.168.0.174| client | 192.168.0.184 |
