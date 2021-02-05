@@ -32,3 +32,7 @@ Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 
 <br><a href="rhel16">- Bash shell scripting</a>
 <br><a href="rhel17">- Repaso General</a>
 
+
+<p><br><a href="rhel">volver</a></p>
+
+
