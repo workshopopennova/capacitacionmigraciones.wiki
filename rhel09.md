@@ -23,13 +23,13 @@
 <strong>Requisitos:</strong>
 <br><strong>- Sistema RHEL 8</strong>
 
-<h3><br><strong>## Definición de SELinux</strong></h3>
+<h4><br><strong>## Definición de SELinux</strong></h4>
 
 <p align=justify>Security-Enhanced Linux (SELinux) es una arquitectura de seguridad para los sistemas Linux® que otorga a los administradores mayor control sobre las personas que pueden acceder al sistema. Originalmente, la Agencia de Seguridad Nacional (NSA) de Estados Unidos desarrolló este producto como una serie de parches para el kernel de Linux utilizando los módulos de seguridad de Linux (LSM).</p>
 
 <p align=justify>SELinux se puso a disposición de la comunidad open source en el año 2000, y se integró al kernel upstream de Linux en 2003.</p>
 
-<h2><strong>¿Cómo funciona SELinux?</strong></h2>
+<h4><strong>¿Cómo funciona SELinux?</strong></h4>
 <p align=justify>SELinux define los controles de acceso para las aplicaciones, los procesos y los archivos dentro de un sistema. Utiliza las políticas de seguridad, que consisten en un conjunto de reglas que indican a SELinux a qué se puede acceder.</p>
 
 <p align=justify>Cuando una aplicación o un proceso, conocidos como sujetos, solicitan acceso a algún objeto, por ejemplo un archivo, SELinux consulta la caché de vector de acceso (AVC), donde se almacenan los permisos de los objetos y los sujetos.</p>
