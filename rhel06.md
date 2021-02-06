@@ -28,6 +28,7 @@ Para la asignación de permisos básicos y cambios de propietarios es importante
 <br>
 En la siguiente imagen entenderemos cada uno de estos puntos.
 <br>
+<br>
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014_01.PNG)
 
 
