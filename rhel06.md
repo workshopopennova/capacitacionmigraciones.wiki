@@ -18,13 +18,14 @@
 **Laboratorio:**
   * Asignación de permisos básicos.
 
-# Administración de usuarios locales. (Teoría - Demostración)
+# Administración de permisos con chmod. (Teoría - Demostración)
 
 **Objetivos**:
   Después de completar esta sección el estudiante estará preparado para:
-* Crear usuarios locales y entender los archivos de configuración implicados.
+* Asignar permisos básicos y cambiar propietarios de diferentes tipos de archivos.
 
-# Usuarios Locales Linux (Teoría - Demostración)
+# Permisos básicos en Linux (Teoría - Demostración)
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014_01.png)
 Hay tres tipos principales de cuentas de usuario: **superusuario, usuarios del sistema y usuarios regulares.**
 
 **Superusuario**
