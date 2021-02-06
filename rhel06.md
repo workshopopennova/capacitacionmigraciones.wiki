@@ -3,18 +3,20 @@
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014.png)
 
 **Meta:**
-  * Entender los conceptos necesarios para la administración de usuarios y grupos.
+  * Entender los conceptos necesarios para la administración de permisos básicos en Linux.
 
 **Objetivos:** 
-  * Entender el procedimiento de creación de usuarios y grupos locales dentro del sistema operativo linux.
+  * Entender el procedimiento de asignación de permisos, propietarios, permisos especiales, permisos predeterminados.
 
 **Secciones:**
-  * Administración de usuarios locales. (Teoría - Demostración)
-  * Administración de grupos locales. (Teoría - Demostración)
+  * Administración de permisos con chmod. (Teoría - Demostración)
+  * Administración de propietarios con chmod y chgrp. (Teoría - Demostración)
+  * Administración de permisos especiales. (Teoría - Demostración)
+  * Administración de permisos predeterminados umask. (Teoría - Demostración)
 
 
 **Laboratorio:**
-  * Creación de usuarios y asignación de grupos locales.
+  * Asignación de permisos básicos.
 
 # Administración de usuarios locales. (Teoría - Demostración)
 
@@ -174,7 +176,7 @@ developers:x:2000:
 uid=1002(devops) gid=1002(devops) groups=1002(devops),2001(prod),2002(dev),2003(qa)
 
 ```
-# Laboratorio: Explorando el sistema de archivos linux
+# Laboratorio: Asignación de permisos basicos
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 1. Crear el grupo prod con identificador de grupo 2000
 2. Crear el grupo dev con identificador de grupo 3000
