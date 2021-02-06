@@ -1,6 +1,6 @@
-# 6. Manejo básico de usuarios y grupos.
+# 7. Control de acceso avanzado de archivos.
 
-![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel013.png)
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel015.png)
 
 **Meta:**
   * Entender los conceptos necesarios para la administración de usuarios y grupos.
