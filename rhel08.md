@@ -1,6 +1,6 @@
 # 8. Programación de tareas futuras.
 
-![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel016.png)
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel015.png)
 
 **Meta:**
   * Entender los conceptos necesarios para la administración de usuarios y grupos.
