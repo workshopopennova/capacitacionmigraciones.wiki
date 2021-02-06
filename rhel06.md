@@ -24,8 +24,10 @@
 * Asignar permisos básicos y cambiar propietarios de diferentes tipos de archivos.
 
 # Permisos básicos en Linux (Teoría - Demostración)
+Para la asignacion de permisos basicos y cambios de propietarios es importante entender la salida del comando ls -l, el cual muestra informacion como: **permisos, hardlinks, propietarios, peso de archivos, fecha de acceso/modificación, nombre de archivo.**
+En la siguiente imagen entenderemos cada uno de estos puntos.
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014_01.PNG)
-Hay tres tipos principales de cuentas de usuario: **superusuario, usuarios del sistema y usuarios regulares.**
+
 
 **Superusuario**
 <br>
