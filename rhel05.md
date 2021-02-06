@@ -1,4 +1,4 @@
-# 6. Manejo básico de usuarios y grupos.
+# 5. Manejo básico de usuarios y grupos.
 
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel013.png)
 
