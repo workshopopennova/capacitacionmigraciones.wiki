@@ -133,6 +133,9 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
 6. Listar la información correspondiente a la memoria ram instalada.
 7. Listar la información correspondiente al procesador instalado.
+8. Indicar a que velocidad esta negociando la interfaz de red ens192 o equivalente.
+9. Indicar en que modo de transmisión se encuentra la interfaz de red ens192 o equivalente.
+10. Identificar la ruta donde se encuentran la documentación del servicio ssh.
 
 Solución:
 
@@ -280,4 +283,36 @@ clflush size    : 64
 cache_alignment : 64
 address sizes   : 43 bits physical, 48 bits virtual
 power management:
+```
+8. Indicar a que velocidad esta negociando la interfaz de red ens192 o equivalente.
+```
+[root@nova ]# cat /sys/class/net/ens192/speed
+10000
+```
+9. Indicar en que modo de transmisión se encuentra la interfaz de red ens192 o equivalente.
+```
+[root@nova ~]# cat /sys/class/net/ens192/duplex
+full
+```
+10. Identificar la ruta donde se encuentran la documentación del servicio ssh.
+```
+[root@nova ~]# ls -l /usr/share/doc/openssh/
+total 448
+-rw-r--r--. 1 root root 331065 Apr 17  2019 ChangeLog
+-rw-r--r--. 1 root root   5493 Apr 17  2019 CREDITS
+-rw-r--r--. 1 root root   9239 Apr 17  2019 INSTALL
+-rw-r--r--. 1 root root   6333 Apr 17  2019 OVERVIEW
+-rw-r--r--. 1 root root  18433 Apr 17  2019 PROTOCOL
+-rw-r--r--. 1 root root    220 Apr 17  2019 PROTOCOL.agent
+-rw-r--r--. 1 root root  12231 Apr 17  2019 PROTOCOL.certkeys
+-rw-r--r--. 1 root root   4626 Apr 17  2019 PROTOCOL.chacha20poly1305
+-rw-r--r--. 1 root root   1539 Apr 17  2019 PROTOCOL.key
+-rw-r--r--. 1 root root   5254 Apr 17  2019 PROTOCOL.krl
+-rw-r--r--. 1 root root   9079 Apr 17  2019 PROTOCOL.mux
+-rw-r--r--. 1 root root   2451 Apr 17  2019 README
+-rw-r--r--. 1 root root   1607 Apr 17  2019 README.dns
+-rw-r--r--. 1 root root   4046 Apr 17  2019 README.platform
+-rw-r--r--. 1 root root   2307 Apr 17  2019 README.privsep
+-rw-r--r--. 1 root root   4890 Apr 17  2019 README.tun
+-rw-r--r--. 1 root root   2600 Apr 17  2019 TODO
 ```
