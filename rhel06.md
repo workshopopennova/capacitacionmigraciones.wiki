@@ -9,8 +9,7 @@
   * Entender el procedimiento de asignación de permisos, propietarios, permisos especiales, permisos predeterminados.
 
 **Secciones:**
-  * Administración de permisos con chmod. (Teoría - Demostración)
-  * Administración de propietarios con chmod y chgrp. (Teoría - Demostración)
+  * Administración de permisos con chmod y chgrp. (Teoría - Demostración)
   * Administración de permisos especiales. (Teoría - Demostración)
   * Administración de permisos predeterminados umask. (Teoría - Demostración)
 
