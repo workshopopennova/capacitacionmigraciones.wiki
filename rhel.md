@@ -14,7 +14,7 @@ Workshop elaborado para la Autoridad Nacional de Migraciones  <br>
 Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 8.3 - Introduccion
 
 <h2>Tabla de contenidos</h2>
-<br><a href="rhel01">- Sistema de archivos Linux</a>
+<br><a href="rhel01">1.- Sistema de archivos Linux</a>
 <br><a href="rhel02">- Creación y edición de archivos</a>
 <br><a href="rhel03">- Instalación de paquetes de software</a>
 <br><a href="rhel04">- Compresión de archivos y búsquedas</a>
