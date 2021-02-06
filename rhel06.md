@@ -24,8 +24,10 @@
 * Asignar permisos básicos y cambiar propietarios de diferentes tipos de archivos.
 
 # Permisos básicos en Linux (Teoría - Demostración)
-Para la asignacion de permisos basicos y cambios de propietarios es importante entender la salida del comando ls -l, el cual muestra informacion como: **permisos, hardlinks, propietarios, peso de archivos, fecha de acceso/modificación, nombre de archivo.**
+Para la asignación de permisos básicos y cambios de propietarios es importante entender la salida del comando **ls -l**, el cual muestra información como: **permisos, hardlinks, propietarios, peso de archivos, fecha de acceso/modificación, nombre de archivo.**
+<br>
 En la siguiente imagen entenderemos cada uno de estos puntos.
+<br>
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014_01.PNG)
 
 
