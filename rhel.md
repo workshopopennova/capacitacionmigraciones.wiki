@@ -14,23 +14,23 @@ Workshop elaborado para la Autoridad Nacional de Migraciones  <br>
 Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 8.3 - Introduccion
 
 <h2>Tabla de contenidos</h2>
-<br><a href="rhel01">1.- Sistema de archivos Linux</a>
-<br><a href="rhel02">- Creación y edición de archivos</a>
-<br><a href="rhel03">- Instalación de paquetes de software</a>
-<br><a href="rhel04">- Compresión de archivos y búsquedas</a>
-<br><a href="rhel05">- Manejo básico de usuarios y grupos</a>
-<br><a href="rhel06">- Control de acceso básico de archivos</a>
-<br><a href="rhel07">- Control de acceso avanzando de archivos</a>
-<br><a href="rhel08">- Programación de las tareas futuras</a>
-<br><a href="rhel09">- Gestión de la seguridad de SELinux</a>
-<br><a href="rhel10">- Configuración de redes y firewall</a>
-<br><a href="rhel11">- Configuración del servicio de acceso remoto SSH</a>
-<br><a href="rhel12">- Ajuste del rendimiento del sistema</a>
-<br><a href="rhel13">- Gestión del almacenamiento básico</a>
-<br><a href="rhel14">- Gestión de almacenamiento avanzado</a>
-<br><a href="rhel15">- Gestión de LVM</a>
-<br><a href="rhel16">- Bash shell scripting</a>
-<br><a href="rhel17">- Repaso General</a>
+<br><a href="rhel01">1. Sistema de archivos Linux</a>
+<br><a href="rhel02">2. Creación y edición de archivos</a>
+<br><a href="rhel03">3. Instalación de paquetes de software</a>
+<br><a href="rhel04">4. Compresión de archivos y búsquedas</a>
+<br><a href="rhel05">5. Manejo básico de usuarios y grupos</a>
+<br><a href="rhel06">6. Control de acceso básico de archivos</a>
+<br><a href="rhel07">7. Control de acceso avanzando de archivos</a>
+<br><a href="rhel08">8. Programación de las tareas futuras</a>
+<br><a href="rhel09">9. Gestión de la seguridad de SELinux</a>
+<br><a href="rhel10">10. Configuración de redes y firewall</a>
+<br><a href="rhel11">11. Configuración del servicio de acceso remoto SSH</a>
+<br><a href="rhel12">12. Ajuste del rendimiento del sistema</a>
+<br><a href="rhel13">13. Gestión del almacenamiento básico</a>
+<br><a href="rhel14">14. Gestión de almacenamiento avanzado</a>
+<br><a href="rhel15">15. Gestión de LVM</a>
+<br><a href="rhel16">16. Bash shell scripting</a>
+<br><a href="rhel17">17. Repaso General</a>
 
 
 <p><br><a href="Home">volver</a></p>
