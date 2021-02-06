@@ -136,72 +136,146 @@ Solución:
 
 1. Identificar la ruta donde se encuentran los dispositivos asociados a los discos duros de la maquina virtual.
 ```
-[root@nova ~]# ls -l /dev/nvme*
-crw-------. 1 root root 243, 0 Aug 30 20:49 /dev/nvme0
-brw-rw----. 1 root disk 259, 0 Aug 30 20:49 /dev/nvme0n1
-brw-rw----. 1 root disk 259, 1 Aug 30 20:49 /dev/nvme0n1p1
-brw-rw----. 1 root disk 259, 2 Aug 30 20:49 /dev/nvme0n1p2
+[root@nova ~]# ls -l /dev/sda*
+brw-rw----. 1 root disk 8, 0 Feb  5 22:48 /dev/sda
+brw-rw----. 1 root disk 8, 1 Feb  5 22:48 /dev/sda1
+brw-rw----. 1 root disk 8, 2 Feb  5 22:48 /dev/sda2
 ```
 
 2. Identificar la ruta donde se encuentra el archivo de configuración del servicio SSH.
 ```
 [root@nova ~]# ls -l  /etc/ssh/sshd_config
--rw-------. 1 root root 4120 Aug  7 02:25 /etc/ssh/sshd_config 
+-rw-------. 1 root root 4269 Feb  6 14:03 /etc/ssh/sshd_config
 ```
 3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
 ```
 [root@nova ~]# ls -l /var/log/messages
--rw-------. 1 root root 1695 Aug 23 15:01 /var/log/messages
+-rw-------. 1 root root 722571 Feb  6 14:04 /var/log/messages
 [root@nova ~]# ls -l /var/log/secure
--rw-------. 1 root root 372 Aug 23 15:00 /var/log/secure
+-rw-------. 1 root root 6546 Feb  6 13:51 /var/log/secure
 ```
 4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
 ```
 [root@nova ~]# ls -l /boot/vmlinuz-4.18.0-193.el8.x86_64
--rwxr-xr-x. 1 root root 8913760 Mar 27 09:48 /boot/vmlinuz-4.18.0-193.el8.x86_64
+-rwxr-xr-x. 1 root root 9514352 Sep 23 04:31 /boot/vmlinuz-4.18.0-240.el8.x86_64
 [root@nova ~]# ls -l /boot/initramfs-4.18.0-193.el8.x86_64.img
--rw-------. 1 root root 29600719 Aug 22 14:58 /boot/initramfs-4.18.0-193.el8.x86_64.img
+-rw-------. 1 root root 34012290 Feb  2 13:27 /boot/initramfs-4.18.0-240.el8.x86_64.img
 ```
 5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
 ```
-[root@nova ~]# ls -l /usr/lib/
-total 156
-drwxr-xr-x.  2 root root  4096 Feb 20  2018 binfmt.d
-drwxr-xr-x.  3 root root  4096 Dec 14  2017 debug
-drwxr-xr-x.  4 root root  4096 Aug  6 20:18 dracut
-drwxr-xr-x.  8 root root  4096 Aug  6 20:17 firewalld
-drwxr-xr-x. 83 root root 16384 Aug  6 20:19 firmware
-dr-xr-xr-x.  2 root root  4096 Dec 14  2017 games
-drwxr-xr-x.  3 root root  4096 Aug  6 20:17 grub
-drwxr-xr-x.  2 root root  4096 Aug  7 02:18 hsqldb
-drwxr-xr-x.  2 root root  4096 Aug  7 02:17 java
-drwxr-xr-x.  2 root root  4096 Jul  2  2015 java-1.5.0
-drwxr-xr-x.  2 root root  4096 Jul  2  2015 java-1.6.0
-drwxr-xr-x.  2 root root  4096 Jul  2  2015 java-1.7.0
-drwxr-xr-x.  2 root root  4096 Jul  2  2015 java-1.8.0
-drwxr-xr-x.  2 root root  4096 Jul  2  2015 java-ext
-drwxr-xr-x.  3 root root  4096 Aug  7 02:17 jvm
-drwxr-xr-x.  2 root root  4096 Jul  2  2015 jvm-commmon
-drwxr-xr-x.  3 root root  4096 Aug  7 02:17 jvm-exports
-drwxr-xr-x.  4 root root  4096 Aug  7 02:17 jvm-private
-drwxr-xr-x.  6 root root  4096 Aug  6 20:18 kbd
-drwxr-xr-x.  2 root root  4096 Aug  6 20:18 kdump
-drwxr-xr-x.  3 root root  4096 Feb 20  2018 kernel
-drwxr-xr-x.  2 root root  4096 Aug  6 20:18 locale
-drwxr-xr-x.  2 root root  4096 Aug  6 20:18 modprobe.d
-drwxr-xr-x.  3 root root  4096 Aug  6 20:18 modules
-drwxr-xr-x.  2 root root  4096 Feb 20  2018 modules-load.d
-drwxr-xr-x.  4 root root  4096 Aug  6 20:18 NetworkManager
-drwxr-xr-x.  2 root root  4096 Aug  6 20:18 polkit-1
-drwxr-xr-x.  3 root root  4096 Aug  6 20:18 python2.7
-drwxr-xr-x.  5 root root  4096 Aug  7 02:17 rpm
-lrwxrwxrwx.  1 root root    30 Aug  6 20:19 sendmail -> /etc/alternatives/mta-sendmail
-lrwxrwxrwx.  1 root root    24 Aug  6 20:18 sendmail.postfix -> ../sbin/sendmail.postfix
-dr-xr-xr-x.  2 root root  4096 Dec 14  2017 sse2
-drwxr-xr-x.  2 root root  4096 Aug  7 02:18 sysctl.d
-drwxr-xr-x. 13 root root  4096 Aug  7 02:17 systemd
-drwxr-xr-x.  2 root root  4096 Aug  7 02:18 tmpfiles.d
-drwxr-xr-x. 12 root root  4096 Aug  6 20:18 tuned
-drwxr-xr-x.  4 root root  4096 Aug  6 20:18 udev
-drwxr-xr-x.  2 root root  4096 Aug  6 20:18 yum-plugins 
+[root@nova ~]# ls -l /usr/lib
+total 40
+drwxr-xr-x.  2 root root     6 Aug 28 10:53 binfmt.d
+drwxr-xr-x.  4 root root    76 Feb  2 13:23 debug
+drwxr-xr-x.  4 root root   236 Feb  2 13:24 dracut
+drwxr-xr-x.  2 root root    33 Feb  2 13:24 environment.d
+drwxr-xr-x.  7 root root    81 Feb  2 13:23 firewalld
+drwxr-xr-x. 84 root root 12288 Feb  2 13:24 firmware
+dr-xr-xr-x.  2 root root     6 Apr 23  2020 games
+drwxr-xr-x.  3 root root    21 Feb  2 13:23 grub
+drwxr-xr-x.  6 root root    76 Feb  2 13:23 kbd
+drwxr-xr-x.  2 root root    56 Feb  2 13:24 kdump
+drwxr-xr-x.  3 root root    23 Aug 28 10:53 kernel
+drwxr-xr-x. 38 root root  4096 Feb  2 13:23 locale
+drwxr-xr-x.  2 root root    53 Feb  2 13:24 modprobe.d
+drwxr-xr-x.  3 root root    35 Feb  2 13:24 modules
+drwxr-xr-x.  2 root root    32 Feb  2 13:24 modules-load.d
+drwxr-xr-x.  6 root root    77 Feb  2 13:24 NetworkManager
+-rw-r--r--.  1 root root   501 Sep 23 04:38 os-release
+drwxr-xr-x.  2 root root    50 Feb  2 13:24 polkit-1
+drwxr-xr-x.  3 root root    27 Aug 18 07:35 python3.6
+drwxr-xr-x.  5 root root  4096 Feb  2 13:23 rpm
+dr-xr-xr-x.  2 root root     6 Apr 23  2020 sse2
+drwxr-xr-x.  3 root root    24 Feb  2 13:23 swidtag
+drwxr-xr-x.  2 root root   145 Feb  2 13:24 sysctl.d
+drwxr-xr-x.  2 root root     6 Apr 23  2020 sysimage
+drwxr-xr-x. 16 root root  4096 Feb  2 13:34 systemd
+drwxr-xr-x.  2 root root    61 Feb  2 13:24 sysusers.d
+drwxr-xr-x.  2 root root  4096 Feb  2 13:34 tmpfiles.d
+drwxr-xr-x. 16 root root  4096 Feb  2 13:24 tuned
+drwxr-xr-x.  4 root root   246 Feb  2 13:24 udev
+```
+6. Listar la información correspondiente a la memoria ram instalada.
+```
+[root@server08 ~]# cat /proc/meminfo
+MemTotal:        1860548 kB
+MemFree:         1398908 kB
+MemAvailable:    1486680 kB
+Buffers:            3164 kB
+Cached:           215492 kB
+SwapCached:            0 kB
+Active:           183556 kB
+Inactive:         118632 kB
+Active(anon):      85124 kB
+Inactive(anon):    15372 kB
+Active(file):      98432 kB
+Inactive(file):   103260 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:       2097148 kB
+SwapFree:        2097148 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:         83560 kB
+Mapped:            86380 kB
+Shmem:             16964 kB
+KReclaimable:      34028 kB
+Slab:              91644 kB
+SReclaimable:      34028 kB
+SUnreclaim:        57616 kB
+KernelStack:        3468 kB
+PageTables:         6544 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     3027420 kB
+Committed_AS:     378748 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+Percpu:              612 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:     14336 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      106432 kB
+DirectMap2M:     1990656 kB
+DirectMap1G:           0 kB
+```
+6. Listar la información correspondiente al procesador instalado.
+```
+[root@nova ~]# cat /proc/cpuinfo
+processor       : 0
+vendor_id       : AuthenticAMD
+cpu family      : 23
+model           : 1
+model name      : AMD EPYC 7371 16-Core Processor
+stepping        : 2
+microcode       : 0x8001230
+cpu MHz         : 3094.187
+cache size      : 512 KB
+physical id     : 0
+siblings        : 1
+core id         : 0
+cpu cores       : 1
+apicid          : 0
+initial apicid  : 0
+fpu             : yes
+fpu_exception   : yes
+cpuid level     : 13
+wp              : yes
+flags           : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ssbd ibpb vmmcall fsgsbase bmi1 avx2 smep bmi2 rdseed adx smap clflushopt xsaveopt xsavec xsaves arat
+bugs            : fxsave_leak sysret_ss_attrs null_seg spectre_v1 spectre_v2 spec_store_bypass
+bogomips        : 6188.37
+TLB size        : 2560 4K pages
+clflush size    : 64
+cache_alignment : 64
+address sizes   : 43 bits physical, 48 bits virtual
+power management:
 ```
