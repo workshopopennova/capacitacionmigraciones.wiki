@@ -126,13 +126,13 @@ A continuación se indicaran los pasos necesario para la creación de repositori
 [root@nova ~]# cat /etc/yum.repos.d/rhel82.repo
 [rhel82-BaseOS]
 name=RHEL82 BaseOS Local Repository
-baseurl=ftp:///192.168.0.120/rhel8/BaseOS
+baseurl=ftp:///192.168.100.110/rhel8/BaseOS
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 [rhel82-AppStream]
 name=RHEL82 AppStream Local Repository
-baseurl=ftp:///192.168.0.120/rhel8/AppStream
+baseurl=ftp:///192.168.100.110/rhel8/AppStream
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
