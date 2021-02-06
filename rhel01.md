@@ -131,6 +131,8 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 3. Identificar la ruta donde se encuentran los archivos de log: messages y secure.
 4. Identificar la ruta donde se encuentran los archivos de booteo: vmlinuz y initramfs.
 5. Identificar la ruta donde se encuentran los archivos de configuraciones por defecto.
+6. Listar la información correspondiente a la memoria ram instalada.
+7. Listar la información correspondiente al procesador instalado.
 
 Solución:
 
@@ -248,7 +250,7 @@ DirectMap4k:      106432 kB
 DirectMap2M:     1990656 kB
 DirectMap1G:           0 kB
 ```
-6. Listar la información correspondiente al procesador instalado.
+7. Listar la información correspondiente al procesador instalado.
 ```
 [root@nova ~]# cat /proc/cpuinfo
 processor       : 0
