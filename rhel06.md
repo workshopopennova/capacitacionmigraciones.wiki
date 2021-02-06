@@ -1,6 +1,6 @@
 # 6. Control de acceso básico de archivos.
 
-![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel013.png)
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014.png)
 
 **Meta:**
   * Entender los conceptos necesarios para la administración de usuarios y grupos.
