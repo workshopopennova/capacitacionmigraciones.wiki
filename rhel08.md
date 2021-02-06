@@ -1,6 +1,6 @@
-# 6. Manejo básico de usuarios y grupos.
+# 8. Programación de tareas futuras.
 
-![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel013.png)
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel016.png)
 
 **Meta:**
   * Entender los conceptos necesarios para la administración de usuarios y grupos.
