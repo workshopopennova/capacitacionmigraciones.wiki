@@ -3,18 +3,16 @@
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel015.png)
 
 **Meta:**
-  * Entender los conceptos necesarios para la administración de usuarios y grupos.
+  * Entender los conceptos necesarios para la administración de permisos avanzados en Linux.
 
 **Objetivos:** 
-  * Entender el procedimiento de creación de usuarios y grupos locales dentro del sistema operativo linux.
+  * Entender el procedimiento de asignación de permisos avanzados.
 
 **Secciones:**
-  * Administración de usuarios locales. (Teoría - Demostración)
-  * Administración de grupos locales. (Teoría - Demostración)
-
+  * Administración de permisos con listas de control de acceso. (Teoría - Demostración)
 
 **Laboratorio:**
-  * Creación de usuarios y asignación de grupos locales.
+  * Asignación de permisos con listas de control de acceso (ACL).
 
 # Administración de usuarios locales. (Teoría - Demostración)
 
