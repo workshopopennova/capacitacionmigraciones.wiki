@@ -24,7 +24,7 @@
 * Asignar permisos básicos y cambiar propietarios de diferentes tipos de archivos.
 
 # Permisos básicos en Linux (Teoría - Demostración)
-![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014_01.png)
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014_01.PNG)
 Hay tres tipos principales de cuentas de usuario: **superusuario, usuarios del sistema y usuarios regulares.**
 
 **Superusuario**
