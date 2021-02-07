@@ -83,7 +83,18 @@ Para salir del nivel disabled debemos volver a cambiar el archivo de configuraci
 <br>`# init 6`
 <br>`# getenforce`
 
+SELinux permite proteger servicios, primero regresamos el nivel de SELinux al nivel enforcing
+<br>`# setenforce 1`
 
+A continuación se presenta la instalación de un servicio básico
+<br>`# yum install httpd` Validar que se tenga un repositorio activado
+<br>`# systemctl enable httpd` 
+<br>`# systemctl start httpd` 
+<br>`# firewall-cmd --permanent --add-service=http` 
+<br>`# firewall-cmd --permanent --add-service=https` 
+<br>`# firewall-cmd --reload` 
+
+Con un navegador validamos la correcta ejecución del servicio
 
 
 
