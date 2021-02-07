@@ -31,8 +31,23 @@ En la siguiente imagen entenderemos cada uno de estos puntos.
 <br>
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014_01.PNG)
 
+## Asignación de permisos para usuario, grupo y otros (UGO).
+En el siguiente grafico encontraremos los tipos de permisos básicos que se pueden asignar a los campos de **usuario, grupo y otros**.
 
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014_02.PNG)
+
+## Asignación de permisos con chmod por el método simbólico UGO.
+```
+chmod WhoWhatWhich file|directory
+```
+* Quien es u, g, o, a (para usuario, grupo, otros, todos)
+* Que es +, -, = (para agregar, remover, poner exactamente)
+* Cual es r, w ,x (para lectura, escritura, ejecución)
+
+**Nota: En la asignación de permisos se puede utilizar la opción -R que significa recursivo**
+
+
+
 
 **Superusuario**
 <br>
