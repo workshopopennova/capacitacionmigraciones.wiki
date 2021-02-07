@@ -204,6 +204,45 @@ Podemos verificar que la carpeta sea parte del contenido web con
 
 Volvemos a verificar el navegador web
 
+<h3><br><strong>## Laboratorio 01: Activar SELinux</strong></h3>
+Modificamos el archivo de configuración de SELinux para que este en nivel enforcing
+
+Reiniciamos el sistema operativo
+<br>`# init 6`
+
+Validamos la ejecución de SELinux en el nivel enforcing
+<br>`# getenforce`
+
+<h3><br><strong>## Laboratorio 02: Cambiar el puerto de un servicio con SELinux</strong></h3>
+Instalamos el servicio apache con los comandos
+<br>`# yum install -y httpd`
+<br>`# systemctl enable httpd` 
+<br>`# systemctl start httpd` 
+<br>`# firewall-cmd --permanent --add-service=http` 
+<br>`# firewall-cmd --permanent --add-service=https` 
+<br>`# firewall-cmd --reload` 
+
+Cambiamos el puerto de apache modificando el archivo de configuración
+<br>`# vi /etc/httpd/conf/httpd.conf` 
+<br>Cambiamos `Listen 80` por `Listen 4180`
+
+Agregamos el puerto 4180 al servicio
+<br>`# semanage port -a -t http_port_t -p tcp 4180`
+
+Validamos los puertos
+<br>`# semanage port -l | grep http` 
+
+Ahora podemos reiniciar el servicio apache
+<br>`# systemctl restart httpd`
+
+Abrimos el puerto en el firewall
+<br>`# firewall-cmd --permanent --add-port=3180/tcp`
+<br>` # firewall-cmd --reload`
+
+Validamos el servicio a través del navegador
+
+
+
 
 
 
