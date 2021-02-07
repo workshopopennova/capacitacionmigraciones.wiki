@@ -48,6 +48,78 @@ mask::rwx
 other::r--
 ```
 
+## Comandos ACL
+**Agregar o Modificar un permiso ACL**
+El comando para agregar o modificar un permiso acl es el comando: **setfacl**
+<br>
+Algunos ejemplos de uso referencial
+```
+setfacl -m u:<name>:rwx file or directory
+setfacl -m g:<name>:rwx file or directory
+setfacl -m o::rwx file or directory
+
+setfacl -m u:name:rw- file or directory
+setfacl -m g:name:r-- file or directory
+setfacl -m o::--- file or directory
+```
+**Agregar o Modificar un Permiso ACL de forma recursiva**
+```
+setfacl -Rm u:name:rwx file or directory
+setfacl -Rm g:name:rwx file or directory
+setfacl -Rm o::rwx file or directory
+```
+**Agregar o Modificar un Permiso por Defecto ACL (Solo directorios)**
+```
+setfacl -m d:u:name:rwx directory
+setfacl -m d:g:name:rwx directory
+setfacl -m d:o::rwx directory
+
+setfacl -m d:u:name:rw- directory
+setfacl -m d:g:name:r-- directory
+setfacl -m d:o::--- directory
+```
+**Modificar la Mascara ACL para dar permisos efectivos **
+```
+setfactl -m m::rwx file or directory
+```
+**Nota: La mascara se autocalcula, no se sugiere modificarla a menos que sea necesario.**
+
+**Quitar permisos ACL**
+```
+setfacl -x u:name file or directory
+setfacl -x g:name file or directory
+setfacl -x o::--- file or directory or chmod o+rwx or o-rwx
+```
+**Quitar permisos Default ACL**
+```
+setfacl -x d:u:name directory
+setfacl -x d:g:name directory
+setfacl -x d:o::---  directory
+```
+**Quitar permisos de forma recursiva**
+```
+setfacl -Rx u:name directory
+setfacl -Rx g:name directory
+setfacl -Rx o::--- directory
+```
+
+**Quitar permisos ACL totales **
+```
+setacl -b file or directory
+```
+
+**Listar los atributos de tipo ACL**
+```
+getfacl file or directory
+getfacl -R files or directories
+```
+**Comandos avanzados**
+```
+getfacl file | setfacl --set-file=- file
+getfac directory| setfacl --set-file=- dir
+getfacl --access directory | setfacl -d -M- directory
+```
+
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 1. Crear el grupo prod con identificador de grupo 2000
