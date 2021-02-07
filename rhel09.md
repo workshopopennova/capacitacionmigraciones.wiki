@@ -164,26 +164,45 @@ Desmontamos el contenido web remoto con
 <br>`# mount /var/www/html`
 <br>`# systemctl restart httpd`  
 
+Como siguiente procedimiento intentemos crear un contenido web en una carpeta personalizada, por ejemplo creamos la carpeta webserver
+<br>`# mkdir /var/webserver`
 
+Creamos un archivo index.html
+<br>`# echo "Hola Andy" > /var/webserver/index.html`
 
+Modificamos el archivo de configuración de apache para apuntar a esta nueva carpeta
+<br>`# vi /etc/httpd/conf/httpd.conf`
 
+Reemplazamos las directivas default 
+DocumentRoot "/var/www"
+<Directory "/var/www">
+<Directory "/var/www/html">
 
+Por la nueva carpeta /var/webserver
 
+Reiniciamos el servicio apache
+<br>`# systemctl restart httpd` 
 
+Validamos la pagina de apache con un navegador
 
+SELinux esta protegiendo que los contenidos no permitidos sean ingresados al servicio, intemos reducir el nivel de SELinux y verificar
+<br>`# setenforce 0` 
 
+Regresemos SELinux a enforcing
+<br>`# setenforce 1` 
 
+El motivo que SELinux bloquee el nuevo contenido es porque esa carpeta /var/webserver no esta etiquetado como servicio web, para realizar este procedimiento verificamos el contexto asociado al servicio web, podemos copiarlo de la carpeta /var/www/ con el comando
+<br>`# ll -Z /var/www/`
 
+La carpeta html esta etiquetada como httpd_sys_content_t, este parámetro nos ayudara a configurar la carpeta /var/webserver 
+<br>`# semanage fcontext -a -t httpd_sys_content_t '/var/webserver(/.*)?'`
+<br>`# restorecon -Rv /var/webserver`
 
+Podemos verificar que la carpeta sea parte del contenido web con
+<br>`# semanage fcontext -l | grep webserver`
+<br>`# ll -Z /var/webserver/`
 
-
-
-
-
-
-
-
-
+Volvemos a verificar el navegador web
 
 
 
