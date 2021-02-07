@@ -236,16 +236,62 @@ Ahora podemos reiniciar el servicio apache
 <br>`# systemctl restart httpd`
 
 Abrimos el puerto en el firewall
-<br>`# firewall-cmd --permanent --add-port=3180/tcp`
+<br>`# firewall-cmd --permanent --add-port=4180/tcp`
 <br>` # firewall-cmd --reload`
 
 Validamos el servicio a través del navegador
 
+<h3><br><strong>## Laboratorio 03: Activar o desactivar booleanos</strong></h3>
+Buscamos todos los booleanos relacionados al servicio TFTP
+<br>`# getsebool -a | grep tftp`
 
+Configuramos esos booleanos para que estén activados
+<br>`# setsebool -P tftp_anon_write=on`
+<br>`# setsebool -P ttftp_home_dir=on`
 
+Validamos los booleanos
+<br>`# getsebool -a | grep tftp`
 
+Ahora configuramos el servicio web para que monte el directorio remoto del servidor web del instructor
+<br>`# mount 192.168.100.189:/var/www/html /var/www/html` 
+Validamos el montaje con
+<br>`# df -h` 
 
+Activamos el booleanos que permite montar el webcontent remoto
+<br>`setsebool -P httpd_use_nfs=on`
 
+Validamos el servicio con el navegador web
+
+Desmontamos el punto de montaje para poder ejecutar el siguiente laboratorio
+<br>`# umount /var/www/html` 
+Validamos el desmontaje con
+<br>`# df -h` 
+
+<h3><br><strong>## Laboratorio 04: Configurar carpetas customizada de servicios con SELinux</strong></h3>
+Creamos una carpeta destinada al nuevo contenido web
+<br>`# mkdir /var/apache`
+
+Creamos un archivo index.html
+<br>`# echo "Mi WebServer" > /var/apache/index.html`
+
+Modificamos el archivo de configuración de apache para apuntar a esta nueva carpeta
+<br>`# vi /etc/httpd/conf/httpd.conf`
+
+Reemplazamos las directivas default 
+DocumentRoot "/var/www"
+<Directory "/var/www">
+<Directory "/var/www/html">
+
+Por la nueva carpeta /var/apache
+
+Creamos el contexto de seguridad asociado a la carpeta nueva
+<br>`# semanage fcontext -a -t httpd_sys_content_t '/var/apache(/.*)?'`
+<br>`# restorecon -Rv /var/apache`
+
+Reiniciamos el servicio
+<br>`# systemctl restart httpd`
+
+Volvemos a verificar el navegador web
 
 
 <p><br><a href="idm">volver</a></p>
