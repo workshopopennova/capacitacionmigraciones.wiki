@@ -294,7 +294,7 @@ Reiniciamos el servicio
 Volvemos a verificar el navegador web
 
 
-<p><br><a href="idm">volver</a></p>
+<p><br><a href="rhel">volver</a></p>
 
 
 
