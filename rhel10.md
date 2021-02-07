@@ -1,4 +1,4 @@
-<h1>Gestión de redes i firewall</h1>
+<h1>Gestión de redes y firewall</h1>
 
 <p>
 <strong>Meta:</strong>
@@ -8,64 +8,27 @@
 
 <p>
 <strong>Secciones:</strong>
-<br>- Definición de SELinux
-<br>- Gestión de SELinux
+<br>- Configuración de redes
+<br>- Configuración de firewall
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Activar y desactivar SELinux</strong>
-<br><strong>- Modificar puertos de servicios con SELinux</strong>
-<br><strong>- Activar y desactivar booleanos con SELinux</strong>
-<br><strong>- Modificar carpetas de servicios con SELinux</strong>
+<br><strong>- Configurar una interface de red</strong>
+<br><strong>- Configurar un bonding de red</strong>
+<br><strong>- Crear zonas de firewall</strong>
+<br><strong>- Crear reglas de acceso de firewall</strong>
 
 </p>
 
 <strong>Requisitos:</strong>
 <br><strong>- Sistema RHEL 8</strong>
 
-<h3><br><strong>## Definición de SELinux</strong></h3>
+<h3><br><strong>## Definición de redes de Linux</strong></h3>
 
 <p align=justify>Security-Enhanced Linux (SELinux) es una arquitectura de seguridad para los sistemas Linux® que otorga a los administradores mayor control sobre las personas que pueden acceder al sistema. Originalmente, la Agencia de Seguridad Nacional (NSA) de Estados Unidos desarrolló este producto como una serie de parches para el kernel de Linux utilizando los módulos de seguridad de Linux (LSM).</p>
 
-<p align=justify>SELinux se puso a disposición de la comunidad open source en el año 2000, y se integró al kernel upstream de Linux en 2003.</p>
 
-<h4><strong>¿Cómo funciona SELinux?</strong></h4>
-<p align=justify>SELinux define los controles de acceso para las aplicaciones, los procesos y los archivos dentro de un sistema. Utiliza las políticas de seguridad, que consisten en un conjunto de reglas que indican a SELinux a qué se puede acceder.</p>
+<h3><br><strong>## Gestión de redes</strong></h3>
+Para asignar una IP a una interface libre del sistema operativo primero debemos revisar nuestras interfaces libres con el comando
+<br>`# ip addr show`
 
-<p align=justify>Cuando una aplicación o un proceso, conocidos como sujetos, solicitan acceso a algún objeto, por ejemplo un archivo, SELinux consulta la caché de vector de acceso (AVC), donde se almacenan los permisos de los objetos y los sujetos.</p>
-
-<p align=justify>En caso de que SELinux no pueda tomar una decisión en función de los permisos almacenados en la caché, envía la solicitud al servidor de seguridad, que analiza el contexto de seguridad de la aplicación o del proceso y del archivo. El contexto de seguridad se aplica desde la base de datos de políticas de SELinux. Luego, se otorga o se niega el permiso.</p>
-
-<h4><strong>Aplicación de tipo y etiquetado de SELinux</strong></h4>
-<p align=justify>La aplicación de tipo y el etiquetado son los conceptos más importantes de SELinux.</p>
-
-
-<p align=justify>Este producto trabaja como sistema de etiquetado, lo cual significa que hay una etiqueta de SELinux asociada a cada archivo, proceso y puerto del sistema. Las etiquetas son un método lógico para agrupar elementos, y el kernel las gestiona durante el proceso de arranque.</p>
-
-
-<p align=justify>El formato de las etiquetas es user:role:type:level (el nivel es opcional). El usuario, la función y el nivel se utilizan en implementaciones más avanzadas de SELinux, como la MLS. El tipo de la etiqueta es el aspecto más importante de la política específica.</p>
-
-
-<p align=justify>SELinux utiliza la aplicación del tipo de etiqueta para aplicar cierta política definida en el sistema; es decir, las políticas de SELinux definen si un proceso que se ejecuta con cierto tipo de etiqueta puede acceder a un archivo que tiene determinado tipo de etiqueta.</p>
-
-<h3><br><strong>## Gestión de SELinux</strong></h3>
-<p align=justify>SELinux por default esta habilitado en los sistemas Red Hat Enterprise Linux, para verificar el estado actual de SELInux usamos el comando
-<br>`# getenforce`</br>
-
-Obteniendo como salida
-<br>`Enforcing`</br>
-
-Existen 3 niveles de SELinux:
-<br>enforcing - SELinux security policy is enforced.
-<br>permissive - SELinux prints warnings instead of enforcing.
-<br>disabled - No SELinux policy is loaded.
-
-Con el comando setenforce podemos cambiar al nivel enforcing (setenforce 1) o al nivel permissive (setenforce 0)
-<br>`# setenforce 0`
-<br>`# getenforce`
-
-<br>`# setenforce 1`
-<br>`# getenforce`
-
-Sin embargo para cambiar al nivel disabled debemos modificar el archivo de configuración y reiniciar el sistema
-<br>`# vi /etc/selinux/config`
