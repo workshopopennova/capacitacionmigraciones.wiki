@@ -87,7 +87,7 @@ SELinux permite proteger servicios, primero regresamos el nivel de SELinux al ni
 <br>`# setenforce 1`
 
 A continuación se presenta la instalación de un servicio básico
-<br>`# yum install httpd` Validar que se tenga un repositorio activado
+<br>`# yum install -y httpd` Validar que se tenga un repositorio activado
 <br>`# systemctl enable httpd` 
 <br>`# systemctl start httpd` 
 <br>`# firewall-cmd --permanent --add-service=http` 
