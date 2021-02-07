@@ -200,7 +200,40 @@ Para chgrp se utiliza solo para cambiar el propietario de grupo
 ```
 chgrp <grupo> file|directory
 ```
-
+Ejemplos:
+<br>
+**1. Listar los permisos del archivo file001 y cambiar el propietario al usuario nova.**
+```
+[root@server08 ~]# ls -l file001
+-rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
+[root@server08 ~]# chown nova file001
+[root@server08 ~]# ls -l file001
+-rwxrwxr-x. 1 nova root 0 Feb  6 14:56 file001
+```
+**2. Listar los permisos del archivo file001 y cambiar el grupo propietario a nova.**
+```
+[root@server08 ~]# ls -l  file001
+-rwxrwxr-x. 1 nova root 0 Feb  6 14:56 file001
+[root@server08 ~]# chown :nova file001
+[root@server08 ~]# ls -l  file001
+-rwxrwxr-x. 1 nova nova 0 Feb  6 14:56 file001
+```
+**3. Listar los permisos del archivo file001 y cambiar el usuario y grupo propietario a root.**
+```
+[root@server08 ~]# ls -l  file001
+-rwxrwxr-x. 1 nova nova 0 Feb  6 14:56 file001
+[root@server08 ~]# chown root:root file001
+[root@server08 ~]# ls -l  file001
+-rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
+```
+**4. Listar los permisos del archivo file001 y cambiar solo el grupo propietario a nova.**
+```
+[root@server08 ~]# ls -l file001
+-rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
+[root@server08 ~]# chgrp nova file001
+[root@server08 ~]# ls -l file001
+-rwxrwxr-x. 1 root nova 0 Feb  6 14:56 file001
+```
 **Superusuario**
 <br>
 La cuenta de superusuario es para la administración del sistema. El nombre del superusuario es root y la cuenta tiene UID 0. 
