@@ -67,6 +67,15 @@ Con el comando setenforce podemos cambiar al nivel enforcing (setenforce 1) o al
 <br>`# setenforce 1`
 <br>`# getenforce`
 
+Sin embargo para cambiar al nivel disabled debemos modificar el archivo de configuración y reiniciar el sistema
+<br>`# vi /etc/selinux/config`
+<br>SELINUX=enforcing
+<br>`# vi /etc/selinux/config`
+<br>`# init 6`
+<br>`# getenforce`
+
+
+
 
 
 
