@@ -55,6 +55,21 @@
 Obteniendo como salida
 <br>`Enforcing`</br>
 
+Existen 3 niveles de SELinux:
+<br>enforcing - SELinux security policy is enforced.
+<br>permissive - SELinux prints warnings instead of enforcing.
+<br>disabled - No SELinux policy is loaded.
+
+Con el comando setenforce podemos cambiar al nivel enforcing (setenforce 1) o al nivel permissive (setenforce 0)
+<br>`# setenforce 0`
+<br>`# getenforce`
+
+<br>`# setenforce 1`
+<br>`# getenforce`
+
+
+
+
 
 
 
