@@ -236,20 +236,90 @@ Ejemplos:
 ```
 
 # Administración de permisos especiales. (Teoría - Demostración)
-Los permisos especiales constituyen un cuarto tipo de permiso además del usuario básico, grupo y otros tipos. Como su nombre lo indica, estos permisos proporcionan funciones adicionales relacionadas con el acceso más allá de lo que permiten los tipos de permisos básicos. 
+Los permisos especiales constituyen un cuarto tipo de permiso además del usuario básico, grupo y otros tipos. 
+<br>
+Como su nombre lo indica, estos permisos proporcionan funciones adicionales relacionadas con el acceso más allá de lo que permiten los tipos de permisos básicos. 
 <br>
 <br>
 **La siguiente tabla detalla el impacto de permisos especiales:**
 <br>
-| Columna | Descripción |
-| --- | --- |
-| 1 | Nombre del usuario.|
-| 2 | Password encryptado en /etc/shadow.|
-| 3 | Identificador de usuario uid. |
-| 4 | Identificador de grupo guid.|
-| 5 | Descripción o Gecos.|
-| 5 | Directorio de trabajo.|
-| 6 | Shell.|
+| Permiso Especial | Efectivo en archivos | Efectivo en directorios |
+| --- | --- | --- |
+| u+s (suid) | El archivo se ejecuta como el usuario que posee el archivo, no el usuario que ejecutó el archivo.| Sin efecto. |
+| g+s (sgid) | El archivo se ejectura como el grupo que posee el archivo.| Archivos nuevos creados en el directorio tienen como propietario de grupo al grupo declarado en el directorio donde se ejecuto el permiso.|
+| o+t (sticky) | Sin efecto. | Usuarios con permisos de escritura en el directorio solo podrán remover archivos que les pertenecen, ellos no pueden remover o forzar cambios de otros usuarios.|
+
+### Asignando permisos especiales.
+
+* Simbolicamente: setuid = u+s; setgid = g+s; sticky = o+t
+* Numéricamente: (permiso de 4 dígitos, donde el primero de izquierda a derecha es el permiso especial): setuid = 4; setgid = 2; sticky = 1
+
+Ejemplos:
+<br>
+**1. Asignar el permiso especial de tipo suid al binario fdisk.**
+```
+[root@server08 ~]# su - nova
+Last login: Sun Feb  7 13:16:50 -05 2021 on pts/0
+
+[nova@server08 ~]$ fdisk -l
+fdisk: cannot open /dev/sda: Permission denied
+fdisk: cannot open /dev/sr0: Permission denied
+fdisk: cannot open /dev/mapper/rhel-root: Permission denied
+fdisk: cannot open /dev/mapper/rhel-swap: Permission denied
+
+[nova@server08 ~]$ exit
+logout
+
+[root@server08 ~]# ls -l /usr/sbin/fdisk
+-rwxr-xr-x. 1 root root 134184 Jun 26  2020 /usr/sbin/fdisk
+
+[root@server08 ~]# chmod u+s /usr/sbin/fdisk
+
+[root@server08 ~]# ls -l /usr/sbin/fdisk
+-rwsr-xr-x. 1 root root 134184 Jun 26  2020 /usr/sbin/fdisk
+
+[root@server08 ~]# su - nova
+Last login: Sun Feb  7 13:17:15 -05 2021 on pts/0
+
+[nova@server08 ~]$ fdisk -l
+Disk /dev/sda: 20 GiB, 21474836480 bytes, 41943040 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x840a137c
+
+Device     Boot   Start      End  Sectors Size Id Type
+/dev/sda1  *       2048  2099199  2097152   1G 83 Linux
+/dev/sda2       2099200 41943039 39843840  19G 8e Linux LVM
+
+Disk /dev/mapper/rhel-root: 17 GiB, 18249416704 bytes, 35643392 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+Disk /dev/mapper/rhel-swap: 2 GiB, 2147483648 bytes, 4194304 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+```
+**2. Listar los permisos del archivo file001 y cambiar el grupo propietario a nova.**
+```
+[root@server08 ~]# ls -l  file001
+-rwxrwxr-x. 1 nova root 0 Feb  6 14:56 file001
+[root@server08 ~]# chown :nova file001
+[root@server08 ~]# ls -l  file001
+-rwxrwxr-x. 1 nova nova 0 Feb  6 14:56 file001
+```
+**3. Listar los permisos del archivo file001 y cambiar el usuario y grupo propietario a root.**
+```
+[root@server08 ~]# ls -l  file001
+-rwxrwxr-x. 1 nova nova 0 Feb  6 14:56 file001
+[root@server08 ~]# chown root:root file001
+[root@server08 ~]# ls -l  file001
+-rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
+```
+
 
 # Creación de usuarios locales. (Teoría - Demostración)
 **Comando para crear usuario**
