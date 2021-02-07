@@ -9,7 +9,7 @@
   * Entender el procedimiento de asignación de permisos, propietarios, permisos especiales, permisos predeterminados.
 
 **Secciones:**
-  * Administración de permisos con chmod y chgrp. (Teoría - Demostración)
+  * Administración de permisos con chmod, chown y chgrp. (Teoría - Demostración)
   * Administración de permisos especiales. (Teoría - Demostración)
   * Administración de permisos predeterminados umask. (Teoría - Demostración)
 
@@ -186,10 +186,10 @@ Ejemplos:
 -rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
 ```
 
-## Asignación de propietarios con chowny chgrp.
-Los propietarios de usuario y grupo pueden ser cambiados con el comando chown (change owner). Así también existe el comando chgrp para cambiar específicamente el propietario de grupo de un archivo o directorio.
+## Asignación de propietarios con chown y chgrp.
+Los propietarios de usuario y grupo pueden ser cambiados con el comando chown (change owner). Así también existe el comando chgrp (change group)para cambiar específicamente el propietario de grupo de un archivo o directorio.
 
-Para chown se puede utizar las opciones para solo usuario , solo grupo o ambos
+Para chown se puede utilizar las opciones para solo usuario , solo grupo o ambos
 ```
 chown <usuario> file|directory
 chown :<grupo> file|directory
@@ -234,6 +234,10 @@ Ejemplos:
 [root@server08 ~]# ls -l file001
 -rwxrwxr-x. 1 root nova 0 Feb  6 14:56 file001
 ```
+
+# Administración de permisos especiales. (Teoría - Demostración)
+
+
 **Superusuario**
 <br>
 La cuenta de superusuario es para la administración del sistema. El nombre del superusuario es root y la cuenta tiene UID 0. 
