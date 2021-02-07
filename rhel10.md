@@ -35,7 +35,7 @@ Para asignar una IP a una interface libre del sistema operativo primero debemos 
 Identificamos una interface libre (sin IP asignada) y ejecutamos el comando nmtui
 <br>`# nmtui`
 Seleccionamos la interface libre y le damos editar
-<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/tree/main/images/rhel101.png?raw=true"></p>
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel101.png"></p>
 
 
 
