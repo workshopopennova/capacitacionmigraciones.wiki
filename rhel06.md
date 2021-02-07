@@ -31,6 +31,8 @@ En la siguiente imagen entenderemos cada uno de estos puntos.
 <br>
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014_01.PNG)
 
+<br>
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel014_02.PNG)
 
 **Superusuario**
 <br>
