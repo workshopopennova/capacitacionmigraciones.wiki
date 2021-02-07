@@ -155,34 +155,34 @@ Ejemplos:
 ```
 **5. Listar los permisos del archivo file001 y luego agregarle al campo de otros el permiso de ejecución.**
 ```
-[root@server08 ~]# ls -l  file001
+[root@nova ~]# ls -l  file001
 -r---w-r--. 1 root root 0 Feb  6 14:56 file001
-[root@server08 ~]# chmod 425 file001
-[root@server08 ~]# ls -l  file001
+[root@nova ~]# chmod 425 file001
+[root@nova ~]# ls -l  file001
 -r---w-r-x. 1 root root 0 Feb  6 14:56 file001
 ```
 **6. Listar los permisos del archivo file001 y luego quitarle al campo de otros el permiso de lectura y ejecución.**
 ```
-[root@server08 ~]# ls -l  file001
+[root@nova ~]# ls -l  file001
 -r---w-r-x. 1 root root 0 Feb  6 14:56 file001
-[root@server08 ~]# chmod 420 file001
-[root@server08 ~]# ls -l  file001
+[root@nova ~]# chmod 420 file001
+[root@nova ~]# ls -l  file001
 -r---w----. 1 root root 0 Feb  6 14:56 file001
 ```
 **7. Listar los permisos del archivo file001 y luego asignar los permisos de usuario como lectura y escritura, al grupo como lectura y escritura y a otros solo lectura.**
 ```
-[root@server08 ~]# ls -l file001
+[root@nova ~]# ls -l file001
 -r---w----. 1 root root 0 Feb  6 14:56 file001
-[root@server08 ~]# chmod 664 file001
-[root@server08 ~]# ls -l file001
+[root@nova ~]# chmod 664 file001
+[root@nova ~]# ls -l file001
 -rw-rw-r--. 1 root root 0 Feb  6 14:56 file001
 ```
 **8. Listar los permisos del archivo file001 y luego asignar a usuario, grupo y otros el permiso de ejecucion**
 ```
-[root@server08 ~]# ls -l  file001
+[root@nova ~]# ls -l  file001
 -rw-rw-r--. 1 root root 0 Feb  6 14:56 file001
-[root@server08 ~]# chmod 775 file001
-[root@server08 ~]# ls -l file001
+[root@nova ~]# chmod 775 file001
+[root@nova ~]# ls -l file001
 -rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
 ```
 
@@ -204,34 +204,34 @@ Ejemplos:
 <br>
 **1. Listar los permisos del archivo file001 y cambiar el propietario al usuario nova.**
 ```
-[root@server08 ~]# ls -l file001
+[root@nova ~]# ls -l file001
 -rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
-[root@server08 ~]# chown nova file001
-[root@server08 ~]# ls -l file001
+[root@nova ~]# chown nova file001
+[root@nova ~]# ls -l file001
 -rwxrwxr-x. 1 nova root 0 Feb  6 14:56 file001
 ```
 **2. Listar los permisos del archivo file001 y cambiar el grupo propietario a nova.**
 ```
-[root@server08 ~]# ls -l  file001
+[root@nova ~]# ls -l  file001
 -rwxrwxr-x. 1 nova root 0 Feb  6 14:56 file001
-[root@server08 ~]# chown :nova file001
-[root@server08 ~]# ls -l  file001
+[root@nova ~]# chown :nova file001
+[root@nova ~]# ls -l  file001
 -rwxrwxr-x. 1 nova nova 0 Feb  6 14:56 file001
 ```
 **3. Listar los permisos del archivo file001 y cambiar el usuario y grupo propietario a root.**
 ```
-[root@server08 ~]# ls -l  file001
+[root@nova ~]# ls -l  file001
 -rwxrwxr-x. 1 nova nova 0 Feb  6 14:56 file001
-[root@server08 ~]# chown root:root file001
-[root@server08 ~]# ls -l  file001
+[root@nova ~]# chown root:root file001
+[root@nova ~]# ls -l  file001
 -rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
 ```
 **4. Listar los permisos del archivo file001 y cambiar solo el grupo propietario a nova.**
 ```
-[root@server08 ~]# ls -l file001
+[root@nova ~]# ls -l file001
 -rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
-[root@server08 ~]# chgrp nova file001
-[root@server08 ~]# ls -l file001
+[root@nova ~]# chgrp nova file001
+[root@nova ~]# ls -l file001
 -rwxrwxr-x. 1 root nova 0 Feb  6 14:56 file001
 ```
 
@@ -258,30 +258,30 @@ Ejemplos:
 <br>
 **1. Asignar el permiso especial de tipo suid al binario fdisk.**
 ```
-[root@server08 ~]# su - nova
+[root@nova ~]# su - nova
 Last login: Sun Feb  7 13:16:50 -05 2021 on pts/0
 
-[nova@server08 ~]$ fdisk -l
+[nova@nova ~]$ fdisk -l
 fdisk: cannot open /dev/sda: Permission denied
 fdisk: cannot open /dev/sr0: Permission denied
 fdisk: cannot open /dev/mapper/rhel-root: Permission denied
 fdisk: cannot open /dev/mapper/rhel-swap: Permission denied
 
-[nova@server08 ~]$ exit
+[nova@nova ~]$ exit
 logout
 
-[root@server08 ~]# ls -l /usr/sbin/fdisk
+[root@nova ~]# ls -l /usr/sbin/fdisk
 -rwxr-xr-x. 1 root root 134184 Jun 26  2020 /usr/sbin/fdisk
 
-[root@server08 ~]# chmod u+s /usr/sbin/fdisk
+[root@nova ~]# chmod u+s /usr/sbin/fdisk
 
-[root@server08 ~]# ls -l /usr/sbin/fdisk
+[root@nova ~]# ls -l /usr/sbin/fdisk
 -rwsr-xr-x. 1 root root 134184 Jun 26  2020 /usr/sbin/fdisk
 
-[root@server08 ~]# su - nova
+[root@nova ~]# su - nova
 Last login: Sun Feb  7 13:17:15 -05 2021 on pts/0
 
-[nova@server08 ~]$ fdisk -l
+[nova@nova ~]$ fdisk -l
 Disk /dev/sda: 20 GiB, 21474836480 bytes, 41943040 sectors
 Units: sectors of 1 * 512 = 512 bytes
 Sector size (logical/physical): 512 bytes / 512 bytes
@@ -303,13 +303,63 @@ Units: sectors of 1 * 512 = 512 bytes
 Sector size (logical/physical): 512 bytes / 512 bytes
 I/O size (minimum/optimal): 512 bytes / 512 bytes
 ```
-**2. Listar los permisos del archivo file001 y cambiar el grupo propietario a nova.**
+**2. Asignar el permiso especial de tipo sgid al /shares y configurar accesos para usuarios y grupos.**
 ```
-[root@server08 ~]# ls -l  file001
--rwxrwxr-x. 1 nova root 0 Feb  6 14:56 file001
-[root@server08 ~]# chown :nova file001
-[root@server08 ~]# ls -l  file001
--rwxrwxr-x. 1 nova nova 0 Feb  6 14:56 file001
+[root@nova ~]# groupadd prod
+[root@nova ~]# useradd pedro
+[root@nova ~]# useradd pablo
+[root@nova ~]# usermod -aG prod pedro
+[root@nova ~]# usermod -aG prod pablo
+[root@nova ~]# id pedro
+uid=1001(pedro) gid=1002(pedro) groups=1002(pedro),1001(prod)
+
+[root@nova ~]# id pablo
+uid=1002(pablo) gid=1003(pablo) groups=1003(pablo),1001(prod)
+
+[root@nova ~]# mkdir /shares
+[root@nova ~]# ls -ld /shares/
+drwxr-xr-x. 2 root root 6 Feb  7 13:22 /shares/
+
+[root@nova ~]# chmod 770 /shares/
+[root@nova ~]# chown :prod /shares/
+[root@nova ~]# ls -ld /shares/
+drwxrwx---. 2 root prod 6 Feb  7 13:22 /shares/
+
+[root@nova ~]# su - pedro
+[pedro@nova ~]$ touch /shares/pedro_file01
+[pedro@nova ~]$ exit
+logout
+
+[root@nova ~]# su - pablo
+[pablo@nova ~]$ touch /shares/pablo_file01
+[pablo@nova ~]$ exit
+logout
+
+[root@nova ~]# ls -l /shares/*
+-rw-rw-r--. 1 pablo pablo 0 Feb  7 13:24 /shares/pablo_file01
+-rw-rw-r--. 1 pedro pedro 0 Feb  7 13:23 /shares/pedro_file01
+
+[root@nova ~]# chmod g+s /shares/
+[root@nova ~]# ls -ld /shares/
+drwxrws---. 2 root prod 46 Feb  7 13:24 /shares/
+
+[root@nova ~]# su - pedro
+Last login: Sun Feb  7 13:23:26 -05 2021 on pts/0
+[pedro@snova ~]$ touch /shares/pedro_file100
+[pedro@nova ~]$ exit
+logout
+
+[root@nova ~]# su - pablo
+Last login: Sun Feb  7 13:23:56 -05 2021 on pts/0
+[pablo@nova ~]$ touch /shares/pablo_file100
+[pablo@nova ~]$ exit
+logout
+
+[root@nova ~]# ls -l /shares/*
+-rw-rw-r--. 1 pablo pablo 0 Feb  7 13:24 /shares/pablo_file01
+-rw-rw-r--. 1 pablo prod  0 Feb  7 13:37 /shares/pablo_file100
+-rw-rw-r--. 1 pedro pedro 0 Feb  7 13:23 /shares/pedro_file01
+-rw-rw-r--. 1 pedro prod  0 Feb  7 13:36 /shares/pedro_file100
 ```
 **3. Listar los permisos del archivo file001 y cambiar el usuario y grupo propietario a root.**
 ```
