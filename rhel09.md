@@ -96,6 +96,13 @@ A continuación se presenta la instalación de un servicio básico
 
 Con un navegador validamos la correcta ejecución del servicio
 
+Con el servicio en funcionamiento, intentemos cambiar el puerto de servicios de apache de 80 a 3180, para ello modificamos el archivo de configuración
+<br>`# vi /etc/httpd/conf/httpd.conf` 
+<br>Cambiamos `Listen 80` por `Listen 3180`
+Intentamos reiniciar el servicio
+<br>`# systemctl restart httpd` 
+
+
 
 
 
