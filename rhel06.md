@@ -494,30 +494,56 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 
 Solución:
 
-1. Crear el grupo prod con identificador de grupo 2000
+1. Crear el directorio /root/permisos, luego crear los archivos file001, file002, file003, file004 y crear el directorio /dir001 y /dir002 en la raíz.
 ```
-[root@nova ~]# groupadd -g 2000 prod
+[root@server08 ~]# mkdir /root/permisos
+[root@server08 ~]# touch /root/permisos/file00{1..4}
+[root@server08 ~]# ls -l /root/permisos/
+total 0
+-rw-r--r--. 1 root root 0 Feb  7 16:28 file001
+-rw-r--r--. 1 root root 0 Feb  7 16:28 file002
+-rw-r--r--. 1 root root 0 Feb  7 16:28 file003
+-rw-r--r--. 1 root root 0 Feb  7 16:28 file004
+
+[root@server08 ~]# mkdir /dir00{1..2}
+[root@server08 ~]# ls -ld /dir*
+drwxr-xr-x. 2 root root 6 Feb  7 16:28 /dir001
+drwxr-xr-x. 2 root root 6 Feb  7 16:28 /dir002
 ```
 
-2. Crear el grupo dev con identificador de grupo 3000
+2. Asignar los permisos básicos por el método simbólico al archivo file001 de tal manera que: el usuario tenga permisos de lectura, escritura y ejecución, el grupo tenga permisos de lectura y ejecución y otros no tenga permisos asociados.
 ```
-[root@nova ~]# groupadd -g 3000 dev
+[root@server08 ~]# cd /root/permisos/
+
+[root@server08 permisos]# ls -l file001
+-rw-r--r--. 1 root root 0 Feb  7 16:33 file001
+
+[root@server08 permisos]# chmod u=rwx,g=rx,o=- file001
+[root@server08 permisos]# ls -l file001
+-rwxr-x---. 1 root root 0 Feb  7 16:33 file001
 ```
-3. Crear el grupo qa con identificador de grupo 4000
+
+3. Asignar los permisos básicos por el método simbólico al archivo file002 de tal manera que: tanto usuario, grupo y otros tengan el permiso de ejecución.
 ```
-[root@nova ~]# groupadd -g 4000 qa
+[root@server08 ~]# cd /root/permisos/
+
+[root@server08 permisos]# ls -l file002
+-rw-r--r--. 1 root root 0 Feb  7 16:28 file002
+
+[root@server08 permisos]# chmod a+x file002
+[root@server08 permisos]# ls -l file002
+-rwxr-xr-x. 1 root root 0 Feb  7 16:28 file002
 ```
-4. Crear los usuarios jonas, martha, claudia los cuales deberán pertenecer al grupo prod como grupo secundario
+4. Asignar los permisos básicos por el método numérico al archivo file003 de tal manera que: el usuario tenga lectura, escritura , el grupo tenga lectura, escritura y otros solo lectura.
 ```
-[root@nova ~]# useradd jonas 
-[root@nova ~]# useradd martha
-[root@nova ~]# useradd claudia
-[root@nova ~]# echo "redhat" | passwd --stdin jonas
-[root@nova ~]# echo "redhat" | passwd --stdin martha
-[root@nova ~]# echo "redhat" | passwd --stdin claudia
-[root@nova ~]# usermod -aG prod jonas
-[root@nova ~]# usermod -aG prod martha
-[root@nova ~]# usermod -aG prod claudia
+[root@server08 ~]# cd /root/permisos/
+
+[root@server08 permisos]# ls -l file003
+-rw-r--r--. 1 root root 0 Feb  7 16:28 file003
+
+[root@server08 permisos]# chmod 664 file003
+[root@server08 permisos]# ls -l file003
+-rw-rw-r--. 1 root root 0 Feb  7 16:28 file003
 ```
 5. Crear los usuarios hannah, katharina, charlotte los cuales deberán pertenecer al grupo dev como grupo secundario.
 ```
