@@ -34,8 +34,29 @@ Para asignar una IP a una interface libre del sistema operativo primero debemos 
 
 Identificamos una interface libre (sin IP asignada) y ejecutamos el comando nmtui
 <br>`# nmtui`
+
+Ingresamos a la sección de editar conexiones de red
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel102.png"></p>
+
 Seleccionamos la interface libre y le damos editar
 <p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel101.png"></p>
+
+Ingresamos los datos de red que deseamos, en este caso ingresar la IP 192.168.X.1 donde X es el numero de alumno
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel103.png"></p>
+
+Regresamos a la ventana anterior
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel104.png"></p>
+
+Aceptamos los cambios
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel105.png"></p>
+
+Volvemos a verificar la configuración de red
+<br>`# ip addr show`
+
+En caso la configuración no aplique, podemos forzar el reinicio de la interfaces
+<br>`# systemctl restart NetworkManager`
+
+
 
 
 
