@@ -125,7 +125,7 @@ Ejemplos:
 ```
 [root@nova ~]# ls -l file001
 -rw-r--r--. 1 root root 0 Feb  6 14:56 file001
-[root@nova ~]# chmod u+x file001
+[root@nova ~]# chmod 744 file001
 [root@nova ~]# ls -l file001
 -rwxr--r--. 1 root root 0 Feb  6 14:56 file001
 ```
@@ -133,7 +133,7 @@ Ejemplos:
 ```
 [root@nova ~]# ls -l file001
 -rwxr--r--. 1 root root 0 Feb  6 14:56 file001
-[root@nova ~]# chmod u-wx file001
+[root@nova ~]# chmod 444 file001
 [root@nova ~]# ls -l file001
 -r--r--r--. 1 root root 0 Feb  6 14:56 file001
 ```
@@ -141,7 +141,7 @@ Ejemplos:
 ```
 [root@nova ~]# ls -l file001
 -r--r--r--. 1 root root 0 Feb  6 14:56 file001
-[root@nova ~]# chmod g+w file001
+[root@nova ~]# chmod 464 file001
 [root@nova ~]# ls -l file001
 -r--rw-r--. 1 root root 0 Feb  6 14:56 file001
 ```
@@ -149,7 +149,7 @@ Ejemplos:
 ```
 [root@nova  ~]# ls -l  file001
 -r--rw-r--. 1 root root 0 Feb  6 14:56 file001
-[root@nova  ~]# chmod g-r file001
+[root@nova  ~]# chmod 424 file001
 [root@nova  ~]# ls -l  file001
 -r---w-r--. 1 root root 0 Feb  6 14:56 file001
 ```
@@ -157,7 +157,7 @@ Ejemplos:
 ```
 [root@server08 ~]# ls -l  file001
 -r---w-r--. 1 root root 0 Feb  6 14:56 file001
-[root@server08 ~]# chmod o+x file001
+[root@server08 ~]# chmod 425 file001
 [root@server08 ~]# ls -l  file001
 -r---w-r-x. 1 root root 0 Feb  6 14:56 file001
 ```
@@ -165,7 +165,7 @@ Ejemplos:
 ```
 [root@server08 ~]# ls -l  file001
 -r---w-r-x. 1 root root 0 Feb  6 14:56 file001
-[root@server08 ~]# chmod o-rx file001
+[root@server08 ~]# chmod 420 file001
 [root@server08 ~]# ls -l  file001
 -r---w----. 1 root root 0 Feb  6 14:56 file001
 ```
@@ -173,7 +173,7 @@ Ejemplos:
 ```
 [root@server08 ~]# ls -l file001
 -r---w----. 1 root root 0 Feb  6 14:56 file001
-[root@server08 ~]# chmod u=rw,g=rw,o=r file001
+[root@server08 ~]# chmod 664 file001
 [root@server08 ~]# ls -l file001
 -rw-rw-r--. 1 root root 0 Feb  6 14:56 file001
 ```
@@ -181,7 +181,7 @@ Ejemplos:
 ```
 [root@server08 ~]# ls -l  file001
 -rw-rw-r--. 1 root root 0 Feb  6 14:56 file001
-[root@server08 ~]# chmod a+x file001
+[root@server08 ~]# chmod 775 file001
 [root@server08 ~]# ls -l file001
 -rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
 ```
