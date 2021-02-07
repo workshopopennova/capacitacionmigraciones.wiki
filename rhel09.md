@@ -122,7 +122,62 @@ Volvemos a validar los puertos
 <br>`# semanage port -l | grep http` 
 
 Ahora podemos reiniciar el servicio apache
+<br>`# systemctl restart httpd`
+
+Abrimos el puerto en el firewall
+<br>`# firewall-cmd --permanent --add-port=3180/tcp`
+<br>` # firewall-cmd --reload`
+
+Abrimos un navegador y validamos el servicio en el nuevo puerto
+
+Regresamos la configuracion del servicio al puerto 80
+<br>`# vi /etc/httpd/conf/httpd.conf` 
+<br>Cambiamos `Listen 3180` por `Listen 80`
 <br>`# systemctl restart httpd` 
+
+El instructor habilitara un contenido web via NFS para que pueda ser montado en el servidor 192.168.100.189
+
+Montamos el contenido de ese web remoto en nuestro server
+<br>`# mount 192.168.100.189:/var/www/html /var/www/html` 
+Validamos el montaje con
+<br>`# df -h` 
+
+Abrimos un navegador y verificamos que la pagina default de apache cambie, en este caso no cambio, intetamos reducir el nivel de SELinux
+<br>`# setenforce 0` 
+
+Si volvemos a verificar, la pagina remota ya aparece, esto demuestra que falta configurar SELinux para que permita contenido remoto para el webserver, este nivel se llama booleanos, los cuales son reglas simples de ON y OFF que activan y desactivan caracteristicas, para verlos ejecutamos
+<br>`# getsebool -a` 
+
+Para revisar el booleano relacionado a apache y nfs usamos
+<br>`# getsebool -a | grep http | grep nfs` 
+<br>`httpd_use_nfs --> off`
+
+Este parematro en OFF evita que el servicio web monte un recurso NFS, para permitir esta característica lo cambiamos a ON
+<br>`setsebool -P httpd_use_nfs=on`
+
+Volvemoa a verificar el booleano
+<br>`# getsebool -a | grep http | grep nfs` 
+
+Ahora verificamos el servicio web con un navegador y validamos que el contenido remoto esta disponible
+
+Desmontamos el contenido web remoto con
+<br>`# mount /var/www/html`
+<br>`# systemctl restart httpd`  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
