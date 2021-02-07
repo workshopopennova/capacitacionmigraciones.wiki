@@ -355,134 +355,142 @@ Last login: Sun Feb  7 13:23:56 -05 2021 on pts/0
 [pablo@nova ~]$ exit
 logout
 
-[root@nova ~]# ls -l /shares/*
--rw-rw-r--. 1 pablo pablo 0 Feb  7 13:24 /shares/pablo_file01
+[root@nova ~]# ls -l /shares/* | grep file100
 -rw-rw-r--. 1 pablo prod  0 Feb  7 13:37 /shares/pablo_file100
--rw-rw-r--. 1 pedro pedro 0 Feb  7 13:23 /shares/pedro_file01
 -rw-rw-r--. 1 pedro prod  0 Feb  7 13:36 /shares/pedro_file100
 ```
-**3. Listar los permisos del archivo file001 y cambiar el usuario y grupo propietario a root.**
+**3. Asignar el permiso especial de tipo sticky bot al directorio /shares y verificar.**
 ```
-[root@server08 ~]# ls -l  file001
--rwxrwxr-x. 1 nova nova 0 Feb  6 14:56 file001
-[root@server08 ~]# chown root:root file001
-[root@server08 ~]# ls -l  file001
--rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
+[root@nova ~]# ls -ld /shares/
+drwxrws---. 2 root prod 88 Feb  7 13:37 /shares/
+
+[root@nova ~]# chmod o+t /shares/
+[root@nova ~]# ls -ld /shares/
+drwxrws--T. 2 root prod 88 Feb  7 13:37 /shares/
+
+[root@nova ~]# ls -l /shares/* | grep .*100
+-rw-rw-r--. 1 pablo prod  0 Feb  7 13:37 /shares/pablo_file100
+-rw-rw-r--. 1 pedro prod  0 Feb  7 13:36 /shares/pedro_file100
+
+[root@nova ~]# su - pedro
+Last login: Sun Feb  7 13:36:31 -05 2021 on pts/0
+[pedro@nova ~]$ rm -rf /shares/pablo_file100
+rm: cannot remove '/shares/pablo_file100': Operation not permitted
+[pedro@nova ~]$ exit
+logout
+
+[root@nova ~]# su - pablo
+Last login: Sun Feb  7 13:36:54 -05 2021 on pts/0
+[pablo@nova ~]$ rm -rf /shares/pedro_file100
+rm: cannot remove '/shares/pedro_file100': Operation not permitted
 ```
 
+# Administración de permisos predeterminados umask. (Teoría - Demostración)
 
-# Creación de usuarios locales. (Teoría - Demostración)
-**Comando para crear usuario**
-<br>``useradd <opciones> <username>``
-<br>**Comando para modificar usuario**
-<br>``usermod <opciones> <username>``
-<br>**Comando para borrar usuario**
-<br>``userdel <opciones> <username>``
-<br>**Comando para listar opciones**
-<br>``useradd --help o usermod --help o userdel --help``
-<br>
-<br>**Ejemplos**
-<br>Crear usuario con uid 1001 y shell /bin/bash
-```
-[root@nova ~]# useradd -u 1001 -s /bin/bash operador1001
-```
-<br>Asignar contraseña al usuario operador1001
-```
-[root@nova ~]# echo "redhat" | passwd --stdin operador1001
-```
-<br>Verificador los datos de uid,gid y grupos primarios y secundarios asociados a la cuenta
-```
-[root@nova ~]# id operador1001
-uid=1001(operador1001) gid=1001(operador1001) groups=1001(operador1001)
-```
-<br>Modificar el nombre del usuario operador1001 por operador100
-```
-[root@nova ~]# usermod -l operador100 operador1001
-```
-<br>Eliminar la cuenta operador100
-```
-[root@nova ~]# userdel -r operador100
-```
-# Administración de grupos locales. (Teoría - Demostración)
+Cuando se crean archivos y directorios inicialmente el sistema les asigna unos permisos por defecto estos permisos por defecto se calculan con un valor de umask que tiene las siguientes consideraciones:
 
-**Objetivos**:
-  Después de completar esta sección el estudiante estará preparado para:
-* Crear grupos locales y entender los archivos de configuración implicados.
+* Para archivos 0666 - umask.
+* Para directorios 0777 - umask.
 
-# Grupos Locales Linux (Teoría - Demostración)
-Hay dos tipos de grupos: **grupos primarios, grupos secundarios o suplementarios.**
-<br>
-<br>**Grupos primarios**
-<br>
-Es el que provee el parámetro gid que es el identificador del grupo primario, por lo general cuando se crea un usuario este grupo se crea con el mismo nombre del usuario y sirve para asignar los permisos para ese usuario a los recursos del sistema.
-<br>
-<br>**Grupo secundario o suplementarios**
-<br>
-Son los grupos que sea crean con el propósito de agrupar usuarios que realizan tareas en conjunto con un cierto propósito. 
-<br>Por ejemplo: developers,devops,netadmins,storageadmins, entre otros. Estos deben agregarse al usuario sin modificar su grupo primario.
+El valor del parámetro umask uno lo puede configurar en:
 
-**Archivo principal:** \/etc\/group
-<br>**Formato:** group01: x: 10000: user01,user02,user03
-<br>
-<br>
-**Las columnas representan la siguiente informacion:**
-| Columna | Descripción |
-| --- | --- |
-| 1 | Nombre del grupo.|
-| 2 | Password de grupo, valor teórico.|
-| 3 | Identificador de grupo gid. |
-| 4 | Lista de usuarios.|
+1. El home de un usuario especifico dentro del archivo .bashrc y/o .bash_profile
+2. Globalmente en los archivos /etc/profile /etc/bashrc
 
-# Creación de grupos locales. (Teoría - Demostración)
-**Comando para crear grupo**
-<br>``groupadd <opciones> <groupname>``
-<br>**Comando para modificar grupo**
-<br>``groupmod <opciones> <groupname>``
-<br>**Comando para borrar grupo**
-<br>``groupdel <opciones> <groupname>``
-<br>**Comando para listar opciones**
-<br>``groupadd --help o groupmod --help o groupdel --help``
+Ejemplos:
 <br>
-<br>**Ejemplos**
-<br>Crear grupo con gid 2000 y de nombre developers
+**1. Modificar el valor de umask con el valor 0022 para el usuario pedro .**
 ```
-[root@nova ~]# groupadd -g 2000 developers
-```
-<br>Verificador los datos del grupo
-```
-[root@nova ~]# grep developers /etc/group
-developers:x:2000:
-```
-<br>Modificar el nombre del grupo developers por devops
-```
-[root@nova ~]# groupmod -n devops developers
-```
-<br>Eliminar el grupo devops
-```
-[root@nova ~]# groupdel devops
-```
-<br>Crear el usuario devops01 y agregar los grupos prod, dev y qa como grupos secundarios.
-```
-[root@nova ~]# useradd devops
-[root@nova ~]# groupadd prod
-[root@nova ~]# groupadd dev
-[root@nova ~]# groupadd qa
-[root@nova ~]# usermod -aG prod devops
-[root@nova ~]# usermod -aG dev devops
-[root@nova ~]# usermod -aG qa devops
-[root@nova ~]# id devops
-uid=1002(devops) gid=1002(devops) groups=1002(devops),2001(prod),2002(dev),2003(qa)
+[root@nova ~]# su - pedro
+Last login: Sun Feb  7 14:08:39 -05 2021 on pts/0
+[pedro@nova ~]$ umask
+0002
+[pedro@nova ~]$ echo "umask 0022" >> ~/.bashrc
+[pedro@nova ~]$ cat ~/.bashrc
+# .bashrc
 
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+        . /etc/bashrc
+fi
+
+# User specific environment
+if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]
+then
+    PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+fi
+export PATH
+
+# Uncomment the following line if you don't like systemctl's auto-paging feature:
+# export SYSTEMD_PAGER=
+
+# User specific aliases and functions
+umask 0022
+[pedro@nova ~]$ exit
+logout
+
+[root@nova ~]# su - pedro
+Last login: Sun Feb  7 14:18:33 -05 2021 on pts/0
+[pedro@nova ~]$ umask
+0022
+
+[pedro@nova ~]$ touch file01
+[pedro@nova ~]$ mkdir dir01
+
+[pedro@nova ~]$ ls -l ~
+total 0
+drwxr-xr-x. 2 pedro pedro 6 Feb  7 14:25 dir01
+-rw-r--r--. 1 pedro pedro 0 Feb  7 14:24 file01
 ```
-# Laboratorio: Asignación de permisos basicos
+**2. Modificar el valor de umask de forma global para todos los usuarios ecepto root.**
+```
+[root@nova ~]# vi /etc/profile
+59 if [ $UID -gt 199 ] && [ "`/usr/bin/id -gn`" = "`/usr/bin/id -un`" ]; then
+60     umask 002   # << Modificar esta linea para usuarios 
+61 else
+62     umask 022   # << Modificar esta linea para root
+63 fi
+
+[root@nova ~]# vi /etc/bashrc
+74 if [ $UID -gt 199 ] && [ "`/usr/bin/id -gn`" = "`/usr/bin/id -un`" ]; then
+75     umask 002   # << Modificar esta linea para usuarios
+76 else
+77     umask 022   # << Modificar esta linea para root 
+78 fi
+
+[root@nova ~]# su - nova
+Last login: Sun Feb  7 14:27:29 -05 2021 on pts/0
+[nova@nova ~]$ umask
+0027
+
+[nova@server08 ~]$ touch file01
+[nova@server08 ~]$ mkdir dir01
+[nova@server08 ~]$ ls -l ~
+total 0
+drwxr-x---. 2 nova nova 6 Feb  7 14:33 dir01
+-rw-r-----. 1 nova nova 0 Feb  7 14:33 file01
+
+[root@server08 umask]# touch file01
+[root@server08 umask]# mkdir dir01
+[root@server08 umask]# ls -l ~/umask/
+total 0
+drwxr-xr-x. 2 root root 6 Feb  7 14:34 dir01
+-rw-r--r--. 1 root root 0 Feb  7 14:34 file01
+```
+
+# Laboratorio: Asignación de permisos básicos
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
-1. Crear el grupo prod con identificador de grupo 2000
-2. Crear el grupo dev con identificador de grupo 3000
-3. Crear el grupo qa con identificador de grupo 4000
-4. Crear los usuarios jonas, martha, claudia los cuales deberán pertenecer al grupo prod como grupo secundario
-5. Crear los usuarios hannah, katharina, charlotte los cuales deberán pertenecer al grupo dev como grupo secundario.
-6. Crear los usuarios noah, helge, peter los cuales deberán pertenecer al grupo qa como grupo secundario.
-Nota: El password para todos los usuarios deberá ser ``redhat`` y deberán conservar su grupo primario.
+1. Crear el directorio /root/permisos, luego crear los archivos file001, file002, file003, file004 y crear el directorio /dir001 y /dir 002 en la raíz.
+2. Asignar los permisos básicos por el método simbólico al archivo file001 de tal manera que: el usuario tenga permisos de lectura, escritura y ejecución, el grupo tenga permisos de lectura y ejecución y otros no tenga permisos asociados.
+3. Asignar los permisos básicos por el método simbólico al archivo file002 de tal manera que: tanto usuario, grupo y otros tengan el permiso de ejecución.
+4. Asignar los permisos básicos por el método numérico al archivo file003 de tal manera que: el usuario tenga lectura, escritura , el grupo tenga lectura, escritura y otros solo lectura.
+5. Crear el usuario pedro y el grupo produccion, pedro debe pertener al grupo produccion, posteriormente cambiar de propietario y grupo propietario al directorio /dir001 de tal forma que pedro sea el propietario y produccion el grupo propietario.
+6. Cambiar en el directorio /dir002 solo el propietario de grupo a produccion.
+7. Asignar al binario fdisk el permiso especial suid.
+8. Crear el recurso colaborativo /shares a nivel de la raíz, configurarlo con permisos de la siguiente forma: usuario deberá ser root y tendrá los permisos de lectura, escritura y ejecución, el grupo deberá ser produccion y tendrá los permisos de lectura, escritura y ejecución, otros no deberán tener ningún permiso asociado. El Directorio deberá tener configurado el sgid de tal manera que los archivos que se creen dentro de /shares hereden el grupo produccion definido.
+9. Configurar el directorio /shares de tal manera que los usuario pertenecientes al grupo produccion no puedan eliminarse archivos unos de otros. Para este ejercicio crear el usuario pablo, que deberá también pertenecer al grupo produccion. Hint: para validar la configuración tanto pedro y pablo deberán crear un archivo dentro de /shares con su nombre, luego al hacer un su - pedro y ejecutar rm -rf /shares/pablo deberá salir operación no permitida, de la misma manera al hacer un su - pablo y ejecutar rm -rf /shares/pedro deberá salir el mismo mensaje.
+10. Configurar para el usuario pedro el valor de umask 0022.
+11. Configurar de manera global el valor de umask para usuario a 027. Hint: Al hacer un su - pablo y ejecutar el comando umask el deberá mostrar el valor de 0027, para root el valor de umask será 0022 y para pedro su - pedro el valor será 0022, crear en cada usuario un archivo y un directorio
 
 Solución:
 
