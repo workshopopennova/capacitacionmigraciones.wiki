@@ -185,6 +185,22 @@ Ejemplos:
 [root@server08 ~]# ls -l file001
 -rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
 ```
+
+## Asignación de propietarios con chmod y chgrp.
+Los propietarios de usuario y grupo pueden ser cambiados con el comando chown (change owner). Así también existe el comando chgrp para cambiar específicamente el propietario de grupo de un archivo o directorio.
+
+Para chown se puede utizar las opciones para solo usuario , solo grupo o ambos
+```
+chown <usuario> file|directory
+chown :<grupo> file|directory
+chown <usuario>:<grupo> file|directory
+```
+
+Para chgrp se utiliza solo para cambiar el propietario de grupo
+```
+chgrp <grupo> file|directory
+```
+
 **Superusuario**
 <br>
 La cuenta de superusuario es para la administración del sistema. El nombre del superusuario es root y la cuenta tiene UID 0. 
