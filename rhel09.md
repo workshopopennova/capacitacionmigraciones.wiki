@@ -102,6 +102,29 @@ Con el servicio en funcionamiento, intentemos cambiar el puerto de servicios de 
 Intentamos reiniciar el servicio
 <br>`# systemctl restart httpd` 
 
+El sistema nos mostrara un error al reiniciar el servicio, esto ocurre porque SELinux previene que el servicio sea iniciado en un puerto no registrado
+Intentemos reducir el nivel de SELinux a permissive y reniciar el servicio apache
+<br>`# setenforce 0` 
+<br>`# systemctl restart httpd` 
+
+En este caso si se puede reiniciar el servicio apache y ahora si escucha en el puerto 3180, sin embargo esto no es una solución ya que estamos reduciendo la seguridad del sistema, la solución es registrar el puerto 3180 en el servicio apache
+
+Regresamos el SELinux al nivel enforcing
+<br>`# setenforce 1` 
+
+Verificamos el servicio apache desde SELinux
+<br>`# semanage port -l | grep http` 
+
+Podemos validar que http_port_t muestra los puertos permitidos por el servicio, a esta lista le agregamos el puerto 3180
+<br>`# semanage port -a -t http_port_t -p tcp 3180`
+
+Volvemos a validar los puertos
+<br>`# semanage port -l | grep http` 
+
+Ahora podemos reiniciar el servicio apache
+<br>`# systemctl restart httpd` 
+
+
 
 
 
