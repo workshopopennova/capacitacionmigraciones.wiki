@@ -186,7 +186,7 @@ Ejemplos:
 -rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
 ```
 
-## Asignación de propietarios con chmod y chgrp.
+## Asignación de propietarios con chowny chgrp.
 Los propietarios de usuario y grupo pueden ser cambiados con el comando chown (change owner). Así también existe el comando chgrp para cambiar específicamente el propietario de grupo de un archivo o directorio.
 
 Para chown se puede utizar las opciones para solo usuario , solo grupo o ambos
