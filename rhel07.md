@@ -29,10 +29,12 @@ diferentes conjuntos de permisos de archivos por parte de varios usuarios y grup
 proporcionar esta función.
 
 ### Interpretar los permisos ACL
+Los archivos o directorios que contengan un símbolo + al final indican que hay atributos extendidos de tipo ACL que hay que visualizar con comandos particulares de acl.
 ```
 [root@server08 acl]# ls -l /acl/file001
 -rw-rwxr--+ 1 root root 0 Feb  7 17:25 /acl/file001
 ```
+Para listar el contenido de la tabla acl de un archivo o directorio se ejecuta el siguiente comando
 ```
 [root@server08 acl]# getfacl /acl/file001
 getfacl: Removing leading '/' from absolute path names
