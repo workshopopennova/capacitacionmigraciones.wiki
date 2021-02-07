@@ -78,7 +78,7 @@ setfacl -m d:u:name:rw- directory
 setfacl -m d:g:name:r-- directory
 setfacl -m d:o::--- directory
 ```
-**Modificar la Mascara ACL para dar permisos efectivos **
+**Modificar la Mascara ACL para dar permisos efectivos**
 ```
 setfactl -m m::rwx file or directory
 ```
@@ -103,7 +103,7 @@ setfacl -Rx g:name directory
 setfacl -Rx o::--- directory
 ```
 
-**Quitar permisos ACL totales **
+**Quitar permisos ACL totales**
 ```
 setacl -b file or directory
 ```
