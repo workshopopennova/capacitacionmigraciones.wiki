@@ -46,7 +46,72 @@ chmod WhoWhatWhich file|directory
 
 **Nota: En la asignación de permisos se puede utilizar la opción -R que significa recursivo**
 
-
+Ejemplos:
+<br>
+**1. Listar los permisos del archivo file001 y luego agregarle al campo de usuario el permiso de ejecución.**
+```
+[root@nova ~]# ls -l file001
+-rw-r--r--. 1 root root 0 Feb  6 14:56 file001
+[root@nova ~]# chmod u+x file001
+[root@nova ~]# ls -l file001
+-rwxr--r--. 1 root root 0 Feb  6 14:56 file001
+```
+**2. Listar los permisos del archivo file001 y luego quitarle al campo de usuario el permiso de escritura y ejecución.**
+```
+[root@nova ~]# ls -l file001
+-rwxr--r--. 1 root root 0 Feb  6 14:56 file001
+[root@nova ~]# chmod u-wx file001
+[root@nova ~]# ls -l file001
+-r--r--r--. 1 root root 0 Feb  6 14:56 file001
+```
+**3. Listar los permisos del archivo file001 y luego agregarle al campo de grupo el permiso de escritura.**
+```
+[root@nova ~]# ls -l file001
+-r--r--r--. 1 root root 0 Feb  6 14:56 file001
+[root@nova ~]# chmod g+w file001
+[root@nova ~]# ls -l file001
+-r--rw-r--. 1 root root 0 Feb  6 14:56 file001
+```
+**4. Listar los permisos del archivo file001 y luego quitarle al campo de grupo el permiso de lectura.**
+```
+[root@nova  ~]# ls -l  file001
+-r--rw-r--. 1 root root 0 Feb  6 14:56 file001
+[root@nova  ~]# chmod g-r file001
+[root@nova  ~]# ls -l  file001
+-r---w-r--. 1 root root 0 Feb  6 14:56 file001
+```
+**5. Listar los permisos del archivo file001 y luego agregarle al campo de otros el permiso de ejecución.**
+```
+[root@server08 ~]# ls -l  file001
+-r---w-r--. 1 root root 0 Feb  6 14:56 file001
+[root@server08 ~]# chmod o+x file001
+[root@server08 ~]# ls -l  file001
+-r---w-r-x. 1 root root 0 Feb  6 14:56 file001
+```
+**6. Listar los permisos del archivo file001 y luego quitarle al campo de otros el permiso de lectura y ejecución.**
+```
+[root@server08 ~]# ls -l  file001
+-r---w-r-x. 1 root root 0 Feb  6 14:56 file001
+[root@server08 ~]# chmod o-rx file001
+[root@server08 ~]# ls -l  file001
+-r---w----. 1 root root 0 Feb  6 14:56 file001
+```
+**7. Listar los permisos del archivo file001 y luego asignar los permisos de usuario como lectura y escritura, al grupo como lectura y escritura y a otros solo lectura.**
+```
+[root@server08 ~]# ls -l file001
+-r---w----. 1 root root 0 Feb  6 14:56 file001
+[root@server08 ~]# chmod u=rw,g=rw,o=r file001
+[root@server08 ~]# ls -l file001
+-rw-rw-r--. 1 root root 0 Feb  6 14:56 file001
+```
+**8. Listar los permisos del archivo file001 y luego asignar a usuario, grupo y otros el permiso de ejecucion**
+```
+[root@server08 ~]# ls -l  file001
+-rw-rw-r--. 1 root root 0 Feb  6 14:56 file001
+[root@server08 ~]# chmod a+x file001
+[root@server08 ~]# ls -l file001
+-rwxrwxr-x. 1 root root 0 Feb  6 14:56 file001
+```
 
 
 **Superusuario**
