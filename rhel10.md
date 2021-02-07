@@ -56,6 +56,44 @@ Volvemos a verificar la configuración de red
 En caso la configuración no aplique, podemos forzar el reinicio de la interfaces
 <br>`# systemctl restart NetworkManager`
 
+Poddemos usar las redes disponibles para crear un bonding de redes, primero identificamos 2 redes disponibles, en este caso la interface ens224 y ens256, verifique cuales son sus redes disponibles
+
+Para crear una interface virtual usamos el siguiente procedimiento
+<br>`# nmcli con add type bond ifname bond0`
+
+Podemos elegir las opciones del bonding, como el protocolo de alta disponibilidad y el tiempo de verificación de enlace en milisengundos
+<br>`# nmcli con add type bond ifname bond0 bond.options "mode=balance-rr,miimon=100"`
+
+Ahora ingresamos a este bonding interfaces de redes libres como la ens224 y la ens256
+<br>`# nmcli con add type ethernet ifname ens256 master bond0`
+<br>`# nmcli con add type ethernet ifname ens224 master bond0`
+
+Verificamos la disponibilidad del bonding con el comando
+<br>`# ethtol bond0`
+<br>`# ip addr show`
+
+También podemos tratar este bonding como interface ethernet con opciones configurables con el comando
+<br>`# mntui`
+
+
+
+
+
+
+   54  nmcli con add type ethernet ifname ens256 master bond0
+   55  ip addr show
+   56  ethtool bond0
+   57  ifdown ens224
+   58  ethtool bond0
+   59  nmcli con down bond-slave-ens224
+   60  ethtool bond0
+   61  nmtui
+   62  ip addr show
+   63  nmcli con add type ethernet ifname ens256 master bond0
+   64  nmcli con add type ethernet ifname ens2224 master bond0
+   65  nmcli con add type ethernet ifname ens224 master bond0
+
+
 
 
 
