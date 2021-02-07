@@ -236,44 +236,11 @@ Ejemplos:
 ```
 
 # Administración de permisos especiales. (Teoría - Demostración)
-
-
-**Superusuario**
-<br>
-La cuenta de superusuario es para la administración del sistema. El nombre del superusuario es root y la cuenta tiene UID 0. 
-El superusuario tiene acceso completo al sistema.
+Los permisos especiales constituyen un cuarto tipo de permiso además del usuario básico, grupo y otros tipos. Como su nombre lo indica, estos permisos proporcionan funciones adicionales relacionadas con el acceso más allá de lo que permiten los tipos de permisos básicos. 
 <br>
 <br>
-**Usuario de sistema o Usuario de servicio**
+**La siguiente tabla detalla el impacto de permisos especiales:**
 <br>
-El sistema tiene cuentas de usuario del sistema que son utilizadas por procesos que brindan soporte servicios. Estos procesos, o demonios, generalmente no necesitan ejecutarse como superusuario. Son cuentas no privilegiadas asignadas que les permiten proteger sus archivos y otros recursos de entre sí y de los usuarios regulares del sistema. Los usuarios no inician sesión de forma interactiva mediante un sistema cuenta de usuario.
-<br>
-<br>
-**Usuario o Usuario regular**
-<br>
-La mayoría de los usuarios tienen cuentas de usuario regulares que utilizan para su trabajo diario. Como sistema usuarios, los usuarios habituales tienen acceso limitado al sistema.
-<br>
-<br>
-**UID ranges**
-<br>
-<br>
-El **UID 0** siempre se asigna a la cuenta de superusuario, **root.**
-<br>
-<br>
-El **UID 1-200** es un rango de **"usuarios del sistema"** **asignados estáticamente** a los procesos del sistema por **Red Hat.**
-<br>
-<br>
-El **UID 201-999** es un rango de **"usuarios del sistema"** que **utilizan** los **procesos del sistema** que **no poseen archivos en el sistema de archivos.**
-<br>
-<br>
-El **UID 1000+** es el rango disponible para su asignación a **usuarios regulares.**
-<br>
-<br>
-**Archivo principal:** \/etc\/passwd
-<br>**Formato:** user01: x :1000:1000:User One:\/home\/user01:\/bin\/bash
-<br>
-<br>
-**Las columnas representan la siguiente informacion:**
 | Columna | Descripción |
 | --- | --- |
 | 1 | Nombre del usuario.|
