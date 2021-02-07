@@ -486,11 +486,11 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 4. Asignar los permisos básicos por el método numérico al archivo file003 de tal manera que: el usuario tenga lectura, escritura , el grupo tenga lectura, escritura y otros solo lectura.
 5. Crear el usuario pedro y el grupo produccion, pedro debe pertener al grupo produccion, posteriormente cambiar de propietario y grupo propietario al directorio /dir001 de tal forma que pedro sea el propietario y produccion el grupo propietario.
 6. Cambiar en el directorio /dir002 solo el propietario de grupo a produccion.
-7. Asignar al binario fdisk el permiso especial suid.
+7. Asignar al binario fdisk el permiso especial suid. Hint: Validar que el usuario pedro inicialmente no pueda utilizar fdisk -l , posterior a la asignación del suid el usuario pedro debe poder utilizar el fdisk -l.
 8. Crear el recurso colaborativo /shares a nivel de la raíz, configurarlo con permisos de la siguiente forma: usuario deberá ser root y tendrá los permisos de lectura, escritura y ejecución, el grupo deberá ser produccion y tendrá los permisos de lectura, escritura y ejecución, otros no deberán tener ningún permiso asociado. El Directorio deberá tener configurado el sgid de tal manera que los archivos que se creen dentro de /shares hereden el grupo produccion definido.
 9. Configurar el directorio /shares de tal manera que los usuario pertenecientes al grupo produccion no puedan eliminarse archivos unos de otros. Para este ejercicio crear el usuario pablo, que deberá también pertenecer al grupo produccion. Hint: para validar la configuración tanto pedro y pablo deberán crear un archivo dentro de /shares con su nombre, luego al hacer un su - pedro y ejecutar rm -rf /shares/pablo deberá salir operación no permitida, de la misma manera al hacer un su - pablo y ejecutar rm -rf /shares/pedro deberá salir el mismo mensaje.
 10. Configurar para el usuario pedro el valor de umask 0022.
-11. Configurar de manera global el valor de umask para usuario a 027. Hint: Al hacer un su - pablo y ejecutar el comando umask el deberá mostrar el valor de 0027, para root el valor de umask será 0022 y para pedro su - pedro el valor será 0022, crear en cada usuario un archivo y un directorio
+11. Configurar de manera global el valor de umask para usuario a 027. Hint: Al hacer un su - pablo y ejecutar el comando umask el deberá mostrar el valor de 0027, para root el valor de umask será 0022 y para pedro su - pedro el valor será 0022, crear en cada usuario un archivo y un directorio.
 
 Solución:
 
@@ -545,27 +545,180 @@ drwxr-xr-x. 2 root root 6 Feb  7 16:28 /dir002
 [root@server08 permisos]# ls -l file003
 -rw-rw-r--. 1 root root 0 Feb  7 16:28 file003
 ```
-5. Crear los usuarios hannah, katharina, charlotte los cuales deberán pertenecer al grupo dev como grupo secundario.
+5. Crear el usuario pedro y el grupo produccion, pedro debe pertener al grupo produccion, posteriormente cambiar de propietario y grupo propietario al directorio /dir001 de tal forma que pedro sea el propietario y produccion el grupo propietario.
 ```
-[root@nova ~]# useradd hannah 
-[root@nova ~]# useradd katharina
-[root@nova ~]# useradd charlotte
-[root@nova ~]# echo "redhat" | passwd --stdin hannah
-[root@nova ~]# echo "redhat" | passwd --stdin katharina
-[root@nova ~]# echo "redhat" | passwd --stdin charlotte
-[root@nova ~]# usermod -aG dev hannah
-[root@nova ~]# usermod -aG dev katharina
-[root@nova ~]# usermod -aG dev charlotte
+[root@server08 permisos]# useradd pedro
+[root@server08 permisos]# echo "redhat" | passwd --stdin pedro
+Changing password for user pedro.
+passwd: all authentication tokens updated successfully.
+
+[root@server08 permisos]# groupadd produccion
+[root@server08 permisos]# usermod -aG produccion pedro
+[root@server08 permisos]# id pedro
+uid=1001(pedro) gid=1002(pedro) groups=1002(pedro),1003(produccion)
+
+[root@server08 ~]# ls -ld /dir001
+drwxr-xr-x. 2 root root 6 Feb  7 16:28 /dir001
+
+[root@server08 ~]# chown pedro.produccion /dir001
+[root@server08 ~]# ls -ld /dir001
+drwxr-xr-x. 2 pedro produccion 6 Feb  7 16:28 /dir001
 ```
-6. Crear los usuarios noah, helge, peter los cuales deberán pertenecer al grupo qa como grupo secundario.
+6. Cambiar en el directorio /dir002 solo el propietario de grupo a produccion.
 ```
-[root@nova ~]# useradd noah
-[root@nova ~]# useradd helge
-[root@nova ~]# useradd peter
-[root@nova ~]# echo "redhat" | passwd --stdin noah
-[root@nova ~]# echo "redhat" | passwd --stdin helge
-[root@nova ~]# echo "redhat" | passwd --stdin peter
-[root@nova ~]# usermod -aG qa noah
-[root@nova ~]# usermod -aG qa helge
-[root@nova ~]# usermod -aG qa peter 
+[root@server08 ~]# ls -ld /dir002
+drwxr-xr-x. 2 root root 6 Feb  7 16:28 /dir002
+
+[root@server08 ~]# chown :produccion /dir002/
+[root@server08 ~]# ls -ld /dir002
+drwxr-xr-x. 2 root produccion 6 Feb  7 16:28 /dir002
+```
+
+7. Asignar al binario fdisk el permiso especial suid. Hint: Validar que el usuario pedro inicialmente no pueda utilizar fdisk -l , posterior a la asignación del suid el usuario pedro debe poder utilizar el fdisk -l.
+```
+[root@server08 ~]# which fdisk
+/usr/sbin/fdisk
+
+[root@server08 ~]# ls -l /usr/sbin/fdisk
+-rwxr-xr-x. 1 root root 134184 Jun 26  2020 /usr/sbin/fdisk
+
+[root@server08 ~]# su - pedro
+[pedro@server08 ~]$ fdisk -l
+fdisk: cannot open /dev/sda: Permission denied
+fdisk: cannot open /dev/sr0: Permission denied
+fdisk: cannot open /dev/mapper/rhel-root: Permission denied
+fdisk: cannot open /dev/mapper/rhel-swap: Permission denied
+[pedro@server08 ~]$ exit
+logout
+
+[root@server08 ~]# chmod u+s /usr/sbin/fdisk
+[root@server08 ~]# ls -l /usr/sbin/fdisk
+-rwsr-xr-x. 1 root root 134184 Jun 26  2020 /usr/sbin/fdisk
+
+[root@server08 ~]# su - pedro
+Last login: Sun Feb  7 16:59:27 -05 2021 on pts/0
+
+[pedro@server08 ~]$ fdisk -l
+Disk /dev/sda: 20 GiB, 21474836480 bytes, 41943040 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x840a137c
+
+Device     Boot   Start      End  Sectors Size Id Type
+/dev/sda1  *       2048  2099199  2097152   1G 83 Linux
+/dev/sda2       2099200 41943039 39843840  19G 8e Linux LVM
+
+Disk /dev/mapper/rhel-root: 17 GiB, 18249416704 bytes, 35643392 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+Disk /dev/mapper/rhel-swap: 2 GiB, 2147483648 bytes, 4194304 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+```
+8. Crear el recurso colaborativo /shares a nivel de la raíz, configurarlo con permisos de la siguiente forma: usuario deberá ser root y tendrá los permisos de lectura, escritura y ejecución, el grupo deberá ser produccion y tendrá los permisos de lectura, escritura y ejecución, otros no deberán tener ningún permiso asociado. El Directorio deberá tener configurado el sgid de tal manera que los archivos que se creen dentro de /shares hereden el grupo produccion definido. Hint: Para este ejercicio crear un usuario adicional llamado pablo que también pertenezca al grupo produccion, una vez configurado el recurso crear dentro de /shares tanto con el usuario pedro y pablo un archivo con el nombre de cada usuario correspondientemente.
+```
+[root@server08 ~]# mkdir /shares
+[root@server08 ~]# chown root.produccion /shares/
+[root@server08 ~]# chmod 770 /shares/
+[root@server08 ~]# chmod g+s /shares/
+[root@server08 ~]# useradd pablo
+[root@server08 ~]# echo "redhat" | passwd --stdin pablo
+Changing password for user pablo.
+passwd: all authentication tokens updated successfully.
+
+[root@server08 ~]# usermod -aG produccion pablo
+[root@server08 ~]# su - pablo
+Last login: Sun Feb  7 17:04:36 -05 2021 on pts/0
+[pablo@server08 ~]$ touch /shares/pablo
+[pablo@server08 ~]$ exit
+logout
+
+[root@server08 ~]# su - pedro
+Last login: Sun Feb  7 16:59:45 -05 2021 on pts/0
+[pedro@server08 ~]$ touch  /shares/pedro
+[pedro@server08 ~]$ exit
+logout
+
+[root@server08 ~]# ls -l /shares/*
+-rw-r-----. 1 pablo produccion 0 Feb  7 17:04 /shares/pablo
+-rw-r-----. 1 pedro produccion 0 Feb  7 17:05 /shares/pedro
+```
+9. Configurar el directorio /shares de tal manera que los usuario pertenecientes al grupo produccion no puedan eliminarse archivos unos de otros. Para este ejercicio crear el usuario pablo, que deberá también pertenecer al grupo produccion. Hint: para validar la configuración tanto pedro y pablo deberán crear un archivo dentro de /shares con su nombre, luego al hacer un su - pedro y ejecutar rm -rf /shares/pablo deberá salir operación no permitida, de la misma manera al hacer un su - pablo y ejecutar rm -rf /shares/pedro deberá salir el mismo mensaje.
+```
+[root@server08 ~]# ls -ld /shares/
+drwxrws---. 2 root produccion 32 Feb  7 17:05 /shares/
+
+[root@server08 ~]# chmod o+t /shares/
+[root@server08 ~]# ls -ld /shares/
+drwxrws--T. 2 root produccion 32 Feb  7 17:05 /shares/
+
+[root@server08 ~]# su - pedro
+Last login: Sun Feb  7 17:05:01 -05 2021 on pts/0
+[pedro@server08 ~]$ rm -rf /shares/pablo
+rm: cannot remove '/shares/pablo': Operation not permitted
+[pedro@server08 ~]$ exit
+logout
+[root@server08 ~]# su - pablo
+Last login: Sun Feb  7 17:04:55 -05 2021 on pts/0
+[pablo@server08 ~]$ rm -rf /shares/pedro
+rm: cannot remove '/shares/pedro': Operation not permitted
+```
+10. Configurar para el usuario pedro el valor de umask 0024.
+```
+[root@server08 ~]# su - pedro
+Last login: Sun Feb  7 17:07:28 -05 2021 on pts/0
+[pedro@server08 ~]$ umask
+0002
+
+[pedro@server08 ~]$ echo "umask 0024" >> ~/.bashrc
+[pedro@server08 ~]$ exit
+logout
+
+[root@server08 ~]# su - pedro
+Last login: Sun Feb  7 17:08:28 -05 2021 on pts/0
+[pedro@server08 ~]$ umask
+0024
+
+[pedro@server08 ~]$ touch file0024
+[pedro@server08 ~]$ mkdir dir0024
+[pedro@server08 ~]$ ls -l
+total 0
+drwxr-x-wx. 2 pedro pedro 6 Feb  7 17:09 dir0024
+-rw-r---w-. 1 pedro pedro 0 Feb  7 17:09 file0024
+```
+11. Configurar de manera global el valor de umask para usuario a 027. Hint: Al hacer un su - pablo y ejecutar el comando umask el deberá mostrar el valor de 0027, para root el valor de umask será 0022 y para pedro su - pedro el valor será 0022, crear en cada usuario un archivo y un directorio.
+```
+[root@server08 ~]# vi /etc/profile
+...
+59 if [ $UID -gt 199 ] && [ "`/usr/bin/id -gn`" = "`/usr/bin/id -un`" ]; then
+60     umask 027
+61 else
+62     umask 022
+63 fi
+...
+[root@server08 ~]# vim /etc/bashrc
+...
+74 if [ $UID -gt 199 ] && [ "`/usr/bin/id -gn`" = "`/usr/bin/id -un`" ]; then
+75     umask 027
+76 else
+77     umask 022
+78 fi
+...
+[root@server08 ~]# su - pablo
+Last login: Sun Feb  7 17:06:22 -05 2021 on pts/0
+[pablo@server08 ~]$ umask
+0027
+
+[root@server08 ~]# umask
+0022
+
+[root@server08 ~]# su - pedro
+Last login: Sun Feb  7 17:09:04 -05 2021 on pts/0
+[pedro@server08 ~]$ umask
+0024
 ```
