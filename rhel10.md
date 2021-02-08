@@ -171,9 +171,27 @@ También podemos tratar este bonding como interface ethernet con opciones config
 <br>`# mntui`
 
 <h3><br><strong>## Laboratorio: Gestión de firewall</strong></h3>
-Identificamos las interfaces libres del servidor
-<br>`# ip addr show`
 
+Instalamos el servicio ftp
+<br>`# yum install -y vsftpd`
+
+Configuramos el servicio
+<br>`# vi /etc/vsftpd/vsftpd.conf`
+Cambiamos el argumento anonymous_enable=NO por anonymous_enable=YES
+
+Creamos un contenido ftp
+<br>`# cd /var/ftp/`
+<br>`# touch file01 file02 file03`
+
+Iniciamos y habilitamos el servicio
+<br>`# systemctl enable vsftpd`
+<br>`# systemctl start vsftpd`
+
+Configuramos el firewall
+<br>`# firewall-cmd --permanent --add-service=ftp`
+<br>`# firewall-cmd --reload`
+
+Abrimos un navegador web y validamos el servicio ftp
 
 
 
