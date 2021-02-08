@@ -38,4 +38,31 @@ La copia pedia la clave de root por unica vez, ahora intentamos ejecutar un coma
 <br>`# ssh client09 "hostname"`
 <br>` client09.opennova.pe`
 
+Es comun deshabilitar el acceso remoto via root en los servidores, esto permite gestionar los accesos de forma correcta y fomentar la auditoria, pero al restringir el acceso root remoto debemos tener otro usuario de conexion, para ello creamos un usuario no_root en el equipo client
+<br>`# useradd andy`
+<br>`# passwd andy`
+
+Configuramos el servicio SSH del equipo client para que se deshabilite el acceso remoto ssh modificando el archivo de configuracion
+<br>`# vi /etc/ssh/sshd_config`
+
+Cambiamos la directiva `PermitRootLogin yes` por `PermitRootLogin no`
+
+Reiniciamos el servicio
+<br>`# systemctl restart sshd`
+
+Con un terminal putty intentamos iniciar sesión como root en el client
+
+Al no poder iniciar sesión como root intentemos iniciar sesión con el usuario nuevo y luego cambiamos a root con el comando
+<br>`# su - root`
+
+Regresemos al server e intentemos ejecutar un comando remoto via ssh, no podrá hacerlos porque esa sesión se basa en la autenticación remota
+
+
+
+
+
+
+
+
+
 
