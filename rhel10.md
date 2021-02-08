@@ -93,6 +93,9 @@ Detalles de la zona default
 Verificar servicios permitidos en el firewall
 <br>`# firewall-cmd --list-services`
 
+Verificar puertos permitidos en el firewall
+<br>`# firewall-cmd --list-ports`
+
 Agregar el servicio http al firewall
 <br>`# firewall-cmd --add-service=http --permanent`
 
@@ -104,6 +107,8 @@ Agregar un rango de puertos udp al firewall
 
 Grabar los cambios
 <br>`# firewall-cmd --runtime-to-permanent`
+
+
 
 
 
