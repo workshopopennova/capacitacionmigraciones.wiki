@@ -112,7 +112,7 @@ Para poder utilizar el editor vi o vim debemos entender el siguiente flujo basic
 
 # Laboratorio: Editando archivos de configuración utilizando atajos.
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
-1. Editar el archivo sshd_config_template ubicado en el home del usuario root, entre al archive y coloque el modo de numeración de linea.
+1. Hacer una copia del archivo /etc/sshd_config y colocarlo en /root como sshd_config_template luego editar el archivo sshd_config_template entre al archive y coloque el modo de numeración de linea.
 2. Modificar la directiva de #LoginGraceTime 2m yes a LoginGraceTime 5m  utilizando la función de buscar (/), luego edite y grabe sin salir del archivo.
 3. Modificar la directiva #ListenAddress 0.0.0.0 a ListenAddress <ipv4_asignada> utilizando el modo de ejecución :%s/\<old\>/\<new\>/g
 4. Copiar las primeras 10 lineas del archivo sshd_config_template y pegarlas al final del archivo.
@@ -123,6 +123,7 @@ Solución:
 
 1. Editar el archivo sshd_config_template ubicado en el home del usuario root, entre al archive y coloque el modo de numeración de linea.
 ```
+[root@nova ~]# cp /etc/ssh/sshd_config /home/sshd_config_template
 [root@nova ~]# vim sshd_config_template
 #       $OpenBSD: sshd_config,v 1.100 2016/08/15 12:32:04 naddy Exp $
 
