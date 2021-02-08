@@ -75,23 +75,35 @@ Verificamos la disponibilidad del bonding con el comando
 También podemos tratar este bonding como interface ethernet con opciones configurables con el comando
 <br>`# mntui`
 
+<h4>Firewalld</h4>
+Firewalld es un software de administración de firewalls disponible para muchas distribuciones de Linux que funciona como front-end para los sistemas de filtrado de paquetes en kernel nftables o iptables de Linux.
 
+<h5>Zonas</h5>
+El demonio firewalld gestiona grupos de reglas usando entidades denominadas zonas. Las zonas son conjuntos de reglas que determinan el tráfico que debe permitirse según el nivel de confianza en la red. Se asignan interfaces de red a las zonas para indicar qué comportamientos debe permitir el firewall.
 
+Explorar las zonas predeterminadas
+<br>`# firewall-cmd --get-default-zone`
 
+Verificar las zonas
+<br>`# firewall-cmd --get-active-zones`
 
+Detalles de la zona default
+<br>`# firewall-cmd --list-all`
 
-   54  nmcli con add type ethernet ifname ens256 master bond0
-   55  ip addr show
-   56  ethtool bond0
-   57  ifdown ens224
-   58  ethtool bond0
-   59  nmcli con down bond-slave-ens224
-   60  ethtool bond0
-   61  nmtui
-   62  ip addr show
-   63  nmcli con add type ethernet ifname ens256 master bond0
-   64  nmcli con add type ethernet ifname ens2224 master bond0
-   65  nmcli con add type ethernet ifname ens224 master bond0
+Verificar servicios permitidos en el firewall
+<br>`# firewall-cmd --list-services`
+
+Agregar el servicio http al firewall
+<br>`# firewall-cmd --add-service=http --permanent`
+
+Agregar el puerto 80 tcp al firewall
+<br>`# firewall-cmd --add-port=80/tcp --permanent`
+
+Agregar un rango de puertos udp al firewall
+<br>`# firewall-cmd --permanent --add-port=4990-4999/udp`
+
+Grabar los cambios
+<br>`# firewall-cmd --runtime-to-permanent`
 
 
 
