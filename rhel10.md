@@ -28,9 +28,18 @@ La consola o terminal de Linux es una de las fuentes más útiles de informació
 
 Con netstat podremos localizar problemas de red y comprobar si las conexiones se han realizado correctamente o si alguien algún socket o conexión se encuentran parados. Además de la lista por defecto, netstat se puede acompañar de diferentes opciones, como netstat -r para ver la tabla de enrutamiento o netstat -p para ver qué programas están conectados a sockets abiertos.
 <br>`# netstat -p`
+<br>`# netstat -r`
 
+El comando host nos dice el nombre de una IP o viceversa, así como la información de una dirección DNS.
+A partir de una IP cualquiera, sabremos cuál es su nombre de dominio, y a partir del nombre de dominio, obtendremos la IP o direcciones IP asociadas.
+<br>`# host satellite.opennova.pe`
 
+El comando ifconfig es uno de los más versátiles y completos en relación a redes, ya que entre otras cosas nos dice qué dirección IP tenemos asignada, cuál es la dirección MAC de nuestro dispositivo, etc.
+<br>`# ifconfig`
 
+El comando traceroute nos indicará esa ruta a partir de un enlace o dirección.
+<br>`# yum install -y traceroute`
+<br>`# traceroute www.google.com`
 
 <h3><br><strong>## Gestión de redes</strong></h3>
 Para asignar una IP a una interface libre del sistema operativo primero debemos revisar nuestras interfaces libres con el comando
