@@ -21,6 +21,13 @@
 * Crear y programar tareas en linux.
 
 # Programación de tareas futuras contrab (Teoría - Demostración)
+En Linux los trabajos programados repetitivos se denominan trabajos recurrentes estos son administrados por el 
+demonio crond, proporcionado por el paquete cronie, el cual esta habilitado e iniciado de forma predeterminada.
+<br>
+El demonio crond lee varios archivos de configuración: uno por usuario (editado con el comando crontab) y un conjunto de archivos de todo el sistema. Estos archivos de configuración dan los usuarios y administradores tienen un control detallado sobre cuándo deben ejecutarse sus trabajos recurrentes.
+
+**Tiene la siguiente estructura:**
+![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel016_01.PNG)
 Hay tres tipos principales de cuentas de usuario: **superusuario, usuarios del sistema y usuarios regulares.**
 
 **Las columnas representan la siguiente informacion:**
