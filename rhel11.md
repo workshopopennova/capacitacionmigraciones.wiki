@@ -93,15 +93,77 @@ Para verificar el conteo de intentos fallidos usamos
 Para resetear el conteo y desblquear cuentas de forma inmediata usamos
 <br>`# faillock --user andy --reset`
 
+<h3><br><strong>## Laboratorio 01: Configuración de llaves SSH</strong></h3>
 
+Instalamos el servicio SSH
+<br>`# yum install -y openssh-server`
 
-`
+Creamos una llave de autenticacion con una contraseña personal
+<br>`# ssh-keygen`
 
+Luego copiamos esta llave en el client, recuerde que tiene un client personal asignado
+<br>`# ssh-copy-id root@client09.opennova.pe`
 
+La copia pedira la clave de root por unica vez, ahora intentamos ejecutar un comando remoto en el client desde el server
+<br>`# ssh client09 "hostname"`
+<br>` client09.opennova.pe`
 
+Validar la conexión remota y comandos remotos por la llave de autenticación, puede cambiar la clave de root de su cliente pero la conexion via certificado se mantendra
 
+<h3><br><strong>## Laboratorio 02: Desactivar la sesión de root por SSH</strong></h3>
+Primero creamos un usuario no_root
+<br>`# useradd -u 10799 jperez`
+<br>`# passwd jperez`
 
+Configuramos el servicio SSH del equipo client para que se deshabilite el acceso remoto ssh modificando el archivo de configuración
+<br>`# vi /etc/ssh/sshd_config`
 
+Cambiamos la directiva `PermitRootLogin yes` por `PermitRootLogin no`
+
+Reiniciamos el servicio
+<br>`# systemctl restart sshd`
+
+Con un terminal putty intentamos iniciar sesión como root en el client
+
+Al no poder iniciar sesión como root intentemos iniciar sesión con el usuario nuevo y luego cambiamos a root con el comando
+<br>`# su - root`
+
+<h3><br><strong>## Laboratorio 03: Bloqueo de sesión SSH por intentos repetitivos</strong></h3>
+Modificamos el archivo de configuracion
+<br>`# vi /etc/pam.d/password-auth`
+modificamos toda la sección auth para que sea de la siguiente forma
+<br>`auth        required      pam_env.so`
+<br>`auth        required      pam_faillock.so preauth silent audit deny=3 unlock_time=300`
+<br>`auth        sufficient    pam_fprintd.so`
+<br>`auth        sufficient    pam_unix.so nullok try_first_pass`
+<br>`auth        [default=die]  pam_faillock.so  authfail  audit  deny=3  unlock_time=300`
+<br>`auth        requisite     pam_succeed_if.so uid >= 1000 quiet`
+<br>`auth        required      pam_deny.so`
+
+Agregamos la siguiente linea en la sección de account
+<br>`account required pam_faillock.so`
+
+Repetimos la configuracion con el archivo
+<br>`# vi /etc/pam.d/system-auth`
+modificamos toda la seccion auth para que sea de la siguiente forma
+<br>`auth        required      pam_env.so`
+<br>`auth        required      pam_faillock.so preauth silent audit deny=3 unlock_time=300`
+<br>`auth        sufficient    pam_fprintd.so`
+<br>`auth        sufficient    pam_unix.so nullok try_first_pass`
+<br>`auth        [default=die]  pam_faillock.so  authfail  audit  deny=3  unlock_time=300`
+<br>`auth        requisite     pam_succeed_if.so uid >= 1000 quiet`
+<br>`auth        required      pam_deny.so`
+
+Agregamos la siguiente linea en la seccion de account
+<br>`account required pam_faillock.soo`
+
+Desde el server nos logueamos al client con un usuario no_Root y equivocamos la contraseña 3 veces, luego intentamos loguearnos correctamente y evaluamos resultados
+
+Para verificar el conteo de intentos fallidos usamos
+<br>`# faillock --user jperez`
+
+Para resetear el conteo y desblquear cuentas de forma inmediata usamos
+<br>`# faillock --user jperez --reset`
 
 
 
