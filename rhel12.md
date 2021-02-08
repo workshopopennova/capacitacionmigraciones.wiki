@@ -1,19 +1,19 @@
-<h1>Configuración del servicio remoto SSH</h1>
+<h1>Ajuste de rendimiento del sistema</h1>
 
 <p>
 <strong>Meta:</strong>
-<br>Configurar el servicio ssh
+<br>Modificar los parametros de afinamiento del sistema
 </p>
 
 
 <p>
 <strong>Secciones:</strong>
-<br>- Definición de SSH
+<br>- Tunning
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Configurar llaves</strong>
-<br><strong>- Restringir ROOT remoto</strong>
+<br><strong>- Ajustar sysctl</strong>
+<br><strong>- Perfiles de tuned</strong>
 
 </p>
 
