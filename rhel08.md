@@ -87,62 +87,95 @@ Ejecutar todos los dias a las 11:30 pm el script depuracion_filesystem
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
-1. Crear el grupo prod con identificador de grupo 2000
-2. Crear el grupo dev con identificador de grupo 3000
-3. Crear el grupo qa con identificador de grupo 4000
-4. Crear los usuarios jonas, martha, claudia los cuales deberán pertenecer al grupo prod como grupo secundario
-5. Crear los usuarios hannah, katharina, charlotte los cuales deberán pertenecer al grupo dev como grupo secundario.
-6. Crear los usuarios noah, helge, peter los cuales deberán pertenecer al grupo qa como grupo secundario.
-Nota: El password para todos los usuarios deberá ser ``redhat`` y deberán conservar su grupo primario.
+1. Crear una tarea que capture la hora en un archivo llamado my_cron_job.txt, este deberá ejecutarse de lunes a domingo, de 6:00 pm a 11:00 pm cada minuto.
+2. Crear un script en /root/myscript01.sh que contenga lo siguiente:
+   ```
+   #/bin/bash
+   touch /root/file{0..9}.txt
+   ```
+   Este script deberá ejecutarse dentro de 3 minutos de la hora actual, para saber la hora actual ejecutar el comando date.
+3. Realizar un script que haga el backup del directorio /etc, el formato de compresión deberá ser .tar.xz, el nombre del backup será etc.tar.xz, el nombre del script será myscript02.sh, este deberá ser colocado en el directorio cron que se ejecuta cada hora.
+4. La configuración de seguridad indica que solo los usuarios pedro y pablo podrán programar tareas con cron, los usuarios betty y vilma no podrán programar tareas con cron.
 
 Solución:
 
-1. Crear el grupo prod con identificador de grupo 2000
+1. Crear una tarea que capture la hora en un archivo llamado my_cron_job.txt, este deberá ejecutarse de lunes a viernes, de 6:00 pm a 11:00 pm cada minuto.
 ```
-[root@nova ~]# groupadd -g 2000 prod
+[root@server08 ~]# crontab -e
+[root@server08 ~]# crontab -l
+*/1 18-23 * * 1-7 /usr/bin/date >> /root/my_cron_job.txt
 ```
 
-2. Crear el grupo dev con identificador de grupo 3000
+2. Crear un script en /root/myscript01.sh que contenga lo siguiente:
+   ```
+   #/bin/bash
+   touch /root/file{0..9}.txt
+   ```
+   Este script deberá ejecutarse dentro de 3 minutos de la hora actual, para saber la hora actual ejecutar el comando date.
+   ```
+[root@server08 ~]# cat /root/myscript01.sh
+#/bin/bash
+touch /root/file{0..9}.txt
+
+[root@server08 ~]# crontab -l
+*/1 18-23 * * 1-7 /usr/bin/date >> /root/my_cron_job.txt
+03 00 * * * /bin/bash /root/myscript01.sh
+
+[root@server08 ~]# ls -l | grep file*.txt
+-rw-r--r--. 1 root root       0 Feb  8 00:03 file0.txt
+-rw-r--r--. 1 root root       0 Feb  8 00:03 file1.txt
+-rw-r--r--. 1 root root       0 Feb  8 00:03 file2.txt
+-rw-r--r--. 1 root root       0 Feb  8 00:03 file3.txt
+-rw-r--r--. 1 root root       0 Feb  8 00:03 file4.txt
+-rw-r--r--. 1 root root       0 Feb  8 00:03 file5.txt
+-rw-r--r--. 1 root root       0 Feb  8 00:03 file6.txt
+-rw-r--r--. 1 root root       0 Feb  8 00:03 file7.txt
+-rw-r--r--. 1 root root       0 Feb  8 00:03 file8.txt
+-rw-r--r--. 1 root root       0 Feb  8 00:03 file9.txt
 ```
-[root@nova ~]# groupadd -g 3000 dev
+3. Realizar un script que haga el backup del directorio /etc, el formato de compresión deberá ser .tar.xz, el nombre del backup será etc.tar.xz, el nombre del script será myscript02.sh, este deberá ser colocado en el directorio cron que se ejecuta cada hora.
 ```
-3. Crear el grupo qa con identificador de grupo 4000
-```
-[root@nova ~]# groupadd -g 4000 qa
+[root@server08 ~]# cat /root/myscript02.sh
+#!/bin/bash
+tar -Jcvf /root/etc.tar.xz /etc
+
+[root@server08 ~]# chmod +x myscript02.sh
+[root@server08 ~]# cp myscript02.sh /etc/cron.hourly/
+[root@server08 ~]# ls -l /etc/cron.hourly/
+total 8
+-rwxrwxr-x+ 1 root root 575 Jun 12  2019 0anacron
+-rwxr-xr-x. 1 root root  44 Feb  8 00:12 myscript02.sh
 ```
 4. Crear los usuarios jonas, martha, claudia los cuales deberán pertenecer al grupo prod como grupo secundario
 ```
-[root@nova ~]# useradd jonas 
-[root@nova ~]# useradd martha
-[root@nova ~]# useradd claudia
-[root@nova ~]# echo "redhat" | passwd --stdin jonas
-[root@nova ~]# echo "redhat" | passwd --stdin martha
-[root@nova ~]# echo "redhat" | passwd --stdin claudia
-[root@nova ~]# usermod -aG prod jonas
-[root@nova ~]# usermod -aG prod martha
-[root@nova ~]# usermod -aG prod claudia
-```
-5. Crear los usuarios hannah, katharina, charlotte los cuales deberán pertenecer al grupo dev como grupo secundario.
-```
-[root@nova ~]# useradd hannah 
-[root@nova ~]# useradd katharina
-[root@nova ~]# useradd charlotte
-[root@nova ~]# echo "redhat" | passwd --stdin hannah
-[root@nova ~]# echo "redhat" | passwd --stdin katharina
-[root@nova ~]# echo "redhat" | passwd --stdin charlotte
-[root@nova ~]# usermod -aG dev hannah
-[root@nova ~]# usermod -aG dev katharina
-[root@nova ~]# usermod -aG dev charlotte
-```
-6. Crear los usuarios noah, helge, peter los cuales deberán pertenecer al grupo qa como grupo secundario.
-```
-[root@nova ~]# useradd noah
-[root@nova ~]# useradd helge
-[root@nova ~]# useradd peter
-[root@nova ~]# echo "redhat" | passwd --stdin noah
-[root@nova ~]# echo "redhat" | passwd --stdin helge
-[root@nova ~]# echo "redhat" | passwd --stdin peter
-[root@nova ~]# usermod -aG qa noah
-[root@nova ~]# usermod -aG qa helge
-[root@nova ~]# usermod -aG qa peter 
+[root@server08 ~]# cat /etc/cron.deny
+vilma
+betty
+
+[root@server08 ~]# su - pedro
+Last login: Mon Feb  8 00:13:24 -05 2021 on pts/1
+[pedro@server08 ~]$ crontab -l
+no crontab for pedro
+[pedro@server08 ~]$ exit
+logout
+
+[root@server08 ~]# su - pedro
+Last login: Mon Feb  8 00:13:45 -05 2021 on pts/1
+[pedro@server08 ~]$ crontab -l
+no crontab for pedro
+[pedro@server08 ~]$ exit
+logout
+
+[root@server08 ~]# su - vilma
+Last login: Mon Feb  8 00:13:36 -05 2021 on pts/1
+[vilma@server08 ~]$ crontab -l
+You (vilma) are not allowed to use this program (crontab)
+See crontab(1) for more information
+[vilma@server08 ~]$ exit
+logout
+
+[root@server08 ~]# su - betty
+[betty@server08 ~]$ crontab -l
+You (betty) are not allowed to use this program (crontab)
+See crontab(1) for more information
 ```
