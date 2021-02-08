@@ -47,6 +47,29 @@ group::r--
 mask::rwx
 other::r--
 ```
+Lo mismo ocurre para los directorios como se muestra a continuación. 
+```
+[root@server08 ~]# ls -ld /dir001
+drwxrwxr-x+ 2 pedro produccion 6 Feb  7 16:28 /dir001
+```
+Los directorios tienen un permiso adicional que se denomina permiso por defecto que tiene por finalidad asignar de manera automatica un permiso acl hacia futuros archivos o directorios una vez definidos estos en un directorio principal.
+```
+[root@server08 ~]# getfacl /dir001
+getfacl: Removing leading '/' from absolute path names
+# file: dir001
+# owner: pedro
+# group: produccion
+user::rwx
+user:pedro:rwx
+group::r-x
+mask::rwx
+other::r-x
+default:user::rwx
+default:user:pedro:rwx
+default:group::r-x
+default:mask::rwx
+default:other::r-x
+```
 
 ## Comandos ACL
 **Agregar o Modificar un permiso ACL**
