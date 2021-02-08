@@ -57,6 +57,19 @@ Al no poder iniciar sesión como root intentemos iniciar sesión con el usuario 
 
 Regresemos al server e intentemos ejecutar un comando remoto via ssh, no podrá hacerlos porque esa sesión se basa en la autenticación remota
 
+Otra forma de asegurar el servicio SSH en configurar el bloqueo de cuenta por sesion SSH despues de N intentos, con el modulo pam_tally2 podemos realizar esta configuracion, ejecutamos en el client
+<br>`# vi /etc/pam.d/password-auth`
+Agregamos la siguiente linea en la seccion de auth
+<br>`auth required pam_tally2.so even_deny_root unlock_time=1200`
+
+Agregamos la siguiente linea en la seccion de account
+<br>`account required pam_tally2.so`
+
+
+
+`
+
+
 
 
 
