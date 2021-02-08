@@ -136,6 +136,38 @@ setfacl -m d:u:name:rw- directory
 setfacl -m d:g:name:r-- directory
 setfacl -m d:o::--- directory
 ```
+
+**Ejemplo:**
+```
+[root@server08 acl]# pwd
+/acl
+[root@server08 acl]# ls -l
+total 0
+-rw-rwxr--+ 1 root root 0 Feb  7 19:10 file001
+-rw-rw-r--+ 1 root root 0 Feb  7 19:10 file002
+[root@server08 acl]# setfacl -Rm u:pablo:rw file*
+[root@server08 acl]# getfacl file*
+# file: file001
+# owner: root
+# group: root
+user::rw-
+user:pedro:rwx
+user:pablo:rw-
+group::r--
+mask::rwx
+other::r--
+
+# file: file002
+# owner: root
+# group: root
+user::rw-
+user:pablo:rw-
+group::r--
+group:produccion:rw-
+mask::rw-
+other::r--
+```
+
 **Modificar la Mascara ACL para dar permisos efectivos**
 ```
 setfactl -m m::rwx file or directory
