@@ -125,6 +125,59 @@ Agregamos el servicio al firewall
 Validamos el servicio
 <br>`# firewall-cmd --list-services`
 
+<h3><br><strong>## Laboratorio: Gestión de redes</strong></h3>
+Identificamos las interfaces libres del servidor
+<br>`# ip addr show`
+
+Identificamos una interface libre (sin IP asignada) y ejecutamos el comando nmtui
+<br>`# nmtui`
+
+Ingresamos a la sección de editar conexiones de red
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel102.png"></p>
+
+Seleccionamos la interface libre y le damos editar
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel101.png"></p>
+
+Ingresamos los datos de red que deseamos, en este caso ingresar la IP 192.168.X.3 donde X es el numero de alumno
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel103.png"></p>
+
+Regresamos a la ventana anterior
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel104.png"></p>
+
+Aceptamos los cambios
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel105.png"></p>
+
+Volvemos a verificar la configuración de red
+<br>`# ip addr show`
+
+En caso la configuración no aplique, podemos forzar el reinicio de la interfaces
+<br>`# systemctl restart NetworkManager`
+
+Creamos un bonding con 2 interfaces libres del servidor
+<br>`# nmcli con add type bond ifname bond0`
+
+Podemos elegir las opciones del bonding, como el protocolo de alta disponibilidad round-robin y el tiempo de verificación de enlace a 100 milisengundos
+<br>`# nmcli con add type bond ifname bond0 bond.options "mode=balance-rr,miimon=100"`
+
+Ahora ingresamos a este bonding interfaces de redes libres como la ens224 y la ens256
+<br>`# nmcli con add type ethernet ifname ens256 master bond0`
+<br>`# nmcli con add type ethernet ifname ens224 master bond0`
+
+Verificamos la disponibilidad del bonding con el comando
+<br>`# ethtol bond0`
+<br>`# ip addr show`
+
+También podemos tratar este bonding como interface ethernet con opciones configurables con el comando
+<br>`# mntui`
+
+<h3><br><strong>## Laboratorio: Gestión de firewall</strong></h3>
+Identificamos las interfaces libres del servidor
+<br>`# ip addr show`
+
+
+
+
+
 
 
 
