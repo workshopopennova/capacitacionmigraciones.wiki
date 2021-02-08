@@ -28,18 +28,62 @@ El demonio crond lee varios archivos de configuración: uno por usuario (editado
 
 **Tiene la siguiente estructura:**
 ![](https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/rhel016_01.PNG)
-Hay tres tipos principales de cuentas de usuario: **superusuario, usuarios del sistema y usuarios regulares.**
 
-**Las columnas representan la siguiente informacion:**
-| Columna | Descripción |
+
+**Programación de trabajos recurrentes:**
+| Comando| Descripción |
 | --- | --- |
-| 1 | Nombre del usuario.|
-| 2 | Password encryptado en /etc/shadow.|
-| 3 | Identificador de usuario uid. |
-| 4 | Identificador de grupo guid.|
-| 5 | Descripción o Gecos.|
-| 5 | Directorio de trabajo.|
-| 6 | Shell.|
+| crontab -l| Listar tareas de usuarios.|
+| crontab -r| Remover todas las tareas de un usuario.|
+| crontab -e| Editar tareas de usuario. |
+| crontab filename| Remueve todas las tareas, y las reemplaza por las que están en el archivo.|
+
+NOTA:
+
+* Cada usuario puede crear y borrar sus propias tareas programadas.
+* Solo root puede gestionar las tareas programadas de otros usuarios con la opción **crontab -u <username>**.
+
+### FORMATOS CRONTAB ADICIONALES
+* \* para no importa o siempre.
+* Para semanas 0 y 7 = domingo, 1 = lunes, 2 = martes, 3 = miércoles, 4 = jueves , 5 = viernes, 6 = sabado.
+* x-y para un rango de tiempo.
+* x,y para listas de tiempo. Ejemplo: 5,10-13,17 ( minuto 5, 10, 11, 12, 13, 17 ).
+* \*/x para intervalos. Ejemplo: \*/5 cada 5 minutos por ejemplo 
+
+### Ejemplos de tareas programadas
+
+Ejecutar el comando backup_mensual todos los 25 a las 11:45 pm.
+```
+45 23 25 * * /usr/local/bin/backup_mensual
+```
+Ejecutar el comando mon_clients todos los viernes de diciembre de 9:00 am a 6:00 pm cada 10 minutos.
+```
+*/10 9-18 * 12 5 /bin/bash /root/mon_clients
+```
+Ejecutar de lunes a viernes a las 11:58 pm un script llamado reporte_diario
+```
+58 23 * * 1-5 /usr/loca/bin/reporte_diario
+```
+Ejecutar todos los dias a las 11:30 pm el script depuracion_filesystem
+```
+30 23 * * * /usr/local/bin/depuracion_filesystem
+```
+
+### Estructura de directorios cron
+
+**Programación de trabajos recurrentes:**
+| Directorio| Descripción |
+| --- | --- |
+| /etc/crontab| Archivo donde también se pueden especificar tareas como root.|
+| /etc/cron.d| Directorio donde se depositan archivos con tareas programadas, lo utilizan por lo general algunos programas que al instalarse programan su ejecucion periodica.|
+| /etc/cron.hourly| Directorio donde se depositan scripts que se ejecutaran cada hora. |
+| /etc/cron.daily| Directorio donde se depositan scripts que se ejecutaran cada día.|
+| /etc/cron.weekly| Directorio donde se depositan scripts que se ejecutaran cada semana.|
+| /etc/cron.monthly| Directorio donde se depositan scripts que se ejecutaran cada mes.|
+| /etc/cron.deny| Archivo donde se puede indicar la lista por linea de los usuarios que no pueden programar tareas con cron.|
+| /etc/anacrontab| Archivo que contiene información del tiempo en el cual se ejecutaran las tareas de los archivos /etc/cron.{hourly,daily,weekly,monthly}|
+
+
 
 # Laboratorio: Explorando el sistema de archivos linux
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
