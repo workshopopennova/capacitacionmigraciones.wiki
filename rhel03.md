@@ -119,20 +119,20 @@ A continuación se indicaran los pasos necesario para la creación de repositori
 
 **2. Crear una carpeta en el sistema y montar la iso**
 ```
-[root@nova ~]# mkdir /mnt/rhel82 ; mount -o loop /root/rhel82.iso /mnt/rhel82
+[root@nova ~]# mkdir /mnt/rhel83 ; mount -o loop /root/rhel83.iso /mnt/rhel83
 ```
 **3. Configuración del repositorio local**
 ```
-[root@nova ~]# cat /etc/yum.repos.d/rhel82.repo
-[rhel82-BaseOS]
-name=RHEL82 BaseOS Local Repository
-baseurl=ftp:///192.168.100.110/rhel8/BaseOS
+[root@nova ~]# cat /etc/yum.repos.d/rhel83.repo
+[rhel83-BaseOS]
+name=RHEL83 BaseOS Local Repository
+baseurl=file:///mnt/rhel83/BaseOS
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-[rhel82-AppStream]
-name=RHEL82 AppStream Local Repository
-baseurl=ftp:///192.168.100.110/rhel8/AppStream
+[rhel83-AppStream]
+name=RHEL83 AppStream Local Repository
+baseurl=file:///mnt/rhel83/AppStream
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
@@ -152,6 +152,41 @@ rhel82-BaseOS                                                         RHEL82 Bas
 ```
 [root@nova ~]# yum install -y vim git net-tools
 ```
+
+# Creando repositorios locales por red local (Demostrativo)
+**1. Configuración del repositorio local via ftp**
+```
+[root@nova ~]# cat /etc/yum.repos.d/rhel83.repo
+[rhel83-BaseOS]
+name=RHEL83 BaseOS Local Repository
+baseurl=ftp:///192.168.100.110/rhel8/BaseOS
+enabled=1
+gpgecheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+[rhel83-AppStream]
+name=RHEL82 AppStream Local Repository
+baseurl=ftp:///192.168.100.110/rhel8/AppStream
+enabled=1
+gpgecheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+```
+**Verificar que el repositorio cargue sin problema**
+```
+[root@nova ~]# yum repolist
+Updating Subscription Management repositories.
+Unable to read consumer identity
+This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
+repo id                                                               repo name
+rhel83-AppStream                                                      RHEL83 AppStream Local Repository
+rhel83-BaseOS                                                         RHEL83 BaseOS Local Repository
+[root@nova ~]# yum list all
+```
+**Instalar software para validar que el repositorio es funcional**
+```
+[root@nova ~]# yum install -y vim git net-tools
+```
+
+
 
 # Laboratorio: Configurando repositorio local e instalando software
 En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
