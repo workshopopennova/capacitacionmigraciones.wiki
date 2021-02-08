@@ -24,8 +24,12 @@
 <br><strong>- Sistema RHEL 8</strong>
 
 <h3><br><strong>## Definición de redes de Linux</strong></h3>
+La consola o terminal de Linux es una de las fuentes más útiles de información, además, de permitirnos realizar tareas y acciones que, en ocasiones, están ocultas a través de los menús y ventanas de configuración del sistema operativo.
 
-<p align=justify>Security-Enhanced Linux (SELinux) es una arquitectura de seguridad para los sistemas Linux® que otorga a los administradores mayor control sobre las personas que pueden acceder al sistema. Originalmente, la Agencia de Seguridad Nacional (NSA) de Estados Unidos desarrolló este producto como una serie de parches para el kernel de Linux utilizando los módulos de seguridad de Linux (LSM).</p>
+Con netstat podremos localizar problemas de red y comprobar si las conexiones se han realizado correctamente o si alguien algún socket o conexión se encuentran parados. Además de la lista por defecto, netstat se puede acompañar de diferentes opciones, como netstat -r para ver la tabla de enrutamiento o netstat -p para ver qué programas están conectados a sockets abiertos.
+<br>`# netstat -p`
+
+
 
 
 <h3><br><strong>## Gestión de redes</strong></h3>
