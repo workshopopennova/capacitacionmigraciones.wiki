@@ -200,18 +200,17 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 
 Solución:
 
-1. Configurar un repositorio local con la iso y/o url proporcionada. El nombre del repositorio deberá ser rhel82.repo y debera contener las directivas de configuración para los repositorios BaseOS y AppStream.
+1. Configurar un repositorio local con la iso y/o url proporcionada. El nombre del repositorio deberá ser rhel83.repo y deberá contener las directivas de configuración para los repositorios BaseOS y AppStream.
 ```
-[root@nova ~]# cat /etc/yum.repos.d/rhel82.repo
-[rhel82-BaseOS]
-name=RHEL82 BaseOS Local Repository
-baseurl=ftp:///192.168.0.120/rhel8/BaseOS
+[rhel83-BaseOS]
+name=RHEL83 BaseOS Local Repository
+baseurl=ftp:///192.168.100.110/rhel8/BaseOS
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
-[rhel82-AppStream]
+[rhel83-AppStream]
 name=RHEL82 AppStream Local Repository
-baseurl=ftp:///192.168.0.120/rhel8/AppStream
+baseurl=ftp:///192.168.100.110/rhel8/AppStream
 enabled=1
 gpgecheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
