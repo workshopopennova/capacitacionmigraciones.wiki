@@ -207,19 +207,4 @@ Configuramos el firewall
 Abrimos un navegador web y validamos el servicio ftp
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<p><br><a href="rhel">volver</a></p>
