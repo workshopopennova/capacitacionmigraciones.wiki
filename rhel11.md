@@ -166,6 +166,4 @@ Para resetear el conteo y desblquear cuentas de forma inmediata usamos
 <br>`# faillock --user jperez --reset`
 
 
-
-
-
+<p><br><a href="rhel">volver</a></p>
