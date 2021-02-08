@@ -113,6 +113,7 @@ Solución:
    ```
    Este script deberá ejecutarse dentro de 3 minutos de la hora actual, para saber la hora actual ejecutar el comando date.
    ```
+```
 [root@server08 ~]# cat /root/myscript01.sh
 #/bin/bash
 touch /root/file{0..9}.txt
