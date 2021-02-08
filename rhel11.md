@@ -57,13 +57,41 @@ Al no poder iniciar sesión como root intentemos iniciar sesión con el usuario 
 
 Regresemos al server e intentemos ejecutar un comando remoto via ssh, no podrá hacerlos porque esa sesión se basa en la autenticación remota
 
-Otra forma de asegurar el servicio SSH en configurar el bloqueo de cuenta por sesion SSH despues de N intentos, con el modulo pam_tally2 podemos realizar esta configuracion, ejecutamos en el client
+Otra forma de asegurar el servicio SSH en configurar el bloqueo de cuenta por sesion SSH despues de 3 intentos por 300 segundos, con el modulo pam_faillock.so podemos realizar esta configuración, ejecutamos en el client
 <br>`# vi /etc/pam.d/password-auth`
-Agregamos la siguiente linea en la seccion de auth
-<br>`auth required pam_tally2.so even_deny_root unlock_time=1200`
+modificamos toda la seccion auth para que sea de la siguiente forma
+<br>`auth        required      pam_env.so`
+<br>`auth        required      pam_faillock.so preauth silent audit deny=3 unlock_time=300`
+<br>`auth        sufficient    pam_fprintd.so`
+<br>`auth        sufficient    pam_unix.so nullok try_first_pass`
+<br>`auth        [default=die]  pam_faillock.so  authfail  audit  deny=3  unlock_time=300`
+<br>`auth        requisite     pam_succeed_if.so uid >= 1000 quiet`
+<br>`auth        required      pam_deny.so`
 
 Agregamos la siguiente linea en la seccion de account
-<br>`account required pam_tally2.so`
+<br>`account required pam_faillock.so`
+
+Repetimos la configuracion con el archivo
+<br>`# vi /etc/pam.d/system-auth`
+modificamos toda la seccion auth para que sea de la siguiente forma
+<br>`auth        required      pam_env.so`
+<br>`auth        required      pam_faillock.so preauth silent audit deny=3 unlock_time=300`
+<br>`auth        sufficient    pam_fprintd.so`
+<br>`auth        sufficient    pam_unix.so nullok try_first_pass`
+<br>`auth        [default=die]  pam_faillock.so  authfail  audit  deny=3  unlock_time=300`
+<br>`auth        requisite     pam_succeed_if.so uid >= 1000 quiet`
+<br>`auth        required      pam_deny.so`
+
+Agregamos la siguiente linea en la seccion de account
+<br>`account required pam_faillock.soo`
+
+Desde el server nos logueamos al client con un usuario no_Root y equivocamos la contraseña 3 veces, luego intentamos loguearnos correctamente y evaluamos resultados
+
+Para verificar el conteo de intentos fallidos usamos
+<br>`# faillock --user andy`
+
+Para resetear el conteo y desblquear cuentas de forma inmediata usamos
+<br>`# faillock --user andy --reset`
 
 
 
