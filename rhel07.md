@@ -85,6 +85,41 @@ setfacl -m u:name:rw- file or directory
 setfacl -m g:name:r-- file or directory
 setfacl -m o::--- file or directory
 ```
+
+**Ejemplo:**
+```
+[root@server08 acl]# pwd
+/acl
+[root@server08 acl]# ls -l
+total 0
+-rw-r--r--. 1 root root 0 Feb  7 19:10 file001
+-rw-r--r--. 1 root root 0 Feb  7 19:10 file002
+
+[root@server08 acl]# setfacl -m u:pedro:rwx file001
+
+[root@server08 acl]# setfacl -m g:produccion:rw- file002
+
+[root@server08 acl]# getfacl file001
+# file: file001
+# owner: root
+# group: root
+user::rw-
+user:pedro:rwx
+group::r--
+mask::rwx
+other::r--
+
+[root@server08 acl]# getfacl file002
+# file: file002
+# owner: root
+# group: root
+user::rw-
+group::r--
+group:produccion:rw-
+mask::rw-
+other::r--
+```
+
 **Agregar o Modificar un Permiso ACL de forma recursiva**
 ```
 setfacl -Rm u:name:rwx file or directory
