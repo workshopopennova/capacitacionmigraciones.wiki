@@ -10,6 +10,7 @@
 
 **Secciones:**
   * Administración de usuarios locales. (Teoría - Demostración)
+  * Administración de contraseñas. (Teoría - Demostración)
   * Administración de grupos locales. (Teoría - Demostración)
 
 
@@ -103,7 +104,7 @@ uid=1001(operador1001) gid=1001(operador1001) groups=1001(operador1001)
 ```
 [root@nova ~]# userdel -r operador100
 ```
-### Ganando acceso como superusuario
+## Ganando acceso como superusuario
 Para poder elevarse a superusuario o cambiarse de usuario existen algunos comandos como su (switch user) y sudo
 
 **Ejemplos con su:**
@@ -172,6 +173,7 @@ mariano        ALL=(ALL)       NOPASSWD: ALL
 [root@server08 ~]# id mariano
 uid=1007(mariano) gid=1010(mariano) groups=1010(mariano)
 ```
+# Administración de contraseñas. (Teoría - Demostración)
 
 # Administración de grupos locales. (Teoría - Demostración)
 
