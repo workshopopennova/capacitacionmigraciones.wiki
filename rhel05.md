@@ -146,9 +146,36 @@ Administrator. It usually boils down to these three things:
     #3) With great power comes great responsibility.
 
 [sudo] password for nova:
+
 [root@server08 ~]# id nova
 uid=1000(nova) gid=1000(nova) groups=1000(nova),10(wheel)
 ```
+
+```
+[nova@server08 ~]$ sudo fdisk -l
+[sudo] password for nova:
+Disk /dev/sda: 20 GiB, 21474836480 bytes, 41943040 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x840a137c
+
+Device     Boot   Start      End  Sectors Size Id Type
+/dev/sda1  *       2048  2099199  2097152   1G 83 Linux
+/dev/sda2       2099200 41943039 39843840  19G 8e Linux LVM
+
+Disk /dev/mapper/rhel-root: 17 GiB, 18249416704 bytes, 35643392 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+Disk /dev/mapper/rhel-swap: 2 GiB, 2147483648 bytes, 4194304 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+```
+
 ```
 [pedro@server08 ~]$ sudo -i
 
@@ -165,6 +192,13 @@ pedro is not in the sudoers file.  This incident will be reported.
 [root@server08 ~]# id pedro
 uid=1001(pedro) gid=1002(pedro) groups=1002(pedro),1003(produccion)
 ```
+
+```
+[pedro@server08 ~]$ sudo fdisk -l
+[sudo] password for pedro:
+pedro is not in the sudoers file.  This incident will be reported.
+```
+
 ```
 [mariano@server08 ~]$ sudo -i
 [root@server08 ~]# cat /etc/sudoers.d/mariano
@@ -173,6 +207,31 @@ mariano        ALL=(ALL)       NOPASSWD: ALL
 [root@server08 ~]# id mariano
 uid=1007(mariano) gid=1010(mariano) groups=1010(mariano)
 ```
+
+```
+[mariano@server08 ~]$ sudo fdisk -l
+Disk /dev/sda: 20 GiB, 21474836480 bytes, 41943040 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x840a137c
+
+Device     Boot   Start      End  Sectors Size Id Type
+/dev/sda1  *       2048  2099199  2097152   1G 83 Linux
+/dev/sda2       2099200 41943039 39843840  19G 8e Linux LVM
+
+Disk /dev/mapper/rhel-root: 17 GiB, 18249416704 bytes, 35643392 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+Disk /dev/mapper/rhel-swap: 2 GiB, 2147483648 bytes, 4194304 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+```
+
 # Administración de contraseñas. (Teoría - Demostración)
 
 # Administración de grupos locales. (Teoría - Demostración)
