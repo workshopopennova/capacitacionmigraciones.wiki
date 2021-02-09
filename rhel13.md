@@ -57,8 +57,6 @@ Verificamos la tabla de particiones del device
 <p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel206.png"></p>
 
 
-También podemos particionar un dispositivo en 3 particiones, por concepto podemos crearlas primarias
-<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel203.png"></p>
 
 
 
