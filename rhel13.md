@@ -56,6 +56,27 @@ Creamos la tercera partición y grabamos los cambios
 Verificamos la tabla de particiones del device
 <p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel206.png"></p>
 
+Podemos crear un tabla para 7 particiones, empezamos creando la primera partición primaria
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel207.png"></p>
+
+Creamos la segunda primaria
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel208.png"></p>
+
+Creamos la tercera primaria
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel209.png"></p>
+
+La cuarta partición la creamos como extendida con todo el espacio disponible
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel210.png"></p>
+
+Dentro de la extendida creamos las 4 restantes como logicas
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel211.png"></p>
+
+Verificamos la tabla de particion del dispositivo
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel212.png"></p>
+
+
+
+
 
 
 
