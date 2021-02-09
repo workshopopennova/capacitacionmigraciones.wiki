@@ -103,6 +103,76 @@ uid=1001(operador1001) gid=1001(operador1001) groups=1001(operador1001)
 ```
 [root@nova ~]# userdel -r operador100
 ```
+### Ganando acceso como superusuario
+Para poder elevarse a superusuario o cambiarse de usuario existen algunos comandos como su (switch user) y sudo
+
+**Ejemplos con su:**
+
+```
+[pedro@server08 ~]$ su - root
+Password:
+Last login: Tue Feb  9 12:02:11 -05 2021 from 192.168.100.1 on pts/0
+[root@server08 ~]#
+```
+
+```
+[pedro@server08 ~]$ su -
+Password:
+Last login: Tue Feb  9 12:02:25 -05 2021 on pts/0
+[root@server08 ~]#
+```
+```
+[root@server08 ~]# su - pedro
+Last login: Tue Feb  9 12:02:16 -05 2021 on pts/0
+[pedro@server08 ~]$
+```
+```
+[root@server08 var]# su pedro
+[pedro@server08 var]$ pwd
+/var
+[pedro@server08 var]$
+```
+
+**Ejemplos con sudo:**
+```
+[nova@server08 ~]$ sudo -i
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+[sudo] password for nova:
+[root@server08 ~]# id nova
+uid=1000(nova) gid=1000(nova) groups=1000(nova),10(wheel)
+```
+```
+[pedro@server08 ~]$ sudo -i
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+[sudo] password for pedro:
+pedro is not in the sudoers file.  This incident will be reported.
+
+[root@server08 ~]# id pedro
+uid=1001(pedro) gid=1002(pedro) groups=1002(pedro),1003(produccion)
+```
+```
+[mariano@server08 ~]$ sudo -i
+[root@server08 ~]# cat /etc/sudoers.d/mariano
+mariano        ALL=(ALL)       NOPASSWD: ALL
+
+[root@server08 ~]# id mariano
+uid=1007(mariano) gid=1010(mariano) groups=1010(mariano)
+```
+
 # Administración de grupos locales. (Teoría - Demostración)
 
 **Objetivos**:
