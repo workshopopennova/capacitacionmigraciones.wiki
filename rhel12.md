@@ -99,6 +99,47 @@ Verificamos el perfil activo
 Verificamos el parámetro de sysctl
 <br>`# sysctl -a | grep sysrq`
 
+<h3><br><strong>## Laboratorio 01: Configurando parámetros de sysctl</strong></h3>
+
+En este ejercicio se va a restringir la opción de ping al servidor, primero validamos la opcion de ping
+Ingresamos a nuestro equipo client e intentamos hacer ping al server, en caso de tener respuesta regresamos al server y ejecutamos el comando
+<br>`# sysctl -w net.ipv4.icmp_echo_ignore_all=1`
+
+Ingresamos a nuestro equipo client e intentamos hacer ping al server otra vez, para que este parametro sea permanente modificamos el archivo de configuración
+<br>`# vi /etc/sysctl.conf`
+<br>`net.ipv4.icmp_echo_ignore_all = 1`
+
+Hacemos el cambio persistente con
+<br>`# sysctl -p`
+
+Si queremos recuperar el ping temporalmente usamos
+<br>`# sysctl -w net.ipv4.icmp_echo_ignore_all=0`
+
+<h3><br><strong>## Laboratorio 02: Perfiles de tuned</strong></h3>
+Verificamos el perfil de tuned actual con
+<br>`# tuned-adm active`
+
+Para modificar el perfil actual al perfil network-throughput usamos
+<br>`# tuned-adm profile network-throughput`
+
+Volvemos a verificar el perfil activo con
+<br>`# tuned-adm active`
+
+Podemos verificar cual es el perfil que el sistema recomienda
+<br>`# tuned-adm recommend`
+
+Podemos aplicar el perfil recomendado con
+<br>`# tuned-adm auto_profile`
+
+Volvemos a verificar el perfil activo con
+<br>`# tuned-adm active`
+
+
+
+
+
+
+
 
 
 
