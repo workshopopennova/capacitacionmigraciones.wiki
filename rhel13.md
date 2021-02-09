@@ -44,6 +44,22 @@ De los dispositivos libres es decir aquellos sin tabla de particiones selecciona
 Luego validamos la tabla de particiones del device sdb
 <p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel202.png"></p>
 
+También podemos particionar un dispositivo en 3 particiones, por concepto podemos crearlas primarias
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel203.png"></p>
+
+Creamos la segunda partición
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel204.png"></p>
+
+Creamos la tercera partición y grabamos los cambios
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel205.png"></p>
+
+Verificamos la tabla de particiones del device
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel206.png"></p>
+
+
+También podemos particionar un dispositivo en 3 particiones, por concepto podemos crearlas primarias
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel203.png"></p>
+
 
 
 
