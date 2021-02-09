@@ -134,24 +134,41 @@ Podemos aplicar el perfil recomendado con
 Volvemos a verificar el perfil activo con
 <br>`# tuned-adm active`
 
+<h3><br><strong>## Laboratorio 03: Perfiles customizado de tuned</strong></h3>
+Creamos el perfil de tuned migraciones
+<br>`# mkdir /usr/lib/tuned/migraciones`
 
+Luego creamos el archivo de configuración y editamos su contenido para que tenga los parametros de deseamos
+<br>`# vi /usr/lib/tuned/migraciones/tuned.conf` 
+<br>[main]
+<br>include=balanced
+<br>
+<br>[cpu]
+<br>force_latency=1
+<br>
+<br>[vm]
+<br>transparent_hugepages=never
+<br>
+<br>[sysctl]
+<br>kernel.sysrq=1
+<br>vm.nr_hugepages=4100
+<br>kernel.numa_balancing=0
+<br>
 
+Con el perfil creado listamos los perfiles disponibles
+<br>`# tuned-adm list`
 
+Antes de aplicar el nuevo perfil verificamos el parámetro de sysctl kernel.sysrq
+<br>`# sysctl -a | grep sysrq`
 
+Aplicamos el perfil
+<br>`# tuned-adm profile migraciones`
 
+Verificamos el perfil activo
+<br>`# tuned-adm active`
 
-
-
-
-
-
-
-
-
-
-
-
-
+Verificamos el parámetro de sysctl
+<br>`# sysctl -a | grep sysrq`
 
 
 <p><br><a href="rhel">volver</a></p>
