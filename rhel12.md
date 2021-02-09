@@ -47,10 +47,25 @@ Protegerte contra la creación o seguimiento de los enlaces.
 <br>`fs.protected_hardlinks=1`
 <br>`fs.protected_symlinks=1`
 
-<h4>Tuned</h4>
+<h3>Tuned</h3>
 <br>Tuned es un servicio que monitorea su sistema y optimiza el rendimiento bajo ciertas cargas de trabajo. El núcleo de Tuned son los perfiles , que ajustan su sistema para diferentes casos de uso.
 <br>También puede configurar Tuned para reaccionar a los cambios en el uso del dispositivo y ajustar la configuración para mejorar el rendimiento de los dispositivos activos y reducir el consumo de energía de los dispositivos inactivos.
 <br>Un análisis detallado de un sistema puede llevar mucho tiempo. Tuned proporciona una serie de perfiles predefinidos para casos de uso típicos. También puede crear, modificar y eliminar perfiles.
+
+Para listar los perfiles disponibles en tuned
+<br>`# tuned-adm list`
+
+Cada perfil tiene un descripcion que detalla la funcion, para revisar el perfil actua lusamos
+<br>`# tuned-adm active`
+
+Para modificar el perfil actual al perfil network-throughput usamos
+<br>`# tuned-adm profile network-throughput`
+
+Volvemos a verificar el perfil activo con
+<br>`# tuned-adm active`
+
+
+
 
 
 
