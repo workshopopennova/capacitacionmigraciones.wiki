@@ -29,7 +29,7 @@
 <br>
 <br>Intercambiar particiones
 <br>Se trata de particiones que amplían la memoria física de la PC utilizando la partición como caché.
-
+<br>
 Para visualizar las particiones usando fdisk usamos el comando
 <br>`# fdisk -l`
 
