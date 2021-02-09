@@ -64,6 +64,31 @@ Para modificar el perfil actual al perfil network-throughput usamos
 Volvemos a verificar el perfil activo con
 <br>`# tuned-adm active`
 
+Podemos crear un perfil de tuned a medida en caso los perfiles disponibles no cumplan con los requerimientos de las aplicaciones, para crear un perfil nuevo llamado custom01 empezamos creando la carpeta 
+<br>`# mkdir /etc/tuned/custom01`
+
+Luego creamos el archivo de configuración y editamos su contenido para que tenga los parametros de deseamos
+<br>`# vi /etc/tuned/custom01/tuned.conf` 
+<br>`[main]`
+<br>`perfile customizado 01`
+<br>``
+<br>`[cpu]`
+<br>`force_latency=1`
+<br>``
+<br>`[vm]`
+<br>`transparent_hugepages=never`
+<br>``
+<br>`[sysctl]`
+<br>`kernel.sysrq=1`
+<br>`vm.nr_hugepages=4100`
+<br>`kernel.numa_balancing=0`
+<br>``
+<br>`[script]
+<br>`script=/etc/tuned/custom01/myscript.sh`
+<br>``
+
+
+
 
 
 
