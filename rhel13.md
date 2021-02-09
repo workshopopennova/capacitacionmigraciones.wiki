@@ -34,6 +34,10 @@
 <br>`# fdisk -l`
 
 
+<br>Si quisiéramos ver la tabla de particiones especifica de un dispositivo como sda 
+<br>`# fdisk -l /dev/sda`
+
+
 
 
 
