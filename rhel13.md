@@ -74,6 +74,12 @@ Dentro de la extendida creamos las 4 restantes como logicas
 Verificamos la tabla de particion del dispositivo
 <p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel212.png"></p>
 
+Podemos utilizar otro tool de particionamiento como PARTED, por ejemplo creamos un disco con 7 particiones
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel213.png"></p>
+
+Verificamos la tabla de particiones
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel214.png"></p>
+
 
 
 
