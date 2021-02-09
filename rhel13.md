@@ -38,6 +38,17 @@
 <br>`# fdisk -l /dev/sda`
 
 
+De los dispositivos libres es decir aquellos sin tabla de particiones seleccionamos uno como el sdb y podemos particionarlo completamente en una sola particion
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel201.png"></p>
+
+Luego validamos la tabla de particiones del device sdb
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel202.png"></p>
+
+
+
+
+
+
 
 
 
