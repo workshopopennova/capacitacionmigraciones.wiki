@@ -70,7 +70,7 @@ Podemos crear un perfil de tuned a medida en caso los perfiles disponibles no cu
 Luego creamos el archivo de configuración y editamos su contenido para que tenga los parametros de deseamos
 <br>`# vi /usr/lib/tuned/custom01/tuned.conf` 
 <br>[main]
-<br>perfile customizado 01
+<br>include=balanced
 <br>
 <br>[cpu]
 <br>force_latency=1
@@ -83,6 +83,23 @@ Luego creamos el archivo de configuración y editamos su contenido para que teng
 <br>vm.nr_hugepages=4100
 <br>kernel.numa_balancing=0
 <br>
+
+Con el perfil creado listamos los perfiles disponibles
+<br>`# tuned-adm list`
+
+Antes de aplicar el nuevo perfil verificamos el parámetro de sysctl kernel.sysrq
+<br>`# sysctl -a | grep sysrq`
+
+Aplicamos el perfil
+<br>`# tuned-adm profile custom01`
+
+Verificamos el perfil activo
+<br>`# tuned-adm active`
+
+Verificamos el parámetro de sysctl
+<br>`# sysctl -a | grep sysrq`
+
+
 
 
 
