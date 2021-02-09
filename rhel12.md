@@ -20,7 +20,7 @@
 <strong>Requisitos:</strong>
 <br><strong>- Sistema RHEL 8</strong>
 
-<h3><br><strong>## Definición de sysctl</strong></h3>
+<h3><br><strong>## Definición de sysctl y tuned</strong></h3>
 <br>El comando /sbin/sysctl es usado para visualizar, configurar y automatizar configuraciones del kernel en el directorio /proc/sys/
 <br>Cada vez que el sistema arranque, el programa init ejecuta el script /etc/rc.d/rc.sysinit. Este script contiene un comando para ejecutar sysctl mediante el uso de /etc/sysctl.conf para determinar los valores pasados al kernel.Cualquier valor añadido a /etc/sysctl.conf surtirá efecto cada vez que el sistema arranque.
 
@@ -31,8 +31,6 @@ Para configurar los parámetros de sysctl modificamos el archivo de configuraci�
 <br>`# vi /etc/sysctl.conf`
 Forzamos la sincronización con el comando
 <br>`# sysctl -p`
-
-
 
 Algunos parámetros de ejemplo que se pueden customizar
 
@@ -48,6 +46,14 @@ Ignorar errores malignos ICMP.
 Protegerte contra la creación o seguimiento de los enlaces.
 <br>`fs.protected_hardlinks=1`
 <br>`fs.protected_symlinks=1`
+
+<h4>Tuned</h4>
+<br>Tuned es un servicio que monitorea su sistema y optimiza el rendimiento bajo ciertas cargas de trabajo. El núcleo de Tuned son los perfiles , que ajustan su sistema para diferentes casos de uso.
+<br>También puede configurar Tuned para reaccionar a los cambios en el uso del dispositivo y ajustar la configuración para mejorar el rendimiento de los dispositivos activos y reducir el consumo de energía de los dispositivos inactivos.
+<br>Un análisis detallado de un sistema puede llevar mucho tiempo. Tuned proporciona una serie de perfiles predefinidos para casos de uso típicos. También puede crear, modificar y eliminar perfiles.
+
+
+
 
 
 
