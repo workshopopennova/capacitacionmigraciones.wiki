@@ -1,0 +1,40 @@
+<h1>Gestión de almacenamiento basico</h1>
+
+<p>
+<strong>Meta:</strong>
+<br>Crear y formatear particiones de Linux
+</p>
+
+
+<p>
+<strong>Secciones:</strong>
+<br>- Particionamiento basico
+</p>
+<p>
+<strong>Laboratorios:</strong>
+<br><strong>- Disco ext3</strong>
+<br><strong>- Disco ext4</strong>
+
+</p>
+
+<strong>Requisitos:</strong>
+<br><strong>- Sistema RHEL 8</strong>
+
+<h3><br><strong>## Particionamiento de sistemas Linux</strong></h3>
+<br>Las particiones de Linux se dividen son primarias y lógicas. Tradicionalmente esta limitada a 4 particiones primarias o a una combinación de particiones primarias y lógicas.
+<br>Su primera partición será siempre la partición de instalación en una partición primaria. En ocasiones, esta partición se denomina raíz de la partición o se mostrará como un /. Creará varias otras particiones, según el uso y la configuración que quiera darle a la instalación de Ubuntu.  La raíz será el más importante. Puede crear estas particiones y darles un tamaño, un formato de archivo y un propósito. Por lo general, deben montarse en la / de esta partición para funcionar.
+<br>
+<br>Particiones de datos
+<br>Se trata de particiones como la partición de arranque, en la que tienen directorios y archivos o datos normales del sistema Linux. Estos son los archivos que inician y ejecutan el sistema.
+<br>
+<br>Intercambiar particiones
+<br>Se trata de particiones que amplían la memoria física de la PC utilizando la partición como caché.
+
+Para visualizar las particiones usando fdisk usamos el comando
+<br>`# fdisk -l`
+
+
+
+
+
+<p><br><a href="rhel">volver</a></p>
