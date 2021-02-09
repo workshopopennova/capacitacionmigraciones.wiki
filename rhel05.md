@@ -61,7 +61,7 @@ El **UID 1000+** es el rango disponible para su asignación a **usuarios regular
 <br>**Formato:** user01: x :1000:1000:User One:\/home\/user01:\/bin\/bash
 <br>
 <br>
-**Las columnas representan la siguiente informacion:**
+**Las columnas representan la siguiente información:**
 | Columna | Descripción |
 | --- | --- |
 | 1 | Nombre del usuario.|
@@ -233,7 +233,73 @@ I/O size (minimum/optimal): 512 bytes / 512 bytes
 ```
 
 # Administración de contraseñas. (Teoría - Demostración)
+Las contraseñas se guardan en formato de hash criptográfico sha512 en el archivo /etc/shadow, el cual solamente puede ser leído por root.
 
+**Las columnas representan la siguiente información:**
+| Columna | Descripción |
+| --- | --- |
+| 1 | Algoritmo Hash. El numero 6 es sha-512, el 5 sha-256 y el 1 md5|
+| 2 | Salt para fortalecer la encriptación del password.|
+| 3 | Password encriptado. |
+| 4 | Numero mínimo de dias para cambiar el password.|
+| 5 | Numero máximo de dias para cambiar el password.|
+| 6 | Periodo de alerta antes que el password expire.|
+| 7 | Periodo de inactividad.|
+| 8 | Fecha en que el password expira. Se cuenta como referencia el parámetro unix time, desde 1970-01-01 hasta la actualidad.|
+
+### Configuracion de password aging
+Para realizar la configuración de los parametros de contraseña se utiliza el comando **chage**
+```
+[root@server08 ~]# chage -l
+Usage: chage [options] LOGIN
+
+Options:
+  -d, --lastday LAST_DAY        set date of last password change to LAST_DAY
+  -E, --expiredate EXPIRE_DATE  set account expiration date to EXPIRE_DATE
+  -h, --help                    display this help message and exit
+  -I, --inactive INACTIVE       set password inactive after expiration
+                                to INACTIVE
+  -l, --list                    show account aging information
+  -m, --mindays MIN_DAYS        set minimum number of days before password
+                                change to MIN_DAYS
+  -M, --maxdays MAX_DAYS        set maximum number of days before password
+                                change to MAX_DAYS
+  -R, --root CHROOT_DIR         directory to chroot into
+  -W, --warndays WARN_DAYS      set expiration warning days to WARN_DAYS
+
+```
+```
+[root@server08 ~]# chage -l nova
+Last password change                                    : Feb 09, 2021
+Password expires                                        : never
+Password inactive                                       : never
+Account expires                                         : never
+Minimum number of days between password change          : 0
+Maximum number of days between password change          : 99999
+Number of days of warning before password expires       : 7
+```
+```
+[root@server08 ~]# chage -m 1 -M 30 -W 7 -I 10 -E 2021-12-31 nova
+[root@server08 ~]# chage -l nova
+Last password change                                    : Feb 09, 2021
+Password expires                                        : Mar 11, 2021
+Password inactive                                       : Mar 21, 2021
+Account expires                                         : Dec 31, 2021
+Minimum number of days between password change          : 1
+Maximum number of days between password change          : 30
+Number of days of warning before password expires       : 7
+```
+
+```
+[root@server08 ~]# chage -d 0 nova
+[root@server08 ~]# ssh nova@localhost
+The authenticity of host 'localhost (::1)' can't be established.
+ECDSA key fingerprint is SHA256:gWAKRwzbAyxeQp6gRenN18GlfkqEzfAut5VYEDX6Dcg.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added 'localhost' (ECDSA) to the list of known hosts.
+nova@localhost's password:
+You are required to change your password immediately (administrator enforced)
+```
 # Administración de grupos locales. (Teoría - Demostración)
 
 **Objetivos**:
@@ -314,6 +380,12 @@ En el siguiente laboratorio tendrá que realizar las siguientes operaciones:
 5. Crear los usuarios hannah, katharina, charlotte los cuales deberán pertenecer al grupo dev como grupo secundario.
 6. Crear los usuarios noah, helge, peter los cuales deberán pertenecer al grupo qa como grupo secundario.
 Nota: El password para todos los usuarios deberá ser ``redhat`` y deberán conservar su grupo primario.
+7. Asignas la siguiente política de contraseña para los usuarios jonas, martha y claudia.
+   - Cantidad Minima de dias = 2
+   - Cantidad Máxima de dias = 60
+   - Periodo de alerta = 10
+   - Periodo de inactividad = 7
+   - Expiración = 2021-12-31
 
 Solución:
 
@@ -365,4 +437,39 @@ Solución:
 [root@nova ~]# usermod -aG qa noah
 [root@nova ~]# usermod -aG qa helge
 [root@nova ~]# usermod -aG qa peter 
+```
+7. Asignas la siguiente política de contraseña para los usuarios jonas, martha y claudia.
+   - Cantidad Minima de dias = 2
+   - Cantidad Máxima de dias = 60
+   - Periodo de alerta = 10
+   - Periodo de inactividad = 7
+   - Expiración = 2021-12-31
+```
+[root@server08 ~]# chage -m 2 -M 60 -W 10 -I 7 -E 2021-12-31 jonas
+[root@server08 ~]# chage -m 2 -M 60 -W 10 -I 7 -E 2021-12-31 martha
+[root@server08 ~]# chage -m 2 -M 60 -W 10 -I 7 -E 2021-12-31 claudia
+[root@server08 ~]# chage -l jonas
+Last password change                                    : Feb 09, 2021
+Password expires                                        : Apr 10, 2021
+Password inactive                                       : Apr 17, 2021
+Account expires                                         : Dec 31, 2021
+Minimum number of days between password change          : 2
+Maximum number of days between password change          : 60
+Number of days of warning before password expires       : 10
+[root@server08 ~]# chage -l martha
+Last password change                                    : Feb 09, 2021
+Password expires                                        : Apr 10, 2021
+Password inactive                                       : Apr 17, 2021
+Account expires                                         : Dec 31, 2021
+Minimum number of days between password change          : 2
+Maximum number of days between password change          : 60
+Number of days of warning before password expires       : 10
+[root@server08 ~]# chage -l claudia
+Last password change                                    : Feb 09, 2021
+Password expires                                        : Apr 10, 2021
+Password inactive                                       : Apr 17, 2021
+Account expires                                         : Dec 31, 2021
+Minimum number of days between password change          : 2
+Maximum number of days between password change          : 60
+Number of days of warning before password expires       : 10
 ```
