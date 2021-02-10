@@ -130,26 +130,103 @@ Activamos el nuevo swap
 Ahora verificamos la swap
 <br>`# swapon -s`
 
+<h3><br><strong>## Laboratorio 01: Particionamiento de discos</strong></h3>
+En su sistema operativo tiene multiples discos, solo el primero (sda) esta siendo usado por el sistema operativo, de los dispositivos libres es decir aquellos sin tabla de particiones seleccionamos uno como el sdb y podemos particionarlo completamente en una sola particion
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel201.png"></p>
+
+Luego validamos la tabla de particiones del device sdb
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel202.png"></p>
+
+También podemos particionar un dispositivo en 3 particiones, por concepto podemos crearlas primarias
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel203.png"></p>
+
+Creamos la segunda partición
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel204.png"></p>
+
+Creamos la tercera partición y grabamos los cambios
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel205.png"></p>
+
+Verificamos la tabla de particiones del device
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel206.png"></p>
+
+Podemos crear un tabla para 7 particiones, empezamos creando la primera partición primaria
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel207.png"></p>
+
+Creamos la segunda primaria
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel208.png"></p>
+
+Creamos la tercera primaria
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel209.png"></p>
+
+La cuarta partición la creamos como extendida con todo el espacio disponible
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel210.png"></p>
+
+Dentro de la extendida creamos las 4 restantes como logicas
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel211.png"></p>
+
+Verificamos la tabla de particion del dispositivo
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel212.png"></p>
+
+Usamos el otro tool de particionamiento llamado PARTED para crear un disco con 7 particiones
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel213.png"></p>
+
+Verificamos la tabla de particiones
+<p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel214.png"></p>
 
 
+<h3><br><strong>## Laboratorio 02: Formateo de discos</strong></h3>
+En el laboratorio 01 usted completo el particionamiento de discos, con esos discos particionados realice los siguientes laboratorios incluyendo de secciones posteriores de otros capítulos.
 
+Formateamos un disco como ext3
+<br>`# mkfs.ext3 /dev/sdb1`
 
+Formateamos un disco como ext4
+<br>`# mkfs.ext4 /dev/sdc1`
 
+Para validar las propiedades de todos los devices formateados en el sistema usamos
+<br>`# blkid`
 
+Verificamos que solo las particiones con formato tienen un UUID
 
+Ahora que las particiones están formateadas podemos empezar a poblarlas de archivos, pero es necesario definir puntos de montaje
 
+<br>`# mkdir /share01`
+<br>`# mkdir /share02`
 
+Procedemos a montar los dispositivos
 
+<br>`# mount /dev/sdb1 /share01`
+<br>`# mount /dev/sdc1 /share02`
 
+Com el comando df verificamos que esten disponibles
+<br>`# df -h`
 
+Si queremos desmontar las particiones
+<br>`# umount /share01`
+<br>`# umount /share02`
 
+En caso quisiéramos que el montaje de discos sea persistente modificamos el archivo fstab
+<br>`# vi /etc/fstab`
+<br>`/dev/sdb1 /share01 ext3 defaults 0 0`
+<br>`/dev/sdc1 /share02 ext4 defaults 0 0`
+<br>`# mount -a`
+<br>`# df -h`
 
+Para extender la swap del sistema operativo, podemos crear particiones swap, primero verificamos la swap actual con
+<br>`# swapon -s`
 
+Ahora tómanos un device libre y lo formateamos como swap
+<br>`# mkswap /dev/sdc2`
 
+Agregamos en el fstab la particion creada
+<br>`# vi /etc/fstab`
+<br>`/dev/sdc2 swap swap defaults 0 0`
 
+Activamos el nuevo swap
+<br>`# swapon -a`
 
-
-
+Ahora verificamos la swap
+<br>`# swapon -s`
 
 
 
