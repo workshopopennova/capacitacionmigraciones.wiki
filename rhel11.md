@@ -83,7 +83,7 @@ modificamos toda la seccion auth para que sea de la siguiente forma
 <br>`auth        required      pam_deny.so`
 
 Agregamos la siguiente linea en la seccion de account
-<br>`account required pam_faillock.soo`
+<br>`account required pam_faillock.so`
 
 Desde el server nos logueamos al client con un usuario no_Root y equivocamos la contraseña 3 veces, luego intentamos loguearnos correctamente y evaluamos resultados
 
@@ -155,7 +155,7 @@ modificamos toda la seccion auth para que sea de la siguiente forma
 <br>`auth        required      pam_deny.so`
 
 Agregamos la siguiente linea en la seccion de account
-<br>`account required pam_faillock.soo`
+<br>`account required pam_faillock.so`
 
 Desde el server nos logueamos al client con un usuario no_Root y equivocamos la contraseña 3 veces, luego intentamos loguearnos correctamente y evaluamos resultados
 
