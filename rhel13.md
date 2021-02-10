@@ -88,6 +88,37 @@ Ahora que ya tenemos muchas particiones disponibles, podemos realizar operacione
 Para validar las propiedades de todos los devices formateados en el sistema usamos
 <br>`# blkid`
 
+Verificamos que solo las particiones con formato tienen un UUID
+
+Ahora que las particiones estan formateadas podemos empezar a poblarlas de archivos, pero es necesario definir puntos de montaje
+
+<br>`# mkdir /data01`
+<br>`# mkdir /data02`
+
+Procedemos a montar los dispositivos
+
+<br>`# mount /dev/sdb1 /data01`
+<br>`# mount /dev/sdc1 /data02`
+
+Com el comando df verificamos que esten disponibles
+<br>`# df -h`
+
+Si queremos desmontar las particiones
+<br>`# umount /data01`
+<br>`# umount /data02`
+
+En caso quisieramos que el montaje de discos sea persistente modificamos el archivo fstab
+<br>`# vi /etc/fstab`
+<br>`/dev/sdb1 /data01 ext3 defaults 0 0`
+<br>`/dev/sdc1 /data02 ext4 defaults 0 0`
+<br>`# mount -a`
+<br>`# df -h`
+
+
+
+
+
+
 
 
 
