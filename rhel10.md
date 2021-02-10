@@ -124,10 +124,10 @@ Grabar los cambios
 Podríamos copiar la definición del servicio SSH para usarla en nuestra definición de servicio example de la siguiente manera: El nombre del archivo sin el sufijo .xml será el nombre del servicio en la lista de servicios del firewall:
 
 Copiamos el servicio ssh como plantilla para el nuevo servicio example
-<br>`# cp /usr/lib/firewalld/services/ssh.xml /etc/firewalld/services/example.xml`
+<br>`# cp /usr/lib/firewalld/services/ssh.xml /usr/lib/firewalld/services/example.xml`
 
 Editamos los parámetros del servicios
-<br>`# vi /etc/firewalld/services/example.xml`
+<br>`# vi /usr/lib/firewalld/services/example.xml`
 
 Modificamos el parámetro PORT de 22 al puerto 1122 y si deseamos la descripción del servicio
 
