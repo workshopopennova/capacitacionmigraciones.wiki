@@ -80,6 +80,15 @@ Podemos utilizar otro tool de particionamiento como PARTED, por ejemplo creamos 
 Verificamos la tabla de particiones
 <p align="center"><img src="https://github.com/workshopopennova/capacitacionmigraciones/blob/main/images/rhel214.png"></p>
 
+Ahora que ya tenemos muchas particiones disponibles, podemos realizar operaciones de formateo, empezando con el formateo de sistemas de archivos tradicionales como EXT3 u EXT4
+
+<br>`# mkfs.ext3 /dev/sdb1`
+<br>`# mkfs.ext4 /dev/sdc1`
+
+Para validar las propiedades de todos los devices formateados en el sistema usamos
+<br>`# blkid`
+
+
 
 
 
