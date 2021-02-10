@@ -114,6 +114,28 @@ En caso quisieramos que el montaje de discos sea persistente modificamos el arch
 <br>`# mount -a`
 <br>`# df -h`
 
+Para extender la swap del sistema operativo, podemos crear particiones swap, primero verificamos la swap actual con
+<br>`# swapon -s`
+
+Ahora tómanos un device libre y lo formateamos como swap
+<br>`# mkswap /dev/sdc2`
+
+Agregamos en el fstab la particion creada
+<br>`# vi /etc/fstab`
+<br>`/dev/sdc2 swap swap defaults 0 0`
+
+Activamos el nuevo swap
+<br>`# swapon -a`
+
+Ahora verificamos la swap
+<br>`# swapon -s`
+
+
+
+
+
+
+
 
 
 
