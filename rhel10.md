@@ -82,7 +82,7 @@ Ahora ingresamos a este bonding interfaces de redes libres como la ens224 y la e
 <br>`# nmcli con add type ethernet ifname ens224 master bond0`
 
 Verificamos la disponibilidad del bonding con el comando
-<br>`# ethtol bond0`
+<br>`# ethtool bond0`
 <br>`# ip addr show`
 
 También podemos tratar este bonding como interface ethernet con opciones configurables con el comando
@@ -177,7 +177,7 @@ Ahora ingresamos a este bonding interfaces de redes libres como la ens224 y la e
 <br>`# nmcli con add type ethernet ifname ens224 master bond0`
 
 Verificamos la disponibilidad del bonding con el comando
-<br>`# ethtol bond0`
+<br>`# ethtool bond0`
 <br>`# ip addr show`
 
 También podemos tratar este bonding como interface ethernet con opciones configurables con el comando
