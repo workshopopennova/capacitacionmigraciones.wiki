@@ -83,6 +83,14 @@ Habilitamos el firewall para permitir el servicio
 Verificamos los recursos compartidos con
 <br>`# exportfs`
 
+Desde el equipo client creamos un punto de montaje y montamos el disco remoto
+<br>`# mkdir /mnt/share`
+<br>`# mount 192.168.100.179:/nfs /mnt/share`
+
+Verificamos el punto de montaje
+<br>`# df -h`
+
+
 
 
 
