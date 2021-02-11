@@ -131,7 +131,7 @@ Creamos un snapshot del volumen creado
 
 <h3><br><strong>## Laboratorio 02: Disco NFS</strong></h3>
 Instalamos el servicio nfs
-<br>`# yum install -y nfs-server`
+<br># yum install -y nfs-server
 
 Una vez instalado el sistema creamos un recurso compartido
 <br>`# mkdir /nfs`
