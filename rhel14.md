@@ -52,7 +52,7 @@ Creamos un punto de montaje para el disco stratis
 
 Modificamos el archivo fstab para automontar el disco stratis
 <br>`# vi /etc/fstab`
-<br>`8196edbb-6ebd-40c5-b875-9d77e8c1d2dd       /share01       xfs     defaults,x-systemd.requires=stratisd.service    0 0`
+<br>`UUID=8196edbb-6ebd-40c5-b875-9d77e8c1d2dd       /share01       xfs     defaults,x-systemd.requires=stratisd.service    0 0`
 
 Automontamos el discos
 <br>`# systemctl daemon-reload`
