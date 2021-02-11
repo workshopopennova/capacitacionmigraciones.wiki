@@ -31,6 +31,37 @@ Para instalar la funcionalidad de discos stratis usamos
 <br>`# systemctl start stratisd`
 
 
+Validamos cuales son nuestras discos libres
+<br>`# lsblk`
+
+Creamos un pool de stratis con el device libre
+<br>`# stratis pool create pool01 /dev/sdf`
+
+Verificamos el device de tipo stratis
+<br>`# blkid`
+<br>`# stratis pool list`
+
+Creamos un disco stratis con
+<br>`# stratis fs create pool01 share01`
+
+Con el comando blkid obtenemos el UUID del disco stratis
+<br>`# blkid`
+
+Creamos un punto de montaje para el disco stratis
+<br>`# mkdir /share01`
+
+Modificamos el archivo fstab para automontar el disco stratis
+<br>`# 8196edbb-6ebd-40c5-b875-9d77e8c1d2dd       /share01       xfs     defaults,x-systemd.requires=stratisd.service    0 0`
+
+Automontamos el discos
+<br>`# systemctl daemon-reload`
+<br>`# mount -a`
+
+
+
+
+
+
 
 
 
