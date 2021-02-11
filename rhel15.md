@@ -44,6 +44,19 @@ Montamos el disco
 Verificamos el disco montado
 <br>`# df -h`
 
+Vamos a simular que el disco vol01 esta al limite de su uso y debe ser amplicado en linea, un disco LV puede ampliarse en linea tanto como su VG tenga espacio libre, validamos el espacio libre del VG con el comando
+<br>`# vgs`
+
+Extendemos el LV en 32MB adicionales
+<br>`# lvextend -L +32M /dev/vg01/vol01`
+
+Aunque el LV este ampliado, el formato debe actualizarse y terminar de formatear los bloques nuevo
+<br>`# resize2fs /dev/vg01/vol01`
+
+Verificamos el nuevo espacio disponible con
+<br>`# df -h`
+
+
 
 
 
