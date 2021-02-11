@@ -129,9 +129,12 @@ Al no poder iniciar sesión como root intentemos iniciar sesión con el usuario 
 <br>`# su - root`
 
 <h3><br><strong>## Laboratorio 03: Bloqueo de sesión SSH por intentos repetitivos</strong></h3>
+
 Modificamos el archivo de configuración
+
 <br>`# vi /etc/pam.d/password-auth`
 <br>modificamos toda la sección auth para que sea de la siguiente forma
+
 <br>`auth        required      pam_env.so`
 <br>`auth        required      pam_faillock.so preauth silent audit deny=3 unlock_time=300`
 <br>`auth        sufficient    pam_fprintd.so`
