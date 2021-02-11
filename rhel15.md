@@ -1,14 +1,14 @@
-<h1>Gestión de almacenamiento avanzado</h1>
+<h1>Gestión de LVM</h1>
 
 <p>
 <strong>Meta:</strong>
-<br>Formatear particiones de Linux
+<br>Gestión de LVM
 </p>
 
 
 <p>
 <strong>Secciones:</strong>
-<br>- Particionamiento avanzado
+<br>- Gestion de LVM
 </p>
 <p>
 <strong>Laboratorios:</strong>
