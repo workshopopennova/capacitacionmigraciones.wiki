@@ -23,7 +23,7 @@
 <h3><br><strong>## Particionamiento de sistemas Linux</strong></h3>
 <br>Se trata de particiones que amplían la memoria física de la PC utilizando la partición como caché.
 <br>
-<br>Para instalar la funcionalidad de discos stratis usamos
+Para instalar la funcionalidad de discos stratis usamos
 <br>`# yum -y install stratisd stratis-cli`
 
 <br>Iniciamos y habilitamos el servicio
