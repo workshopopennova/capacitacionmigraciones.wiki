@@ -62,6 +62,36 @@ Creamos un snapshot del volumen creado
 <br>`# stratis fs snapshot pool01 share01 share01_snap01`
 <br>`# stratis fs list`
 
+Un metodo muy usado para compartir archivos en sistemas Linux es el servicio NFS, este servicio se instala como rpm
+<br>`# yum install -y nfs-server`
+
+Una vez instalado el sistema creamos un recurso compartido
+<br>`# mkdir /nfs`
+
+Creamos el archivo de configuracion de recursos nfs
+<br>`# vi /etc/exports`
+<br>`/share *(rw,async,no_root_squash)`
+
+Habilitamos y reiniciamos el servicio
+<br>`# systemctl enable nfs-server`
+<br>`# systemctl restart nfs-server`
+
+Habilitamos el firewall para permitir el servicio
+<br>`# firewall-cmd --permanent --add-service=nfs`
+<br>`# firewall-cmd --reload`
+
+Verificamos los recursos compartidos con
+<br>`# exportfs`
+
+
+
+
+
+
+
+
+
+
 
 
 
