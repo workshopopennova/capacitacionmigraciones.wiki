@@ -58,6 +58,10 @@ Automontamos el discos
 <br>`# systemctl daemon-reload`
 <br>`# mount -a`
 
+Creamos un snapshot del volumen creado
+<br>`# stratis fs snapshot pool01 share01 share01_snap01`
+<br>`# stratis fs list`
+
 
 
 
