@@ -91,6 +91,40 @@ Ahora que la data fue migrada, quitamos el dispositivo alertado sdd1
 Ahora eliminados el PV antiguo
 <br>`# pvremove /dev/sdd1`
 
+Otra funcionalidad que usa LVM es la opción de POOLs de discos, los cuales permiten el sobredimensionamiento de espacio y funcionalidades avanzadas como snapshot, aceleracion, etc
+
+Empesamos creando el PV
+<br>`# pvcreate /dev/sde1`
+
+Creamos el VG
+<br>`# vgcreate vg02 /dev/sde1`
+
+Creamos un pool de 84MB
+<br>`# lvcreate -T vg02/pool001 -L 84M`
+
+Creamos un disco LV dentro del Pool con un espacio de 64MB
+<br>`# lvcreate -T vg02/pool001 -V 64M -n lv001`
+
+Creamos un segundo disco LV similar
+<br>`# lvcreate -T vg02/pool001 -V 64M -n lv002`
+
+Creamos ountos de montaje
+<br>`# mkdir /lv001`
+<br>`# mkdir /lv002`
+
+Formateamos los LV
+<br>`# mkfs.xfs /dev/vg02/lv001`
+<br>`# mkfs.xfs /dev/vg02/lv002`
+
+Montamos los discos
+<br>`# mount /dev/vg02/lv001 /lv001`
+<br>`# mount /dev/vg02/lv002 /lv002`
+
+Verificamos los discos
+<br>`# df -h`
+
+
+
 
 
 <p><br><a href="rhel">volver</a></p>
