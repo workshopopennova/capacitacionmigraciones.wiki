@@ -12,16 +12,20 @@
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Disco ext3</strong>
-<br><strong>- Disco ext4</strong>
-
+<br><strong>- Disco LV</strong>
+<br><strong>- LV extendido</strong>
+<br><strong>- VG extendido</strong>
+<br><strong>- Reemplazo de PV</strong>
+<br><strong>- LVM Pool</strong>
 </p>
 
 <strong>Requisitos:</strong>
 <br><strong>- Sistema RHEL 8</strong>
 
 <h3><br><strong>## Linux LVM</strong></h3>
-<br>Se trata de particiones que amplían la memoria física de la PC utilizando la partición como caché.
+Logical Volume Manager permite una capa de abstracciónentre el sistema operativo y las particiones/discos que utiliza. En la administración de discos tradicionales de un sistema operativo se busca que los discos esten disponibles en (/dev/sda, /dev/sdb, etc) y luego mira que las particiones están disponibles en los discos (/dev/sda1, /dev/sda2, etc .).
+Con LVM, los discos y particiones se puede abstraer de contener varios discos y particiones en un solo dispositivo. Los sistemas operativos no notará la diferencia, porque LVM sólo le mostrará al sistema operativo el grupo de volúmenes(discos) y los volúmenes lógicos (particiones) que han establecido.
+
 
 Para crear o utilizar el sistema LVM se inicia con la creacion de los PV a traves de las particiones libres en el sistema operativo, con el comando fdisk listamos los discos libres como el disco sdd y procedemos a crear un PV con la primera particion
 <br>`# pvcreate /dev/sdd1`
