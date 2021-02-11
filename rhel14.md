@@ -27,6 +27,11 @@
 <br>`# yum -y install stratisd stratis-cli`
 
 
+<br>Iniciamos y habilitamos el servicio
+<br>`# systemctl enable stratisd`
+<br>`# systemctl start stratisd`
+
+
 
 
 
