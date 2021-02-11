@@ -70,7 +70,7 @@ Una vez instalado el sistema creamos un recurso compartido
 
 Creamos el archivo de configuracion de recursos nfs
 <br>`# vi /etc/exports`
-<br>`/share *(rw,async,no_root_squash)`
+<br>`/nfs *(rw,async,no_root_squash)`
 
 Habilitamos y reiniciamos el servicio
 <br>`# systemctl enable nfs-server`
