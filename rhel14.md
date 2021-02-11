@@ -24,7 +24,7 @@
 <br>Se trata de particiones que amplían la memoria física de la PC utilizando la partición como caché.
 <br>
 Para instalar la funcionalidad de discos stratis usamos
-<br>`# yum -y install stratisd stratis-cli`
+<br># yum -y install stratisd stratis-cli
 
 <br>Iniciamos y habilitamos el servicio
 <br>`# systemctl enable stratisd`
