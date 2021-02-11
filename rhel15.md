@@ -125,6 +125,7 @@ Verificamos los discos
 
 <h3><br><strong>## Laboratorio 01: Disco LV</strong></h3>
 Para crear o utilizar el sistema LVM se inicia con la creacion de los PV a traves de las particiones libres en el sistema operativo, con el comando fdisk listamos los discos libres como el disco sdd y procedemos a crear un PV con la primera particion
+
 <br>`# pvcreate /dev/sdd1`
 
 Luego creamos el VG usando el PV previo
@@ -147,6 +148,7 @@ Verificamos el disco montado
 
 <h3><br><strong>## Laboratorio 02: Disco LV extendido</strong></h3>
 Vamos a simular que el disco vol01 esta al limite de su uso y debe ser amplicado en linea, un disco LV puede ampliarse en linea tanto como su VG tenga espacio libre, validamos el espacio libre del VG con el comando
+
 <br>`# vgs`
 
 Extendemos el LV en 32MB adicionales
@@ -160,6 +162,7 @@ Verificamos el nuevo espacio disponible con
 
 <h3><br><strong>## Laboratorio 03: VG Extendido</strong></h3>
 Si el disco LV vol01 se vuelve a llenar pero ahora quisiéramos ampliar en 84MBs adicionales, no podríamos porque el VG no tiene tanto espacio libre, en estos casos se debe ampliar el VG con espacio adicional a través de nuevos PV, iniciamos con la creación del PV
+
 <br>`# pvcreate /dev/sdd2`
 
 Ahora extendemos el VG vg01 con el nuevo PV
