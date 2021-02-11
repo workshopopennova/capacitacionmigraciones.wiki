@@ -74,16 +74,25 @@ Ampliamos el formato
 Verificamos el nuevo espacio disponible con
 <br>`# df -h`
 
+En el caso que un disco presente problemas o alertas, este puede ser reemplazado por otro en linea sin interrupcion si se ejecuta bajo la tecnologia LVM, por ejemplo vamos a simular que el dispositivo sdd1 este con alertas de seguridad y deseamos reemplazarlo por un dispositivo sdd3 nuevo
+
+Primero creamos el PV sdd3
+<br>`# pvcreate /dev/sdd3`
+
+Extendemos el VG con el nuevo PV
+<br>`# vgextend vg01 /dev/sdd3`
+
+Realizamos el movimiento de datos del dispositvo sdd1 al sdd3
+<br>` # pvmove /dev/sdd1 /dev/sdd3`
+
+Ahora que la data fue migrada, quitamos el dispositivo alertado sdd1
+<br>` # vgreduce vg01 /dev/sdd1`
+
+Ahora eliminados el PV antiguo
+<br>`# pvremove /dev/sdd1`
 
 
 
-
-
- 
-
-
-Verificamos el punto de montaje
-<br>`# df -h`
 
 
 
