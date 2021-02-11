@@ -56,6 +56,25 @@ Aunque el LV este ampliado, el formato debe actualizarse y terminar de formatear
 Verificamos el nuevo espacio disponible con
 <br>`# df -h`
 
+Si el disco LV vol01 se vuelve a llenar pero ahora quisieramos ampliar en 84MBs adicionales, no podriamos porque el VG no tiene tanto espacio libre, en estos casos se debe ampliar el VG con espacio adicional a traves de nuevos PV, iniciamos con la creacion del PV
+<br>`# pvcreate /dev/sdd2`
+
+Ahora extendemos el VG vg01 con el nuevo PV
+<br>`# vgextend vg01 /dev/sdd2`
+
+Verificamos el nuevo espacio disponible en el VG
+<br>`# vgs`
+
+Extendemos el LV en 32MB adicionales
+<br>`# lvextend -L +84M /dev/vg01/vol01`
+
+Ampliamos el formato
+<br>`# resize2fs /dev/vg01/vol01`
+
+Verificamos el nuevo espacio disponible con
+<br>`# df -h`
+
+
 
 
 
