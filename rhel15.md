@@ -20,72 +20,35 @@
 <strong>Requisitos:</strong>
 <br><strong>- Sistema RHEL 8</strong>
 
-<h3><br><strong>## Particionamiento de sistemas Linux</strong></h3>
+<h3><br><strong>## Linux LVM</strong></h3>
 <br>Se trata de particiones que amplían la memoria física de la PC utilizando la partición como caché.
-<br>
-Para instalar la funcionalidad de discos stratis usamos
-<br># yum -y install stratisd stratis-cli
 
-<br>Iniciamos y habilitamos el servicio
-<br>`# systemctl enable stratisd`
-<br>`# systemctl start stratisd`
+Para crear o utilizar el sistema LVM se inicia con la creacion de los PV a traves de las particiones libres en el sistema operativo, con el comando fdisk listamos los discos libres como el disco sdd y procedemos a crear un PV con la primera particion
+<br>`# pvcreate /dev/sdd1`
+
+Luego creamos el VG usando el PV previo
+<br>`# vgcreate vg01 /dev/sdd1`
+
+Finalmente creamos el LV usando el espacio disponible en el VG con un tamaño de 32MB
+<br>`# lvcreate -L 32M -n vol01 vg01`
+
+Formateamos el disco creado en ext4
+<br>`# mkfs.ext4 /dev/vg01/vol01`
+
+Creamos un punto de montaje para este disco
+<br>`# mkdir /vol01`
+
+Montamos el disco
+<br>`# mount /dev/vg01/vol01 /vol01`
+
+Verificamos el disco montado
+<br>`# df -h`
 
 
-Validamos cuales son nuestras discos libres
-<br>`# lsblk`
 
-Creamos un pool de stratis con el device libre
-<br>`# stratis pool create pool01 /dev/sdf`
 
-Verificamos el device de tipo stratis
-<br>`# blkid`
-<br>`# stratis pool list`
+ 
 
-Creamos un disco stratis con
-<br>`# stratis fs create pool01 share01`
-
-Con el comando blkid obtenemos el UUID del disco stratis
-<br>`# blkid`
-
-Creamos un punto de montaje para el disco stratis
-<br>`# mkdir /share01`
-
-Modificamos el archivo fstab para automontar el disco stratis
-<br>`# vi /etc/fstab`
-<br>`UUID=8196edbb-6ebd-40c5-b875-9d77e8c1d2dd       /share01       xfs     defaults,x-systemd.requires=stratisd.service    0 0`
-
-Automontamos el discos
-<br>`# systemctl daemon-reload`
-<br>`# mount -a`
-
-Creamos un snapshot del volumen creado
-<br>`# stratis fs snapshot pool01 share01 share01_snap01`
-<br>`# stratis fs list`
-
-Un metodo muy usado para compartir archivos en sistemas Linux es el servicio NFS, este servicio se instala como rpm
-<br>`# yum install -y nfs-server`
-
-Una vez instalado el sistema creamos un recurso compartido
-<br>`# mkdir /nfs`
-
-Creamos el archivo de configuracion de recursos nfs
-<br>`# vi /etc/exports`
-<br>`/nfs *(rw,async,no_root_squash)`
-
-Habilitamos y reiniciamos el servicio
-<br>`# systemctl enable nfs-server`
-<br>`# systemctl restart nfs-server`
-
-Habilitamos el firewall para permitir el servicio
-<br>`# firewall-cmd --permanent --add-service=nfs`
-<br>`# firewall-cmd --reload`
-
-Verificamos los recursos compartidos con
-<br>`# exportfs`
-
-Desde el equipo client creamos un punto de montaje y montamos el disco remoto
-<br>`# mkdir /mnt/share`
-<br>`# mount 192.168.100.179:/nfs /mnt/share`
 
 Verificamos el punto de montaje
 <br>`# df -h`
