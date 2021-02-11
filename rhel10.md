@@ -119,7 +119,7 @@ Agregar un rango de puertos udp al firewall
 <br>`# firewall-cmd --permanent --add-port=4990-4999/udp`
 
 Grabar los cambios
-<br>`# firewall-cmd --runtime-to-permanent`
+<br>`# firewall-cmd --reload`
 
 Podríamos copiar la definición del servicio SSH para usarla en nuestra definición de servicio example de la siguiente manera: El nombre del archivo sin el sufijo .xml será el nombre del servicio en la lista de servicios del firewall:
 
