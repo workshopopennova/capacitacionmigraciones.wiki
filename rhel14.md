@@ -12,8 +12,8 @@
 </p>
 <p>
 <strong>Laboratorios:</strong>
-<br><strong>- Disco ext3</strong>
-<br><strong>- Disco ext4</strong>
+<br><strong>- Disco stratis</strong>
+<br><strong>- Disco NFS</strong>
 
 </p>
 
@@ -21,6 +21,7 @@
 <br><strong>- Sistema RHEL 8</strong>
 
 <h3><br><strong>## Particionamiento de sistemas Linux</strong></h3>
+Stratis proporciona características de estilo ZFS/Btrfs integrando capas de tecnología existente: el subsistema de mapeador de dispositivos de Linux y el sistema de archivos XFS. El demonio stratisd gestiona colecciones de dispositivos de bloque y proporciona una API D-Bus.
 
 Para instalar la funcionalidad de discos stratis usamos
 <br># yum -y install stratisd stratis-cli
