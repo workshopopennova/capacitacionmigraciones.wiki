@@ -48,6 +48,20 @@ Ejemplo01:
 <br>`# sh hello`
 <br>`Hello, World`
 
+Ejemplo02:
+
+<br>`# vi hello2`
+<br>`# cat hello2`
+<br>`#!/bin/bash`
+<br>`echo "Hello, World"`
+<br>`echo "ERROR: Houston, we have a problem." >&2`
+<br>`# chmod +x hello2`
+<br>`# sh hello2 2> hello.log`
+<br>`Hello, World`
+<br>`# cat hello.log`
+<br>`ERROR: Houston, we have a problem.`
+
+
 
 
 <p><br><a href="rhel">volver</a></p>
