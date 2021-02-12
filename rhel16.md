@@ -148,12 +148,13 @@ Condicional IF ELSE
 <br>`fi`
 
 Comparaciones numericas
--eq	Es igual a
--ne		No es igual a
--gt	Es mayor que
--ge	Es mayor o igual que
--lt	Es menor que
--le	Es menor o igual que
+
+<br>-eq	Es igual a
+<br>-ne		No es igual a
+<br>-gt	Es mayor que
+<br>-ge	Es mayor o igual que
+<br>-lt	Es menor que
+<br>-le	Es menor o igual que
 
 <br>`# [ 1 -eq 1 ]; echo $?`
 <br>`0`
@@ -168,11 +169,11 @@ Comparaciones numericas
 
 Comparando cadenas
 
-=	Es igual a
-==	Es igual a
-!=	No es igual a
--z	string is zero length (null)
--n	string is not nulls
+<br>=	Es igual a
+<br>==	Es igual a
+<br>!=	No es igual a
+<br>-z	string is zero length (null)
+<br>-n	string is not nulls
 
 <br>`# [ abc = abc ]; echo $?`
 <br>`0`
@@ -184,23 +185,6 @@ Comparando cadenas
 <br>`0`
 <br>`# STRING='abc'; [ -n "$STRING" ]; echo $?`
 <br>`0`
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
