@@ -97,6 +97,20 @@ Ejemplo02:
 <br>`# echo "Hora Actual: $(date)"`
 <br>`Hora Actual: Mon Jun 22 16:55:48 PET 2015`
 
+Expresiones Aritmeticas
+
+<br>`# echo $[1+1]`
+<br>`2`
+<br>`# echo $[2*2]`
+<br>`4`
+<br>`# COUNT=1; echo $[$[$COUNT+1]*2]`
+<br>`4`
+<br>`# echo $[ 1 + 1 * 2]`
+<br>`3`
+<br>`# echo $[ (1 + 1) * 2 ]`
+<br>`4`
+
+
 
 
 
