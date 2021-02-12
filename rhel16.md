@@ -10,19 +10,12 @@
 <strong>Secciones:</strong>
 <br>- Shell Scripting
 </p>
-<p>
-<strong>Laboratorios:</strong>
-<br><strong>- Disco LV</strong>
-<br><strong>- LV extendido</strong>
-<br><strong>- VG extendido</strong>
-<br><strong>- Reemplazo de PV</strong>
-<br><strong>- LVM Pool</strong>
-</p>
+
 
 <strong>Requisitos:</strong>
 <br><strong>- Sistema RHEL 8</strong>
 
-<h3><br><strong>## Shell Scripting</strong></h3>
+<h3><br><strong>## Laboratorio: Shell Scripting</strong></h3>
 
 Bash es un Intérprete a través del cual podemos interactuar con el kernel y darle instrucciones al sistema operativo para realizar diferentes tareas.
 Dentro de todos Sistemas Operativos Linux hay diferentes tipos de Intérpretes como los cuales podemos interactuar dependiendo del perfil del administrador o Usuario, entre los más comunes podemos encontrar los siguientes:
@@ -153,6 +146,49 @@ Condicional IF ELSE
 <br>`else`
 <br>`     echo "Access denied."`
 <br>`fi`
+
+Comparaciones numericas
+-eq	Es igual a
+-ne		No es igual a
+-gt	Es mayor que
+-ge	Es mayor o igual que
+-lt	Es menor que
+-le	Es menor o igual que
+
+<br>`# [ 1 -eq 1 ]; echo $?`
+<br>`0`
+<br>`# [ 1 -ne 1 ]; echo $?`
+<br>`1`
+<br>`# [ 8 -gt 2 ]; echo $?`
+<br>`0`
+<br>`# [ 2 -ge 2 ]; echo $?`
+<br>`0`
+<br>`# [ 2 -lt 2 ]; echo $?`
+<br>`1`
+
+Comparando cadenas
+
+=	Es igual a
+==	Es igual a
+!=	No es igual a
+-z	string is zero length (null)
+-n	string is not nulls
+
+<br>`# [ abc = abc ]; echo $?`
+<br>`0`
+<br>`# [ abc == def ]; echo $?`
+<br>`1`
+<br>`# [ abc != def ]; echo $?`
+<br>`0`
+<br>`# STRING=''; [ -z "$STRING" ]; echo $?`
+<br>`0`
+<br>`# STRING='abc'; [ -n "$STRING" ]; echo $?`
+<br>`0`
+
+
+
+
+
 
 
 
