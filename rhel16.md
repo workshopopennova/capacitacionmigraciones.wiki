@@ -1,14 +1,14 @@
-<h1>Gestión de LVM</h1>
+<h1>Shell Scripting</h1>
 
 <p>
 <strong>Meta:</strong>
-<br>Gestión de LVM
+<br>Crear scripts en bash
 </p>
 
 
 <p>
 <strong>Secciones:</strong>
-<br>- Gestion de LVM
+<br>- Shell Scripting
 </p>
 <p>
 <strong>Laboratorios:</strong>
