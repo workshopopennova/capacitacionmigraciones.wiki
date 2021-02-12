@@ -134,6 +134,28 @@ Ejemplos con FOR
 
 <br>`# for PACKAGE in $(rpm -qa | grep kernel); do echo "$PACKAGE was installed on $(date -d @$(rpm -q --qf "%{INSTALLTIME}\n" $PACKAGE))"; done`
 
+Condicional IF ELSE
+
+<br>`# vi ifelse01`
+<br>` #!/bin/bash`
+<br>`if [ "Peru" = "Bolivia" ]; then`
+<br>`               echo "El nombre Peru es correcto"`
+<br>`            else`
+<br>`               echo "El nombre Peru es incorrecto"`
+<br>`            fi`
+
+<br>`# vi verify`
+<br>`#!/bin/bash`
+<br>`read -p "Enter a password: " pass`
+<br>`if test "$pass" = "redhat"`
+<br>`then`
+<br>`     echo "Password verified."`
+<br>`else`
+<br>`     echo "Access denied."`
+<br>`fi`
+
+
+
 
 
 
