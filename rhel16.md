@@ -44,8 +44,8 @@ Ejemplo01:
 <br>`# vi hello`
 <br>`#!/bin/bash`
 <br>`echo "Hello, World"`
-<br>`[root@server01 ~]# chmod +x hello`
-<br>`[root@server01 ~]# sh hello`
+<br>`# chmod +x hello`
+<br>`# sh hello`
 <br>`Hello, World`
 
 
