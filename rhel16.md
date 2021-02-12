@@ -51,7 +51,6 @@ Ejemplo01:
 Ejemplo02:
 
 <br>`# vi hello2`
-<br>`# cat hello2`
 <br>`#!/bin/bash`
 <br>`echo "Hello, World"`
 <br>`echo "ERROR: Houston, we have a problem." >&2`
@@ -60,6 +59,27 @@ Ejemplo02:
 <br>`Hello, World`
 <br>`# cat hello.log`
 <br>`ERROR: Houston, we have a problem.`
+
+El carácter # es interpretado por Bash como a partir de un comentario y por lo tanto se ignora, junto con todo lo siguiente en el mismo línea
+Ejemplo:
+
+<br>`# echo # not a comment`
+
+
+El carácter de escape, \, elimina el significado especial del carácter único de inmediato.
+Ejemplo:
+
+<br>`# echo \# not a comment`
+<br>`# not a comment`
+<br>`# echo \# not a comment \#`
+<br>`# not a comment #`
+
+Las comillas simples preservar el significado literal de todo lo que encierra.
+Ejemplo:
+
+<br>`# echo '# not a comment #'`
+<br>`# not a comment #`
+
 
 
 
