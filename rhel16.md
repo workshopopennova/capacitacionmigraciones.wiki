@@ -29,5 +29,17 @@ Para ejecutar múltiples comandos en un solo paso desde el shell, puede escribir
 
 <br>`# pwd ; whoami`
 
+El comando pwd se ejecuta primero, mostrando el directorio de trabajo actual, luego se ejecuta el comando whoami para mostrar a los usuarios que actualmente están conectados.
+
+La primera línea que escribes al escribir un script bash es el (#!) Seguido del shell que utilizaras.
+
+
+Si utilizas el signo de numeral (#) delante de cualquier línea en su script de Bash, esta línea se comentará, lo que significa que no se procesará, pero la línea anterior es un caso especial. Esta línea define qué shell utilizaremos, que es el Bash de shell en nuestro caso.
+
+<br>`#!/bin/bash`
+<br>`# This is a comment`
+<br>`pwd`
+<br>`whoami`
+
 
 <p><br><a href="rhel">volver</a></p>
