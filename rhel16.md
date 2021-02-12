@@ -80,6 +80,34 @@ Ejemplo:
 <br>`# echo '# not a comment #'`
 <br>`# not a comment #`
 
+Para definir variables en bash debemos utilizar la siguiente expresión:
+VARIABLENAME=value
+Ejemplo01:
+
+<br>`# COUNT=40`
+<br>`# first_name=John`
+<br>`# file1=/tmp/abc`
+<br>`# _ID=REDHAT`
+
+<br>`# echo $COUNT $first_name $file1 $_ID`
+<br>`40 John /tmp/abc REDHAT`
+
+Ejemplo02:
+
+<br>`# echo "Hora Actual: `date`"`
+<br>`Hora Actual: Mon Jun 22 16:55:48 PET 2015`
+<br>`# echo "Hora Actual: $(date)"`
+<br>`Hora Actual: Mon Jun 22 16:55:49 PET 2015`
+
+Ejemplo03:
+
+<br>`# TAROUTPUT=$(tar cvf /tmp/incremental_backup.tar $(find /etc -type f -mtime -1))`
+<br>`# echo $TAROUTPUT`
+<br>`# ll /tmp/incremental_backup.tar`
+<br>`# du -sh /tmp/incremental_backup.tar`
+<br>`22M     /tmp/incremental_backup.tar`
+
+
 
 
 
