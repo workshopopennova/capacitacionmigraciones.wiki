@@ -132,6 +132,8 @@ Ejemplos con FOR
 <br>`host2`
 <br>`host3`
 
+<br>`# for PACKAGE in $(rpm -qa | grep kernel); do echo "$PACKAGE was installed on $(date -d @$(rpm -q --qf "%{INSTALLTIME}\n" $PACKAGE))"; done`
+
 
 
 
