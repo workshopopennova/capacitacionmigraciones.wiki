@@ -117,6 +117,22 @@ Expresiones Aritmeticas
 <br>`# echo "Hay $SEC_PER_DAY segundos en un dia"`
 <br>`Hay 86400 segundos en un dia`
 
+Ejemplos con FOR
+
+<br>`# for HOST in host1 host2 host3; do echo $HOST; done`
+<br>`host1`
+<br>`host2`
+<br>`host3`
+<br>`# for HOST in host{1,2,3}; do echo $HOST; done`
+<br>`host1`
+<br>`host2`
+<br>`host3`
+<br>`# for HOST in host{1..3}; do echo $HOST; done`
+<br>`host1`
+<br>`host2`
+<br>`host3`
+
+
 
 
 
