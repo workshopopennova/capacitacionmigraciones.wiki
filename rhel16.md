@@ -23,23 +23,31 @@
 <br><strong>- Sistema RHEL 8</strong>
 
 <h3><br><strong>## Shell Scripting</strong></h3>
-El concepto de un script de Bash es ejecutar una serie de comandos para hacer su trabajo.
 
-Para ejecutar múltiples comandos en un solo paso desde el shell, puede escribirlos en una línea y separarlos con punto y coma.
+Bash es un Intérprete a través del cual podemos interactuar con el kernel y darle instrucciones al sistema operativo para realizar diferentes tareas.
+Dentro de todos Sistemas Operativos Linux hay diferentes tipos de Intérpretes como los cuales podemos interactuar dependiendo del perfil del administrador o Usuario, entre los más comunes podemos encontrar los siguientes:
 
-<br>`# pwd ; whoami`
+<br>`# cat /etc/shells`
 
-El comando pwd se ejecuta primero, mostrando el directorio de trabajo actual, luego se ejecuta el comando whoami para mostrar a los usuarios que actualmente están conectados.
+Para identificar cual es nuestro bash podemos ejecutar los siguientes comandos:
 
-La primera línea que escribes al escribir un script bash es el (#!) Seguido del shell que utilizaras.
+<br>`# echo $BASH`
 
+Para identificar la versión actual de nuestro bash podemos ejecutar los siguientes comandos:
 
-Si utilizas el signo de numeral (#) delante de cualquier línea en su script de Bash, esta línea se comentará, lo que significa que no se procesará, pero la línea anterior es un caso especial. Esta línea define qué shell utilizaremos, que es el Bash de shell en nuestro caso.
+<br>`# /bin/bash --version`
 
+Creando mi Primer Script en Bash
+
+Ejemplo01:
+
+<br>`# vi hello`
 <br>`#!/bin/bash`
-<br>`# This is a comment`
-<br>`pwd`
-<br>`whoami`
+<br>`echo "Hello, World"`
+<br>`[root@server01 ~]# chmod +x hello`
+<br>`[root@server01 ~]# sh hello`
+<br>`Hello, World`
+
 
 
 <p><br><a href="rhel">volver</a></p>
