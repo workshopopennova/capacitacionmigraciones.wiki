@@ -110,6 +110,15 @@ Expresiones Aritmeticas
 <br>`# echo $[ (1 + 1) * 2 ]`
 <br>`4`
 
+<br>`# SEC_PER_MIN=60`
+<br>`# MIN_PER_HR=60`
+<br>`# HR_PER_DAY=24`
+<br>`# SEC_PER_DAY=$[ $SEC_PER_MIN * $MIN_PER_HR * $HR_PER_DAY ]`
+<br>`# echo "Hay $SEC_PER_DAY segundos en un dia"`
+<br>`Hay 86400 segundos en un dia`
+
+
+
 
 
 
