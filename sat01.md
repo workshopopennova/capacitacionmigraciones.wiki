@@ -247,7 +247,7 @@ Es buena idea indicar el el archivo /etc/hosts
 <br>**\<IP\> \<FQDN Satellite\> \<Short name Satellite\>**
 <br>**NOTA: Utilizar las ips y nombres dns asignados**
 ```
-192.168.110.178 server08.opennova.pe server08
+192.168.100.178 server08.opennova.pe server08
 ```
 
 Instalar paquetes necesarios para su administracion
