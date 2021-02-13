@@ -232,11 +232,11 @@ There is a screen on:
 
 Validar que el cliente tenga el repositorio local para Red Hat Enteprise Linux 7.8
 ```
-[root@satellite ~]# cat /etc/yum.repos.d/rhel.repo
+[root@satellite ~]# vi /etc/yum.repos.d/rhel.repo
 [rhel]
 name=rhel
 enabled=1
-baseurl=ftp://192.168.0.120/rhel7
+baseurl=ftp://192.168.100.110/rhel7
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ```
@@ -247,7 +247,7 @@ Es buena idea indicar el el archivo /etc/hosts
 <br>**\<IP\> \<FQDN Satellite\> \<Short name Satellite\>**
 <br>**NOTA: Utilizar las ips y nombres dns asignados**
 ```
-192.168.0.151 server01.opennova.pe server01
+192.168.110.178 server08.opennova.pe server08
 ```
 
 Instalar paquetes necesarios para su administracion
@@ -283,7 +283,7 @@ Instalar paquetes necesarios para su administracion
 --foreman-initial-admin-password redhat
 ```
 
-Ingresar a la url `https://satellite.opennova.pe`
+Ingresar a la url `https://server08.opennova.pe`
 <br>usuario: **admin**
 <br>password: **redhat**
 
