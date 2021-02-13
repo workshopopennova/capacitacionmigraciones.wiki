@@ -428,5 +428,5 @@ Reset to user: admin, password: zaJxRftxb7Gbvca
 <br>- Setear el timeout de sesión a 30 minutos
 <br>- Validar por hammer los servicios principales
 <br>- Utilizar satellite-maintain service para listar, ver el estado y reiniciar los servicios de satellite.
-<br>- Configurar un mensaje de inicio de sesión que diga la frase: "Red Hat Satellite Global Bank"
-<br>- Cambiar la contraseña del usuario admin por los 2 métodos: Con el uso de clave autogeneradas luego cambiarlo por la GUI y luego cambiarla indicando el password exacto que debe tener.
+<br>- Configurar un mensaje de inicio de sesión que diga la frase: "Autoridad Nacional de Migraciones"
+<br>- Cambiar la contraseña del usuario admin por los 2 métodos: Con el uso de clave autogeneradas luego cambiarlo por la GUI y luego cambiarla indicando el password exacto que debe tener "redhat".
