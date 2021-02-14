@@ -271,4 +271,4 @@ Considerar el servidor satellite del salon https://192.168.100.110 y su usuario 
 <br> Una vez registrado y validado, proceder a des-registrarlo para registrarlo por una llave de activación.
 <br>
 <br>**2. Registrar el cliente asignado mediante procedimiento de llave de activación se deberá crear la llave de activación rhel8 como se muestra en la demostración**
-<br> Una vez creada la llave proceder a registrar el cliente asignado utilizando la llave de activación rhel8_X donde X es el numero de cliente del 1 al 6
+<br> Una vez creada la llave proceder a registrar el cliente asignado utilizando la llave de activación rhel8_X donde X es el numero de cliente del 1 al 6, considerar la suscripción "Red Hat Cloud Infrastructure, Self-Support (4 Sockets, NFR, Partner Only) 1 de 1"
