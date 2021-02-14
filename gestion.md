@@ -17,7 +17,7 @@ Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 
 <br><a href="sat01">1. Introducción e instalación de Red Hat Satellite</a>
 <br><a href="sat02">2. Visualización de la interfaces de Red Hat Satellite</a>
 <br><a href="sat03">3. Gestión de organizaciones y usuarios</a>
-<br><a href="sat04">4. Compresión de archivos y búsquedas</a>
+<br><a href="sat04">4. Registro de un sistema cliente</a>
 <br><a href="sat05">5. Manejo básico de usuarios y grupos</a>
 <br><a href="sat06">6. Control de acceso básico de archivos</a>
 <br><a href="sat07">7. Control de acceso avanzando de archivos</a>
