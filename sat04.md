@@ -243,9 +243,15 @@ Reutilizar el cliente asignado, **des-registrar y registrar** con la nueva llave
 [root@client01 ~]# subscription-manager clean
 [root@client01 ~]# yum clean all
 [root@client01 ~]# subscription-manager register --org="OpenNova" --activationkey="rhel8_8"
+
+En algunos casos, como los sistemas virtualizados con opcion de virt-who, es necesario ejecutar pasos adicionales al procedimiento
+[root@client01 ~]# virt-who -o
 [root@client01 ~]# subscription-manager attach --auto
 [root@client01 ~]# yum repolist
-[root@client01 ~]# yum list all
+[root@client01 ~]# yum -y install katello-host-tools
+[root@client01 ~]# yum -y install katello-host-tools-tracer
+[root@client01 ~]# yum -y install katello-agent
+
 ```
 
 Borrar llave de activacion
