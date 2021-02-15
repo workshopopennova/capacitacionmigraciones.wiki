@@ -155,22 +155,15 @@ Ahora validamos los servicios de chrony con
 <br>`# systemctl status chronyd`
 <br>`# cat /etc/chrony.conf | grep server`
 
-<h3><strong>## Ejercicio propuesto 01</strong></h3>
+<h3><strong>## Laboratorio 01</strong></h3>
+Con lo aprendido sobre clases de puppet implemente un nuevo grupo llamado <strong>Nro de Alumno</strong>-CHRONY el cual implementara los parametros y servicio activo de chronyd
+<br>- El instructor ya habilito la clase chrony para que pueda ejecutar la configuración, pero ud debe enviar parametros de configuracion como el ntp server 192.168.100.100</strong>
+
+<h3><strong>## Laboratorio 02</strong></h3>
 Con lo aprendido sobre clases de puppet implemente un nuevo grupo llamado <strong>Nro de Alumno</strong>-TUNED el cual implementara el perfil de afinamiento del sistema orientado a servicios de redes
 <br>- El paquete tuned ya viene implementado en los RHEL8
 <br>- El comando para listar los perfiles disponibles es <strong>tuned-adm list</strong> y el comando para validar el perfil actual es  <strong>tuned-adm active</strong>
 <br>- El instructor ya habilito la clase tuned para que pueda ejecutar la configuración</strong>
-
-<h3><strong>## Ejercicio propuesto 02</strong></h3>
-El auditor de la empresa considera que el login via SSH con el usuario ROOT es inseguro sugiere deshabilitar esa caracteristica en los servidores, utilizando lo aprendido realice las siguientes operaciones en secuencia:
-
-<br>- Cree un usuario personal en su sistema cliente
-<br>- Cree un nuevo grupo de configuración llamado <strong>Nro de Alumno</strong>-SSH
-<br>- Habilite la política de seguridad que bloquea el acceso ssh para el usuario root, validelo con un intento de conexión con root
-<br>- Loguese con su usuario personal y realice el cambio a root con el comando <strong>su - root</strong>
-<br>- Modifique la política para que vuelva a permitir el acceso remoto ssh para root y certifique la politica para responder al informe de auditoria
-<br>- El instructor ya habilito la clase sshd_config para que pueda modificar la configuración del archivo /etc/ssh/sshd_config 
-
 
 
 <h3><br><strong>## Otras opciones para programación de tareas</strong></h3>
@@ -194,7 +187,7 @@ El programa debe finalizar con exito
 
 Ingresamos al cliente satellite y validamos si se ejecuto la tarea
 
-<h3><strong>## Ejercicio propuesto 04</strong></h3>
+<h3><strong>## Laboratorio 03</strong></h3>
 Es importante respaldar la configuración de un sistema, por buena practica estas confifuraciones se realizan en /etc, ejecute una tarea remota via satellite que permita este respaldo bajo las siguiente condiciones:
 <br>- El archivo de respaldo debe guardarse en la carpeta /tmp
 <br>- El archivo de respaldo debe tener el formato backup_config_DiaMesAño.tar.gz
