@@ -81,7 +81,7 @@ Haga un análisis del kernel instalado  y proponga una actualización con susten
 
 <br><h3><strong>Ejercicio propuesto 02:</strong></h3>
 El desarrollador de la pagina web requiere gestionar el contenido del portal, por ello le pide instalar el siguiente RPM desde el servidor FTP del salón, instalelo con el comando:
-<br>`# yum install ftp://192.168.100.110/rhel8/AppStream/Packages/git-2.27.0-1.el8.x86_64.rpm
+<br>`# yum install ftp://192.168.100.110/rhel8/AppStream/Packages/mariadb-server-10.3.17-1.module+el8.1.0+3974+90eded84.x86_64.rpm
 
 Por linea de comandos intente hacer un análisis y proponga la actualización de ser necesario
 
