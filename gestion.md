@@ -20,17 +20,7 @@ Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 
 <br><a href="sat04">4. Registro de un sistema cliente</a>
 <br><a href="sat05">5. Gestión de paquetes</a>
 <br><a href="sat06">6. Automatización de operaciones</a>
-<br><a href="sat07">7. Control de acceso avanzando de archivos</a>
-<br><a href="sat08">8. Programación de las tareas futuras</a>
-<br><a href="sat09">9. Gestión de la seguridad de SELinux</a>
-<br><a href="rhel10">10. Configuración de redes y firewall</a>
-<br><a href="rhel11">11. Configuración del servicio de acceso remoto SSH</a>
-<br><a href="rhel12">12. Ajuste del rendimiento del sistema</a>
-<br><a href="rhel13">13. Gestión del almacenamiento básico</a>
-<br><a href="rhel14">14. Gestión de almacenamiento avanzado</a>
-<br><a href="rhel15">15. Gestión de LVM</a>
-<br><a href="rhel16">16. Bash shell scripting</a>
-<br><a href="rhel17">17. Repaso General</a>
+<br><a href="sat07">7. Actualización de clientes</a>
 
 
 <p><br><a href="Home">volver</a></p>
