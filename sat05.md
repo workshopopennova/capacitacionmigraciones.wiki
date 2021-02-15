@@ -221,6 +221,10 @@ Visualizar el estado de la sincronizacion de los productos
 <p align="left"><img src="https://github.com/workshopopennova/tecnologiasredhat/blob/master/images/sat/sat837.png?raw=true"width="800" height="400"></p>
 
 # Laboratorio de la Unidad: 
+
+El material necesario para resolver este laboratorio se encuentra en la ruta ftp://192.168.100.110/materials
+
+
 <br>**1. Crear una credencial de nombre CustomX GPG KEY como se indica en la demostración, utilizar el procedimiento como referencia**
 <br> La llave gpg la podrá descargar del recurso compartido.
 <br>
