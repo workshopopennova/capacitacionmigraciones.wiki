@@ -48,7 +48,7 @@ Seguir la secuencia de pasos como se indica a continuación:
 [root@client01 ~]# yum localinstall katello-ca-consumer-latest.noarch.rpm -y
 ```
 ```
-[root@client01 ~]# subscription-manager register --org="Default_Organization" --environment="Library"
+[root@client01 ~]# subscription-manager register --org="OpenNova" --environment="Library"
 Registering to: satellite.opennova.pe:443/rhsm
 Username: admin
 Password:
@@ -115,10 +115,10 @@ Repo URL:  https://satellite.opennova.pe/pulp/repos/Default_Organization/Library
 Enabled:   1
 ```
 
-Ahora debemos habilitar el repositorio el repositorio satellite-tools-6.7-for-rhel-8-x86_64-rpms
+Ahora debemos habilitar el repositorio el repositorio satellite-tools-6.8-for-rhel-8-x86_64-rpms
 
 ```
-[root@client01 ~]# subscription-manager repos --enable=satellite-tools-6.7-for-rhel-8-x86_64-rpms
+[root@client01 ~]# subscription-manager repos --enable=satellite-tools-6.8-for-rhel-8-x86_64-rpms
 [root@client01 ~]# yum repolist
 Updating Subscription Management repositories.
 repo id                                                      repo name
@@ -184,7 +184,7 @@ En el sistema operativo ejecutar lo siguiente:
 ```
 [root@client01 ~]# curl --insecure --output katello-ca-consumer-latest.noarch.rpm https://satellite.opennova.pe/pub/katello-ca-consumer-latest.noarch.rpm
 [root@client01 ~]# yum localinstall katello-ca-consumer-latest.noarch.rpm -y
-[root@client01 ~]# subscription-manager register --org="Default_Organization" --activationkey="rhel8"
+[root@client01 ~]# subscription-manager register --org="OpenNova" --activationkey="rhel8"
 ```
 
 Validar que se pueda tener los repositorios
@@ -206,7 +206,7 @@ Finalmente verificar en la pagina de Host de contenido que se pueda visualizar e
 Crear la **llave de activación rhel82** como se muestra a continuación:
 
 ```
-[nova@satellite ~]$ hammer activation-key create --name rhel82 --description 'Llaves de activacion para clientes Red Hat Enterprise Linux 8.2' --organization 'Default Organization' --lifecycle-environment 'Library' --content-view 'Default Organization View' --unlimited-hosts --release-version '8.2'
+[nova@satellite ~]$ hammer activation-key create --name rhel82 --description 'Llaves de activacion para clientes Red Hat Enterprise Linux 8.2' --organization 'OpenNova' --lifecycle-environment 'Library' --content-view 'Default Organization View' --unlimited-hosts --release-version '8.2'
 Activation key created.
 ```
 
@@ -229,12 +229,12 @@ Verificar el id de la suscripción de Red Hat Enterprise Linux
 
 Agregar la suscripción a la llave de activación
 ```
-[nova@satellite ~]$ hammer activation-key add-subscription --subscription-id 2 --organization 'Default Organization' --name rhel82
+[nova@satellite ~]$ hammer activation-key add-subscription --subscription-id 2 --organization 'OpenNova' --name rhel82
 ```
 
 Habilitar el repositorio de herramientas satellite a la llave de activación
 ```
-[nova@satellite ~]$ hammer activation-key content-override --content-label satellite-tools-6.7-for-rhel-8-x86_64-rpms --value 1 --organization 'Default Organization' --name rhel82
+[nova@satellite ~]$ hammer activation-key content-override --content-label satellite-tools-6.8-for-rhel-8-x86_64-rpms --value 1 --organization 'OpenNova' --name rhel82
 ```
 
 Reutilizar el cliente asignado, **des-registrar y registrar** con la nueva llave de activación **rhel82**
@@ -256,13 +256,13 @@ En algunos casos, como los sistemas virtualizados con opcion de virt-who, es nec
 
 Borrar llave de activacion
 ```
-[nova@satellite ~]$ hammer activation-key delete --organization 'Default Organization' --name rhel82
+[nova@satellite ~]$ hammer activation-key delete --organization 'OpenNova' --name rhel82
 Activation key deleted.
 ```
 
 Verificar que la llave se haya borrado
 ```
-[nova@satellite ~]$ hammer activation-key list --organization 'Default Organization'
+[nova@satellite ~]$ hammer activation-key list --organization 'OpenNova'
 ---|-------|----------------|-----------------------|--------------------------
 ID | NAME  | HOST LIMIT     | LIFECYCLE ENVIRONMENT | CONTENT VIEW
 ---|-------|----------------|-----------------------|--------------------------
