@@ -76,16 +76,16 @@ Espere que que termine de actualizarse, vuelva a examinar el servidor y busque s
 
 
 
-<h3><br><strong>Ejercicio propuesto 01:</strong></h3>
+<h3><br><strong>Laboratorio 01:</strong></h3>
 Haga un análisis del kernel instalado  y proponga una actualización con sustento para luego ejecutarla
 
-<br><h3><strong>Ejercicio propuesto 02:</strong></h3>
+<br><h3><strong>Laboratorio 02:</strong></h3>
 El desarrollador de la pagina web requiere gestionar el contenido del portal, por ello le pide instalar el siguiente RPM desde el servidor FTP del salón, instalelo con el comando:
 <br>`# yum install ftp://192.168.100.110/rhel8/AppStream/Packages/mariadb-server-10.3.17-1.module+el8.1.0+3974+90eded84.x86_64.rpm
 
 Por linea de comandos intente hacer un análisis y proponga la actualización de ser necesario
 
-<br><h3><strong>Ejercicio prepuesto 03:</strong></h3>
+<br><h3><strong>Laboratorio 03:</strong></h3>
 El mismo desarrallador ahora requiere contar con librerías del navegador firefox, por ello le pide instalar el paquete desde el recurso FTP con el comando
 <br>`# yum install ftp://192.168.100.110/rhel8/AppStream/Packages/firefox-78.3.0-1.el8.x86_64.rpm
 
