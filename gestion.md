@@ -18,8 +18,8 @@ Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 
 <br><a href="sat02">2. Visualización de la interfaces de Red Hat Satellite</a>
 <br><a href="sat03">3. Gestión de organizaciones y usuarios</a>
 <br><a href="sat04">4. Registro de un sistema cliente</a>
-<br><a href="sat05">5. Manejo básico de usuarios y grupos</a>
-<br><a href="sat06">6. Control de acceso básico de archivos</a>
+<br><a href="sat05">5. Gestión de paquetes</a>
+<br><a href="sat06">6. Automatización de operaciones</a>
 <br><a href="sat07">7. Control de acceso avanzando de archivos</a>
 <br><a href="sat08">8. Programación de las tareas futuras</a>
 <br><a href="sat09">9. Gestión de la seguridad de SELinux</a>
