@@ -144,7 +144,10 @@ En el sistema operativo cliente ejecutar los siguientes comandos
 [root@client01 ~]# subscription-manager unregister
 [root@client01 ~]# subscription-manager clean
 [root@client01 ~]# yum clean all
-[root@client01 ~]# subscription-manager register --org="Default_Organization" --activationkey="rhel8"
+[root@client01 ~]# subscription-manager register --org="OpenNova" --activationkey="rhel8-8" --force
+[root@client01 ~]# virt-who -o
+[root@client01 ~]# subscription-manager attach --auto
+
 ```
 
 Una vez registrado consultar los repositorios disponibles
