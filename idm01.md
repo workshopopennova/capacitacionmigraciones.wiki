@@ -142,15 +142,6 @@ La sincronización se define en un acuerdo entre un servidor IdM y un controlado
 
 </p>
 
-<strong>Requisitos:</strong>
-<br><strong>- Sistema Operativo RHEL 8.2</strong>
-<br><strong>- Alumno 01:</strong><br>  - idm: 192.168.0.171 client: 192.168.0.181 dominio: domain01.net
-<br><strong>- Alumno 02:</strong><br>  - idm: 192.168.0.172 client: 192.168.0.182 dominio: domain02.net
-<br><strong>- Alumno 03:</strong><br>  - idm: 192.168.0.173 client: 192.168.0.183 dominio: domain03.net
-<br><strong>- Alumno 04:</strong><br>  - idm: 192.168.0.174 client: 192.168.0.184 dominio: domain04.net
-<br><strong>- Alumno 05:</strong><br>  - idm: 192.168.0.175 client: 192.168.0.185 dominio: domain05.net
-</p>
-
 <strong>## Instalación del servidor Red Hat IDM</strong>
 
 El proceso de instalación inicia con la habilitación de los repositorios de sistema operativo `rhel-8-for-x86_64-baseos-rpms` y `rhel-8-for-x86_64-appstream-rpms` con los comandos:
@@ -165,14 +156,14 @@ En caso de no contar con una suscripción activa, se puede utilizar un repositor
 [BaseOS]
 name=BaseOS
 enabled=1
-baseurl=ftp://192.168.0.120/rhel8/BaseOS
+baseurl=ftp://192.168.100.110/rhel8/BaseOS
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ###
 [AppStream]
 name=AppStream
 enabled=1
-baseurl=ftp://192.168.0.120/rhel8/AppStream
+baseurl=ftp://192.168.100.110/rhel8/AppStream
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ###
@@ -252,7 +243,7 @@ Con la instalación del sistema se debe también aperturar los servicios a trav�
 <br>`# firewall-cmd --permanent --add-service=ntp`
 <br>`# firewall-cmd --reload`
 
-Ahora podemos examinar la plataforma ingresando a la ruta `https://idm.domain01.net`, de ser necesario agregar `192.168.0.171 idm.domain01.net` al archivo hosts de su estación de trabajo.
+Ahora podemos examinar la plataforma ingresando a la ruta `https://idm.domain01.net`, de ser necesario agregar `192.168.100.171 idm.domain01.net` al archivo hosts de su estación de trabajo.
 
 <strong>## Desinstalación del servidor Red Hat IDM</strong>
 
@@ -269,7 +260,7 @@ Posterior la desinstalación, se recomienda reiniciar el sistema para depurar cu
 
 Conociendo el proceso de instalación, podemos simplificarlo con parámetros avanzados desde la misma instalación, por ejemplo instalemos el sistema con la siguiente linea de comandos analizando las mejoras propuestas por el instructor
 
-`# ipa-server-install --realm=DOMAIN01.NET --domain=domain01.net --ds-password=Passw0rd$ --admin-password=Passw0rd$ --hostname=idm.domain01.net --ip-address=192.168.0.171 --setup-dns --forwarder 192.168.0.120 --reverse-zone=0.168.192.in-addr.arpa --idstart=60000 --idmax=10000000 --allow-zone-overlap --no-ntp` 
+`# ipa-server-install --realm=DOMAIN01.NET --domain=domain01.net --ds-password=Passw0rd$ --admin-password=Passw0rd$ --hostname=idm.domain01.net --ip-address=192.168.100.171 --setup-dns --forwarder 192.168.100.100 --reverse-zone=100.168.192.in-addr.arpa --idstart=60000 --idmax=10000000 --allow-zone-overlap --no-ntp` 
 
 De ser necesario, volver a configurar las reglas de firewall
 <br>`# firewall-cmd --permanent --add-service=http`
@@ -287,7 +278,7 @@ Una vez instalado el sistema debería realizar respaldos de la infraestructura, 
 <br>- Instale su propio servidor IDM en su dominio asignado de forma interactiva
 <br>- Desinstale el servicio IDM para recuperar el sistema operativo
 <br>- Reinicie el sistema
-<br>- Instale el servidor IDM de forma automatizada con integración con el servidor DNS del salon(192.168.0.120) y los usuarios tenga el ID desde 70000 hasta 80000
+<br>- Instale el servidor IDM de forma automatizada con integración con el servidor DNS del salon(192.168.100.100) y los usuarios tenga el ID desde 70000 hasta 80000
 
 
 
