@@ -21,6 +21,8 @@ Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 
 <br><a href="sat05">5. Gestión de paquetes</a>
 <br><a href="sat06">6. Automatización de operaciones</a>
 <br><a href="sat07">7. Actualización de clientes</a>
+<br><a href="idm01">8. Gestión de Identidades</a>
+
 
 
 <p><br><a href="Home">volver</a></p>
