@@ -27,6 +27,7 @@ Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 
 <br><a href="idm04">11. Reglas SUDO</a>
 <br><a href="idm05">12. Registro de Clientes IDM</a>
 <br><a href="idm06">13. Aseguramiento de servicios por IDM</a>
+<br><a href="idm07">14. Auditoria de sistemas</a>
 
 
 
