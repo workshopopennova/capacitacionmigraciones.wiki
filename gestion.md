@@ -22,7 +22,9 @@ Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 
 <br><a href="sat06">6. Automatización de operaciones</a>
 <br><a href="sat07">7. Actualización de clientes</a>
 <br><a href="idm01">8. Gestión de Identidades</a>
-<br><a href="idm02">8. Gestión de Usuarios</a>
+<br><a href="idm02">9. Gestión de Usuarios</a>
+<br><a href="idm03">10. Registros DNS de IDM</a>
+
 
 
 
