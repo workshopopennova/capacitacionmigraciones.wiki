@@ -24,6 +24,8 @@ Manual de procedimientos del workshop de la plataforma Red Hat Enterprise Linux 
 <br><a href="idm01">8. Gestión de Identidades</a>
 <br><a href="idm02">9. Gestión de Usuarios</a>
 <br><a href="idm03">10. Registros DNS de IDM</a>
+<br><a href="idm04">11. Reglas SUDO</a>
+
 
 
 
