@@ -151,5 +151,5 @@ El instructor demostrara la creación de un usuario apoyándose en los REST APIs
 `# git clone https://github.com/workshopopennova/examples.git`
 
 
-<p><br><a href="idm">volver</a></p>
+<p><br><a href="gestion">volver</a></p>
 
