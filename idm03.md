@@ -71,7 +71,7 @@ Este procedimiento puede realizarse tambien con la linea de comandos:
 <br>`# nslookup client.domain01.net`
 
 <h3><strong>Laboratorio</strong></h3>
-<br>Con lo aprendido cree un registro DNS mail que redireccione a la IP 192.168.0.120
+<br>Con lo aprendido cree un registro DNS mail que redireccione a la IP 192.168.100.120
 
 <h3><br><strong>## Configurar registros especiales</strong></h3>
 
@@ -157,6 +157,6 @@ Podemos ejecutar el mismo procedimiento con la linea de comandos
 
 
 <h3><strong>Laboratorio</strong></h3>
-<br>Usando lo aprendido cree un dominio minombre.net del rango de IPs 192.168.100.0/24, recuerde crear la zona de resolución directa y reversa
+<br>Usando lo aprendido cree un dominio minombre.net del rango de IPs 192.168.200.0/24, recuerde crear la zona de resolución directa y reversa
 
-<p><br><a href="idm">volver</a></p>
+<p><br><a href="gestion">volver</a></p>
