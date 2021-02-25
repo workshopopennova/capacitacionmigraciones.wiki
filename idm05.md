@@ -52,7 +52,23 @@ gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ###
 ```
+En caso de error eliminar el repositorio anterior y reemplazarlo por cdrom con los comandos mount /dev/cdrom /mnt y luego editar el archivo /etc/yum.repos.d/cdrom.repo y activar la linea enabled=0 a enabled=1:
+```text
+[baseos]
+name=baseos
+baseurl=file:///mnt/BaseOS
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+[AppStream]
+name=AppStream
+baseurl=file:///mnt/AppStream
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
+###
+```
 
 El comando `dnf repolist` nos permitirá validar la disponibilidad de los repositorios ya sean por suscripción o por ISO
 
