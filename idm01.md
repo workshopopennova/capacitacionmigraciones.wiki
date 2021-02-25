@@ -194,6 +194,9 @@ Al validar la disponibilidad de los repositorios se podrá activar el módulo de
 
 `# dnf module enable idm:DL1`
 
+En caso de error con algún modulo usar: dnf module reset <module_name>
+
+
 `# dnf distro-sync`
 
 Finalmente, el proceso de instalación se podrá iniciar con el comando:
