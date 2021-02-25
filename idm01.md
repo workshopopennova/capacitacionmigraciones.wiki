@@ -169,7 +169,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 ###
 ```
 
-En caso de error eliminar el repositorio anterior y reemplazarlo por cdrom con los comandos mount /dev/cdrom /mnt y luego editar el archivo /etc/yum.repos.d/cdrom y activar la linea enabled=0 a enabled=1:
+En caso de error eliminar el repositorio anterior y reemplazarlo por cdrom con los comandos mount /dev/cdrom /mnt y luego editar el archivo /etc/yum.repos.d/cdrom.repo y activar la linea enabled=0 a enabled=1:
 ```text
 [baseos]
 name=baseos
